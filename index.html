@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>BBC · Estudio de Mercado · Bogotá 2026</title>
+<title>BBC Colombia · Estudio de Mercado · Bogotá 2026</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
 <style>
@@ -18,46 +18,37 @@
 }
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);font-size:13.5px;line-height:1.5}
-/* HEADER */
 .hdr{background:#0E0E0C;display:flex;align-items:center;justify-content:space-between;padding:0 22px;height:50px;position:sticky;top:0;z-index:300}
 .hdr-brand{display:flex;align-items:center;gap:10px}
 .hdr-logo{width:30px;height:30px;background:var(--gd);border-radius:6px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#0E0E0C}
 .hdr-t{font-size:14px;font-weight:500;color:#fff}
 .hdr-s{font-size:11px;color:#888;margin-left:6px}
 .hdr-badge{font-size:10.5px;background:#1C1C1A;border:1px solid #333;color:#aaa;padding:3px 11px;border-radius:20px}
-/* TABS */
-.tabs{background:#fff;border-bottom:1.5px solid var(--bd);display:flex;padding:0 22px;position:sticky;top:50px;z-index:299;overflow-x:auto;gap:0}
-.tab{padding:11px 16px;font-size:12.5px;font-weight:500;color:var(--mu);cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap;transition:all .12s}
+.tabs{background:#fff;border-bottom:1.5px solid var(--bd);display:flex;padding:0 22px;position:sticky;top:50px;z-index:299;overflow-x:auto}
+.tab{padding:11px 15px;font-size:12px;font-weight:500;color:var(--mu);cursor:pointer;border-bottom:2.5px solid transparent;white-space:nowrap;transition:all .12s}
 .tab.on{color:var(--tx);border-bottom-color:var(--gd)}
-/* CONTENT */
 .tc{display:none;padding:18px 22px 40px}
 .tc.on{display:block}
-/* LAYOUT */
 .g2{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:13px}
 .g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-bottom:13px}
 .g5{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin-bottom:13px}
-/* CARD */
 .card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:14px 16px}
 .ct{font-size:10.5px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.55px;margin-bottom:10px}
 .ct-lg{font-size:13px;font-weight:700;margin-bottom:10px}
-/* KPI */
 .kpi{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:11px 13px}
 .kl{font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px}
 .kv{font-size:20px;font-weight:700;font-family:'DM Mono',monospace;line-height:1.1}
 .ks{font-size:10px;color:var(--hi);margin-top:2px}
 .kbar{height:2px;background:var(--bd);margin-top:6px;border-radius:1px;overflow:hidden}
 .kfil{height:100%;border-radius:1px}
-/* ZONE FILTER */
 .zbar{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:15px;align-items:center}
 .zlbl{font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.4px;margin-right:4px}
 .zbt{border:1.5px solid var(--bd2);border-radius:8px;padding:5px 12px;font-size:11.5px;font-weight:500;cursor:pointer;background:var(--sf);color:var(--mu);font-family:'DM Sans',sans-serif;transition:all .12s}
 .zbt:hover{border-color:#999}
 .zbt.on{color:#fff!important;border-color:transparent!important}
-/* FORMAT TOGGLE */
 .ftog{display:flex;gap:4px;margin-bottom:15px}
 .fbt{border:1.5px solid var(--bd);border-radius:7px;padding:4px 13px;font-size:12px;font-weight:600;cursor:pointer;background:var(--sf);color:var(--mu);font-family:'DM Sans',sans-serif;transition:all .12s}
 .fbt.on{background:var(--tx);color:#fff;border-color:var(--tx)}
-/* SCORECARD */
 .sc{background:var(--sf);border:1.5px solid var(--bd);border-radius:var(--rl);padding:12px;cursor:pointer;transition:all .15s}
 .sc:hover{transform:translateY(-1px);border-color:var(--bd2)}
 .sc.on{border-width:2px}
@@ -67,53 +58,52 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);font-
 .sc-big{font-size:24px;font-weight:700;font-family:'DM Mono',monospace;line-height:1}
 .sc-unit{font-size:9px;color:var(--hi);margin-bottom:6px}
 .sc-bar{display:flex;align-items:center;gap:5px;margin-bottom:3px}
-.sc-blbl{font-size:9px;color:var(--mu);width:44px}
+.sc-blbl{font-size:9px;color:var(--mu);width:52px}
 .sc-btrk{flex:1;height:4px;background:var(--bd);border-radius:2px;overflow:hidden}
 .sc-bfil{height:100%;border-radius:2px}
-.sc-bval{font-size:9px;font-weight:700;font-family:'DM Mono',monospace;width:30px;text-align:right}
+.sc-bval{font-size:9px;font-weight:700;font-family:'DM Mono',monospace;width:34px;text-align:right}
 .sc-ft{display:flex;justify-content:space-between;padding-top:7px;border-top:1px solid var(--bd);margin-top:6px}
 .sc-fk{font-size:9px;color:var(--hi)}
 .sc-fv{font-size:11px;font-weight:700;font-family:'DM Mono',monospace}
-/* MAP CONTAINER */
 .map-outer{background:var(--sf);border:1px solid var(--bd);border-radius:var(--rl);padding:14px 16px}
 .map-svg-wrap{position:relative;background:var(--bg);border-radius:8px;overflow:hidden}
 #mainMap{display:block;width:100%}
-.map-controls{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
 .map-ctrl-btn{border:1px solid var(--bd2);border-radius:6px;padding:4px 10px;font-size:10.5px;font-weight:500;cursor:pointer;background:var(--sf);color:var(--mu);font-family:'DM Sans',sans-serif;transition:all .12s}
 .map-ctrl-btn:hover,.map-ctrl-btn.on{background:var(--tx);color:#fff;border-color:var(--tx)}
-.map-legend{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:8px;font-size:10.5px;color:var(--mu)}
-.ml-row{display:flex;align-items:center;gap:5px}
-.ml-sq{width:10px;height:10px;border-radius:2px;flex-shrink:0}
-.ml-txt{font-size:10px}
-.map-hint{font-size:10px;color:var(--hi);margin-top:6px;line-height:1.5}
-/* TOOLTIP */
-#tooltip{position:fixed;background:#fff;border:1px solid var(--bd);border-radius:8px;padding:8px 12px;font-size:11.5px;pointer-events:none;z-index:500;box-shadow:0 4px 16px rgba(0,0,0,.12);display:none;max-width:220px;line-height:1.5}
-/* TABLE */
+#tooltip{position:fixed;background:#fff;border:1px solid var(--bd);border-radius:8px;padding:8px 12px;font-size:11.5px;pointer-events:none;z-index:500;box-shadow:0 4px 16px rgba(0,0,0,.12);display:none;max-width:240px;line-height:1.5}
 .tbl{width:100%;border-collapse:collapse}
 .tbl th{text-align:left;padding:7px 9px;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;border-bottom:1.5px solid var(--bd);cursor:pointer;white-space:nowrap}
 .tbl th:hover{color:var(--tx)}
 .tbl td{padding:7px 9px;border-bottom:1px solid #EDEAE0;font-size:12px;vertical-align:middle}
 .tbl tr:last-child td{border:none}
 .tbl tr:hover td{background:#FAFAF5}
-/* CHIPS */
 .chip{display:inline-flex;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;line-height:1.5}
 .c-pub{background:#E0ECF8;color:#0A3570}
 .c-bod{background:#E3F4D8;color:#155A0A}
 .c-star{background:#FAF2DC;color:#5A3A00}
 .c-low{background:#FAE8E8;color:#6A1010}
 .c-norm{background:var(--bg);color:var(--mu)}
-.c-new{background:#EDF0FA;color:#243080}
-.c-remo{background:#F0EAF8;color:#4A1A7A}
 .c-frq{background:#F8F0E0;color:#5A4010}
+.c-warn{background:#FEF0DB;color:#8A4000}
+.c-green{background:#E8F5EA;color:#0A3A14}
+/* ZONE INTRO */
+.iz{border-radius:var(--rl);padding:14px;border:1.5px solid;margin-bottom:10px}
+.iz-title{font-size:14px;font-weight:700;margin-bottom:5px}
+.iz-desc{font-size:12px;color:var(--mu);line-height:1.65;margin-bottom:9px}
+.iz-params{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
+.iz-param{font-size:10px;padding:2px 9px;border-radius:20px;font-weight:500;border:1px solid rgba(0,0,0,.12)}
+.iz-pdvs{display:flex;flex-wrap:wrap;gap:4px}
+.pdv-chip{font-size:10px;padding:2px 8px;border-radius:6px;font-weight:500}
 /* PRICING */
-.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:13px}
-.price-card{background:var(--sf);border:1.5px solid var(--bd);border-radius:var(--rl);padding:14px}
-.price-title{font-size:13px;font-weight:700;margin-bottom:4px}
-.price-sub{font-size:11px;color:var(--mu);margin-bottom:12px;line-height:1.5}
-.sku-row{display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-bottom:1px solid var(--bd);font-size:12px}
-.sku-row:last-child{border:none}
-.sku-name{color:var(--mu)}
-.sku-price{font-family:'DM Mono',monospace;font-weight:700}
+.price-comp-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.price-comp-tbl th{padding:7px 10px;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;border-bottom:1.5px solid var(--bd);background:var(--bg);white-space:nowrap}
+.price-comp-tbl td{padding:7px 10px;border-bottom:1px solid #EDEAE0}
+.price-comp-tbl tr:hover td{background:#FAFAF5}
+.price-comp-tbl tr.bbc-row td{background:#FAF5E6;font-weight:600}
+.px-cheaper{color:var(--ok);font-weight:700}
+.px-parity{color:var(--warn);font-weight:700}
+.px-pricier{color:var(--bad);font-weight:700}
+.px-na{color:var(--hi)}
 /* EVALUADOR */
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:14px}
 .fg{display:flex;flex-direction:column;gap:5px}
@@ -122,12 +112,10 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);font-
 .fg input:focus,.fg select:focus{border-color:var(--gd)}
 .btn-ev{background:var(--gd);border:none;border-radius:9px;padding:11px 26px;font-size:13px;font-weight:700;color:#1A1A1A;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .12s}
 .btn-ev:hover{background:#B8941E;transform:translateY(-1px)}
-/* RESULT */
 .semaforo{border-radius:var(--rl);padding:15px 18px;border:2px solid;margin-top:14px}
 .sem-head{font-size:15px;font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:9px}
 .sem-sub{font-size:12px;line-height:1.65}
-.esc-wrap{margin-top:14px}
-.esc-table{width:100%;border-collapse:collapse;border:1px solid var(--bd);border-radius:var(--r);overflow:hidden}
+.esc-table{width:100%;border-collapse:collapse;border-radius:var(--r);overflow:hidden;border:1px solid var(--bd)}
 .esc-table th{background:var(--bg);padding:8px 10px;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;border-bottom:1.5px solid var(--bd)}
 .esc-table td{padding:8px 10px;border-bottom:1px solid #EDEAE0;font-size:12px}
 .esc-table td:first-child{font-weight:600;font-size:11px;color:var(--mu);background:#FAFAF5}
@@ -135,56 +123,56 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);font-
 .esc-c{color:var(--warn);font-weight:600;font-family:'DM Mono',monospace}
 .esc-b{font-weight:600;font-family:'DM Mono',monospace}
 .esc-o{color:var(--ok);font-weight:600;font-family:'DM Mono',monospace}
-/* CALLOUT */
+/* CALLOUTS */
 .callout{display:flex;gap:10px;padding:11px 14px;border-radius:var(--r);margin-bottom:14px;border:1px solid;font-size:12px;line-height:1.65}
 .c-gold{background:var(--gd-bg);border-color:var(--gd-bd);color:#4A3000}
 .c-blue{background:#EDF0FA;border-color:#B0C0E8;color:#182060}
-.c-green{background:#E8F5EA;border-color:#A0D0A8;color:#0A3A14}
+.c-ok{background:#E8F5EA;border-color:#A0D0A8;color:#0A3A14}
 .c-red{background:#FAE8E8;border-color:#E0A0A0;color:#5A0808}
 /* NARRATIVE */
 .nblk{border-left:3px solid;padding:10px 14px;border-radius:0 var(--r) var(--r) 0;background:var(--sf);margin-bottom:10px}
 .nblk-h{font-size:12px;font-weight:700;margin-bottom:4px}
 .nblk-b{font-size:12px;color:var(--mu);line-height:1.7}
-/* SECTION TITLE */
 .sec{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--tx);display:flex;align-items:center;gap:8px;margin-bottom:11px}
 .sec::after{content:'';flex:1;height:1px;background:var(--bd)}
-/* CHARTS */
 .cw{position:relative}
 .num{font-family:'DM Mono',monospace}
-/* INTRO ZONE CARDS */
-.iz{border-radius:var(--rl);padding:14px;border:1.5px solid;margin-bottom:10px}
-.iz-title{font-size:14px;font-weight:700;margin-bottom:5px}
-.iz-desc{font-size:12px;color:var(--mu);line-height:1.65;margin-bottom:9px}
-.iz-params{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px}
-.iz-param{font-size:10px;padding:2px 9px;border-radius:20px;font-weight:500;border:1px solid rgba(0,0,0,.12)}
-.iz-pdvs{display:flex;flex-wrap:wrap;gap:4px}
-.pdv-chip{font-size:10px;padding:2px 8px;border-radius:6px;font-weight:500}
-.pdv-chip.frq{border-style:dashed}
-/* RANK TABLE EXTRA */
-.prio-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;font-size:11px;font-weight:800;color:#fff}
-/* COMPETENCIA */
+/* COMPETITION */
 .comp-brand{background:var(--sf);border:1.5px solid var(--bd);border-radius:var(--rl);padding:14px;margin-bottom:10px}
-.comp-brand-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
-.comp-brand-name{font-size:14px;font-weight:700}
-.comp-brand-count{font-size:11px;color:var(--mu);margin-top:2px}
-.comp-tag{display:inline-flex;padding:2px 9px;border-radius:20px;font-size:10px;font-weight:700;margin-right:4px}
-.comp-tag-pub{background:#FEE2E2;color:#7F1D1D}
-.comp-tag-bar{background:#FEF3C7;color:#78350F}
-.comp-tag-bod{background:#D1FAE5;color:#064E3B}
-.comp-loc-row{display:flex;align-items:flex-start;gap:10px;padding:8px 0;border-bottom:1px solid var(--bd);font-size:12px}
+.comp-brand-hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px}
+.comp-brand-nm{font-size:14px;font-weight:700}
+.comp-loc-row{display:flex;gap:8px;padding:7px 0;border-bottom:1px solid var(--bd);font-size:12px}
 .comp-loc-row:last-child{border:none}
-.comp-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:3px}
-.comp-loc-name{font-weight:600;margin-bottom:2px}
-.comp-loc-meta{font-size:10px;color:var(--mu)}
-.comp-loc-note{font-size:10.5px;color:var(--mu);margin-top:3px;line-height:1.5}
-.comp-rating{font-family:'DM Mono',monospace;font-weight:700;font-size:11px}
-.rating-high{color:#059669}
-.rating-mid{color:#D97706}
-.density-bar{height:8px;background:var(--bd);border-radius:4px;overflow:hidden;margin-top:5px}
-.density-fill{height:100%;border-radius:4px}
-.insight-red{background:#FEF2F2;border:1px solid #FCA5A5;border-radius:8px;padding:11px 14px;font-size:12px;line-height:1.65;color:#7F1D1D;margin-bottom:9px}
-.insight-amber{background:#FFFBEB;border:1px solid #FCD34D;border-radius:8px;padding:11px 14px;font-size:12px;line-height:1.65;color:#78350F;margin-bottom:9px}
-.insight-green{background:#F0FDF4;border:1px solid #86EFAC;border-radius:8px;padding:11px 14px;font-size:12px;line-height:1.65;color:#14532D;margin-bottom:9px}
+.comp-dot{width:9px;height:9px;border-radius:50%;flex-shrink:0;margin-top:3px}
+/* M2 CHART */
+.m2-row{display:flex;gap:8px;align-items:center;margin-bottom:5px;font-size:11.5px}
+.m2-name{width:180px;flex-shrink:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.m2-bar{flex:1;height:16px;border-radius:3px;display:flex;align-items:center;padding:0 6px;color:#fff;font-size:9.5px;font-weight:600;min-width:30px;position:relative}
+.m2-val{font-family:'DM Mono',monospace;width:64px;text-align:right;font-size:11px;color:var(--mu)}
+.m2-threshold{position:absolute;top:-14px;font-size:9px;color:var(--bad);white-space:nowrap;font-weight:700}
+/* SKU TABLE */
+.sku-zone-card{background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:12px;margin-bottom:8px}
+.sku-zone-hd{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.sku-zone-name{font-size:12px;font-weight:700}
+.sku-bar-row{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:11px}
+.sku-bar-lbl{width:120px;flex-shrink:0}
+.sku-bar-trk{flex:1;height:8px;background:var(--bd);border-radius:4px;overflow:hidden}
+.sku-bar-fil{height:100%;border-radius:4px}
+.sku-bar-val{font-family:'DM Mono',monospace;width:40px;text-align:right}
+/* CANDELARIA SCENARIO */
+.sce-cards{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:12px}
+.sce-card{border-radius:var(--r);padding:13px;border:1.5px solid}
+.sce-card-t{font-size:11.5px;font-weight:700;margin-bottom:8px}
+.sce-card-big{font-size:22px;font-weight:700;font-family:'DM Mono',monospace;line-height:1;margin-bottom:3px}
+.sce-card-lbl{font-size:10px;color:var(--mu);margin-bottom:8px}
+.sce-card-row{display:flex;justify-content:space-between;font-size:11px;padding:3px 0;border-bottom:1px solid rgba(0,0,0,.08)}
+.sce-card-row:last-child{border:none}
+/* PRIO BADGE */
+.prio-badge{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:6px;font-size:11px;font-weight:800;color:#fff}
+/* NR THRESHOLD */
+.nr-hit{color:var(--ok);font-weight:700}
+.nr-miss{color:var(--bad);font-weight:700}
+.nr-warn{color:var(--warn);font-weight:700}
 </style>
 </head>
 <body>
@@ -196,63 +184,71 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);font-
     <span class="hdr-t">Cervecerías del Sur</span>
     <span class="hdr-s">· Estudio de Mercado · Bogotá 2026</span>
   </div>
-  <div class="hdr-badge">P&L Abril 2026 · PTC Mayo · Master POC</div>
+  <div class="hdr-badge">P&L Abril 2026 · Ventas 2025-2026 · PTC Mayo · Competencia Abr 2026</div>
 </div>
 
 <div class="tabs">
-  <div class="tab on"  onclick="showT('intro',this)">🗺 Zonas & Mapa</div>
-  <div class="tab"     onclick="showT('analisis',this)">📊 Análisis de Zonas</div>
+  <div class="tab on"  onclick="showT('intro',this)">🗺 Zonas</div>
+  <div class="tab"     onclick="showT('analisis',this)">📊 Análisis</div>
+  <div class="tab"     onclick="showT('sku',this)">🍺 Portafolio</div>
   <div class="tab"     onclick="showT('ranking',this)">🏆 Ranking P&L</div>
-  <div class="tab"     onclick="showT('precios',this)">💰 Lista de Precios</div>
-  <div class="tab"     onclick="showT('evaluador',this)">🏗 Evaluador de Locales</div>
+  <div class="tab"     onclick="showT('m2',this)">📐 Eficiencia m²</div>
+  <div class="tab"     onclick="showT('precios',this)">💰 Precios</div>
+  <div class="tab"     onclick="showT('competencia',this)" style="color:var(--bad)">🔴 Competencia</div>
+  <div class="tab"     onclick="showT('evaluador',this)">🏗 Evaluador</div>
   <div class="tab"     onclick="showT('narrativa',this)">📋 Narrativa</div>
-  <div class="tab"     onclick="showT('competencia',this)" style="color:#9B1C1C">🔴 Competencia</div>
 </div>
 
-<!-- ═══════════ INTRO / MAP ═══════════ -->
+<!-- ════════════ INTRO ════════════ -->
 <div class="tc on" id="tab-intro">
-
 <div class="callout c-gold">
   <span style="font-size:16px;flex-shrink:0">💡</span>
-  <div><strong>¿Cómo se clasificaron las zonas?</strong> Cada punto fue asignado usando: (1) contexto urbano real del barrio en Bogotá, (2) tipología del local (CC, edificio, corredor), (3) proximidad a universidades (&lt;800m), y (4) densidad de corredores empresariales. Las zonas reflejan el perfil del consumidor, no la localidad administrativa. <strong>BODEGA HÉROES</strong> fue reclasificada de Centro Comercial a <strong>Zona Universitaria</strong> — está en Chapinero a 600m de 3 universidades, no depende del tráfico del CC Los Héroes.</div>
+  <div><strong>Metodología de clasificación de zonas:</strong> (1) Contexto urbano real del barrio en Bogotá, (2) tipología del local registrada en Master POC, (3) proximidad a universidades &lt;800m, (4) densidad de corredores empresariales. Las zonas reflejan el <strong>perfil del consumidor</strong>, no la localidad administrativa. <strong>Actualización Jun 2026:</strong> Zona Universitaria reclasificada como zona de cautela — BBC no compite en precio con el segmento estudiantil. BODEGA HÉROES movida a UNI.</div>
 </div>
 
 <div style="display:grid;grid-template-columns:360px 1fr;gap:14px">
-
-<!-- MAP -->
 <div class="map-outer">
   <div class="ct">Mapa BBC · Bogotá — 66 puntos</div>
-  <div class="map-controls">
+  <div style="display:flex;gap:5px;flex-wrap:wrap;margin-bottom:8px">
     <span class="zlbl">Vista:</span>
     <button class="map-ctrl-btn on" onclick="setMapView('zonas',this)">Por zona</button>
-    <button class="map-ctrl-btn"  onclick="setMapView('formato',this)">Por formato</button>
-    <button class="map-ctrl-btn"  onclick="setMapView('contrib',this)">Por contribución</button>
+    <button class="map-ctrl-btn" onclick="setMapView('formato',this)">Por formato</button>
+    <button class="map-ctrl-btn" onclick="setMapView('contrib',this)">Por contribución</button>
+    <button class="map-ctrl-btn" onclick="setMapView('nr',this)">Por NR</button>
   </div>
   <div class="map-svg-wrap">
-    <svg id="mainMap" viewBox="0 0 340 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Mapa BBC Bogotá"></svg>
+    <svg id="mainMap" viewBox="0 0 340 400" xmlns="http://www.w3.org/2000/svg"></svg>
   </div>
-  <div class="map-legend" id="mapLeg"></div>
-  <div class="map-hint" id="mapHint">Hover sobre cada punto para ver detalles. ● Propio (tamaño = NR Abril) · ◦ Franquicia · ⭐ Nuevo toolkit · 🔄 Remodelado</div>
+  <div style="display:flex;flex-wrap:wrap;gap:5px;margin-top:7px" id="mapLeg"></div>
+  <div style="font-size:10px;color:var(--hi);margin-top:5px" id="mapHint">● Propio (tamaño = NR) · ◦ Franquicia · ⭐ Nuevo toolkit · 🔄 Remodelado</div>
 </div>
 
-<!-- ZONE INTRO CARDS -->
 <div style="overflow-y:auto;max-height:calc(100vh - 200px)">
   <div id="zonecards"></div>
+  <div class="card" style="margin-top:10px">
+    <div class="ct">Criterios de clasificación</div>
+    <div style="display:grid;gap:6px;font-size:12px">
+      <div style="display:flex;gap:8px"><span style="color:var(--gd);font-weight:700;flex-shrink:0">1.</span><div><strong>Tipología registrada</strong> — campo TIPOLOGÍA del Master POC (CC, edificio, corredor, casa)</div></div>
+      <div style="display:flex;gap:8px"><span style="color:var(--gd);font-weight:700;flex-shrink:0">2.</span><div><strong>Uso del suelo real</strong> — no el nombre del barrio sino el tipo de negocio predominante en radio 500m</div></div>
+      <div style="display:flex;gap:8px"><span style="color:var(--gd);font-weight:700;flex-shrink:0">3.</span><div><strong>Densidad de pares</strong> — 3+ restaurantes/bares en el radio inmediato → corredor comercial</div></div>
+      <div style="display:flex;gap:8px"><span style="color:var(--gd);font-weight:700;flex-shrink:0">4.</span><div><strong>Proximidad universitaria</strong> — menos de 800m de universidad con matrícula &gt;10,000 estudiantes</div></div>
+      <div style="display:flex;gap:8px"><span style="color:var(--gd);font-weight:700;flex-shrink:0">5.</span><div><strong>Corredor empresarial</strong> — edificios de oficinas o parques empresariales en radio 500m</div></div>
+    </div>
+  </div>
 </div>
 </div>
 </div>
 
-<!-- ═══════════ ANÁLISIS ═══════════ -->
+<!-- ════════════ ANÁLISIS ════════════ -->
 <div class="tc" id="tab-analisis">
-
-<div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
+<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px">
   <div class="zbar" style="margin:0">
     <span class="zlbl">Zona:</span>
     <button class="zbt on" data-z="ALL" onclick="setZ('ALL',this)" style="background:#0E0E0C;color:#fff;border-color:#0E0E0C">Todas</button>
     <button class="zbt" data-z="COM" onclick="setZ('COM',this)">Comercial (27)</button>
     <button class="zbt" data-z="CC"  onclick="setZ('CC',this)">Centro CC (14)</button>
     <button class="zbt" data-z="COR" onclick="setZ('COR',this)">Corporativa (8)</button>
-    <button class="zbt" data-z="UNI" onclick="setZ('UNI',this)">Universitaria (6)</button>
+    <button class="zbt" data-z="UNI" onclick="setZ('UNI',this)">Universitaria (6) ⚠️</button>
     <button class="zbt" data-z="RES" onclick="setZ('RES',this)">Residencial (11)</button>
   </div>
   <div class="ftog">
@@ -261,52 +257,87 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);font-
     <button class="fbt" data-f="BOD" onclick="setF('BOD',this)">BODEGAs</button>
   </div>
 </div>
-
 <div class="g5" id="zkpis"></div>
 <div class="g5" id="scards"></div>
-
 <div style="display:grid;grid-template-columns:300px 1fr;gap:13px;margin-bottom:13px">
   <div class="card">
     <div class="ct" id="sMapT">Mapa · filtro activo</div>
-    <svg id="sMap" viewBox="0 0 280 330" style="display:block;width:100%;background:var(--bg);border-radius:6px" role="img" aria-label="Mapa filtrado"></svg>
+    <svg id="sMap" viewBox="0 0 280 330" style="display:block;width:100%;background:var(--bg);border-radius:6px"></svg>
     <div style="font-size:9.5px;color:var(--hi);margin-top:5px">Hover para detalles</div>
   </div>
   <div style="display:grid;gap:11px">
     <div class="card">
-      <div class="ct">NR Abril 2026 · propios (COP millones)</div>
-      <div class="cw" style="height:148px"><canvas id="c1"></canvas></div>
+      <div class="ct">NR Abril 2026 por zona · propios (COP millones)</div>
+      <div class="cw" style="height:145px"><canvas id="c1"></canvas></div>
     </div>
     <div class="card">
-      <div class="ct">Contribución % por zona — separado PUBs vs BODEGAs</div>
-      <div class="cw" style="height:138px"><canvas id="c2"></canvas></div>
+      <div class="ct">Contribución % — PUBs vs BODEGAs. Umbral mínimo PUB $200M NR · BOD $70M NR</div>
+      <div class="cw" style="height:135px"><canvas id="c2"></canvas></div>
     </div>
     <div class="card">
-      <div class="ct">Ticket promedio por zona (COP) — PUBs vs BODEGAs</div>
-      <div class="cw" style="height:118px"><canvas id="c3"></canvas></div>
+      <div class="ct">Ticket promedio por zona (COP)</div>
+      <div class="cw" style="height:115px"><canvas id="c3"></canvas></div>
     </div>
   </div>
 </div>
-
 <div class="g2">
   <div class="card">
     <div class="ct">Arriendo % por zona — meta 16% PUBs · 15% BODEGAs</div>
     <div class="cw" style="height:185px"><canvas id="c4"></canvas></div>
   </div>
   <div class="card">
-    <div class="ct">Food share % por zona — meta 26% PUBs · 16% BODEGAs</div>
+    <div class="ct">Food share % por zona · datos reales 2026 — meta 26% PUBs · 16% BODEGAs</div>
     <div class="cw" style="height:185px"><canvas id="c5"></canvas></div>
   </div>
 </div>
 </div>
 
-<!-- ═══════════ RANKING ═══════════ -->
-<div class="tc" id="tab-ranking">
-
-<div class="sec">Ranking estratégico — 5 zonas</div>
-<div style="overflow-x:auto;margin-bottom:14px">
-  <table id="rankTbl" style="width:100%;border-collapse:collapse;font-size:12px"></table>
+<!-- ════════════ PORTAFOLIO ════════════ -->
+<div class="tc" id="tab-sku">
+<div class="callout c-gold">
+  <span style="font-size:16px;flex-shrink:0">🍺</span>
+  <div><strong>Análisis de portafolio y SKU por zona</strong> — Basado en datos reales de ventas Ene–Abr 2026 (365,498 registros, 42 puntos). Responde: ¿el cliente cambia por zona o solo cambia el corredor? ¿Hay zonas con paladar más exigente? ¿Dónde se consume más licor? ¿Cajica domina en todas partes?</div>
+</div>
+<div class="g2" style="margin-bottom:14px">
+  <div class="card">
+    <div class="ct">Mix de categorías por zona — % NR real 2026</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:8px;font-size:10.5px;color:var(--mu)">
+      <span><span style="display:inline-block;width:10px;height:10px;background:#C9A84C;border-radius:2px;margin-right:3px;vertical-align:middle"></span>Cerveza</span>
+      <span><span style="display:inline-block;width:10px;height:10px;background:var(--COM);border-radius:2px;margin-right:3px;vertical-align:middle"></span>Alimentos</span>
+      <span><span style="display:inline-block;width:10px;height:10px;background:var(--COR);border-radius:2px;margin-right:3px;vertical-align:middle"></span>Licores</span>
+      <span><span style="display:inline-block;width:10px;height:10px;background:#888;border-radius:2px;margin-right:3px;vertical-align:middle"></span>Otros</span>
+    </div>
+    <div class="cw" style="height:200px"><canvas id="sk1"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="ct">% Licor por zona · Datos reales 2026</div>
+    <div class="callout c-blue" style="margin-bottom:10px;padding:8px 12px;font-size:11px">El licor sube con el formato PUB, no con la zona. COM y CC lideran apenas (13.1% / 13.0%). Universitaria es la más baja (9.1%). No hay una zona "licorera" — es un comportamiento transversal.</div>
+    <div class="cw" style="height:160px"><canvas id="sk2"></canvas></div>
+  </div>
+</div>
+<div class="g2" style="margin-bottom:14px">
+  <div class="card">
+    <div class="ct">Dependencia de Cajica por zona (% del NR de cerveza)</div>
+    <div class="callout c-blue" style="margin-bottom:10px;padding:8px 12px;font-size:11px">Cajica es #1 en <strong>todas las zonas sin excepción</strong>. Pero Centro Comercial es el menos dependiente (24.5%) y el más explorador (38.5% temporadas). El cliente de CC prueba más.</div>
+    <div class="cw" style="height:165px"><canvas id="sk3"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="ct">SKU premium y temporadas por zona (% del NR de cerveza)</div>
+    <div class="callout c-gold" style="margin-bottom:10px;padding:8px 12px;font-size:11px">El cliente <strong>cambia el comportamiento por zona, no solo la ubicación</strong>. CC y COM son más exigentes en paladar. COR y UNI son los más predecibles.</div>
+    <div class="cw" style="height:165px"><canvas id="sk4"></canvas></div>
+  </div>
+</div>
+<div id="skuProfiles"></div>
 </div>
 
+<!-- ════════════ RANKING ════════════ -->
+<div class="tc" id="tab-ranking">
+<div class="callout c-gold">
+  <span style="font-size:16px;flex-shrink:0">🏆</span>
+  <div><strong>Umbrales mínimos de viabilidad:</strong> PUBs deben facturar <strong>&gt;$200M NR/mes</strong> para ser estratégicos. BODEGAs deben superar <strong>&gt;$70M NR/mes</strong> (Chicó como referencia). Puntos por debajo se marcan en rojo — no son candidatos a expansión de ese formato.</div>
+</div>
+<div class="sec">Ranking estratégico de zonas</div>
+<div style="overflow-x:auto;margin-bottom:14px"><table id="rankTbl" style="width:100%;border-collapse:collapse;font-size:12px"></table></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">
   <div class="zbar" style="margin:0">
     <span class="zlbl">Zona:</span>
@@ -324,57 +355,143 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);font-
   </div>
 </div>
 <div class="card">
-  <div class="ct" id="rtitle">41 propios · P&L Abril 2026</div>
-  <div style="overflow-x:auto">
-    <table class="tbl" id="pdvTbl">
-      <thead><tr>
-        <th onclick="srt('n')"># PDV</th><th onclick="srt('f')">Fmt</th><th onclick="srt('z')">Zona</th>
-        <th onclick="srt('r')" style="text-align:right">NR Abr.</th>
-        <th onclick="srt('c')" style="text-align:right">Contrib %</th>
-        <th onclick="srt('a')" style="text-align:right">Arr %</th>
-        <th onclick="srt('fo')" style="text-align:right">Food %</th>
-        <th onclick="srt('ar')" style="text-align:right">m²</th>
-        <th onclick="srt('e')" style="text-align:right">NR/m²</th>
-        <th onclick="srt('ov')">Vs zona</th><th>Tag</th>
-      </tr></thead>
-      <tbody id="pdvBody"></tbody>
-    </table>
-  </div>
+  <div class="ct" id="rtitle">41 propios · P&L Abril 2026 · NR mensual promedio Ene-Abr</div>
+  <div style="overflow-x:auto"><table class="tbl" id="pdvTbl">
+    <thead><tr>
+      <th onclick="srt('n')"># PDV</th><th onclick="srt('f')">Fmt</th><th onclick="srt('z')">Zona</th>
+      <th onclick="srt('r')" style="text-align:right">NR/mes</th>
+      <th onclick="srt('c')" style="text-align:right">Contrib%</th>
+      <th onclick="srt('a')" style="text-align:right">Arr%</th>
+      <th onclick="srt('fo')" style="text-align:right">Food%</th>
+      <th onclick="srt('ar')" style="text-align:right">m²</th>
+      <th onclick="srt('e')" style="text-align:right">NR/m²</th>
+      <th onclick="srt('ov')">Vs zona</th><th>Tag</th>
+    </tr></thead>
+    <tbody id="pdvBody"></tbody>
+  </table></div>
 </div>
 </div>
 
-<!-- ═══════════ PRECIOS ═══════════ -->
-<div class="tc" id="tab-precios">
+<!-- ════════════ EFICIENCIA M2 ════════════ -->
+<div class="tc" id="tab-m2">
 <div class="callout c-gold">
-  <span style="font-size:16px;flex-shrink:0">💰</span>
-  <div><strong>Listas de precios activas · Mayo 2026.</strong> En Bogotá operan: <strong>Pub Lista A</strong> (todos los pubs propios y franquicias formato pub), <strong>Bodega Lista A</strong> (bodegas Bogotá), y <strong>Pub Lista B</strong> (franquicias pub tipo B). La recomendación de lista de precios aparece automáticamente en el Evaluador de Locales según la zona y formato ingresados. <strong>Bavaria sube +5.6%</strong> · BBC recupera entre +1.25pp y +1.60pp de margen.</div>
-</div>
-<div class="price-grid" id="pricingCards"></div>
-<div class="g2" style="margin-top:2px">
-  <div class="card">
-    <div class="ct">Comparativo BBC vs Bavaria — pinta por lista (COP)</div>
-    <div class="cw" style="height:220px"><canvas id="pr1"></canvas></div>
-  </div>
-  <div class="card">
-    <div class="ct">% ventaja BBC vs Bavaria por lista y SKU</div>
-    <div class="cw" style="height:220px"><canvas id="pr2"></canvas></div>
-  </div>
-</div>
-</div>
-
-<!-- ═══════════ EVALUADOR ═══════════ -->
-<div class="tc" id="tab-evaluador">
-<div class="callout c-blue">
-  <span style="font-size:16px;flex-shrink:0">🏗</span>
-  <div><strong>Evaluador de locales candidatos</strong> — Ingresa los datos y la herramienta proyecta viabilidad automáticamente usando los benchmarks reales de la zona (P&L Abril 2026). Incluye recomendación de lista de precios según zona y formato.</div>
+  <span style="font-size:16px;flex-shrink:0">📐</span>
+  <div><strong>Tamaño óptimo calculado con datos reales NR/m² (Ene-Abr 2026):</strong> PUBs: rango de oro <strong>150–250m²</strong>. Más de 300m² destruye eficiencia. BODEGAs: rango de oro <strong>25–80m²</strong>. Más de 100m² la eficiencia se desploma. Estos son los filtros base para cualquier evaluación de local nuevo.</div>
 </div>
 <div class="g2">
   <div class="card">
-    <div class="ct-lg">Datos del local</div>
+    <div class="ct">PUBs — NR mensual por m² (Ene-Abr 2026 avg) · umbral mínimo $200M NR</div>
+    <div id="m2PubChart" style="padding:4px 0"></div>
+  </div>
+  <div class="card">
+    <div class="ct">BODEGAs — NR mensual por m² · umbral mínimo $70M NR</div>
+    <div id="m2BodChart" style="padding:4px 0"></div>
+  </div>
+</div>
+<div class="g3" style="margin-top:4px">
+  <div class="card" style="border-color:var(--ok)">
+    <div class="ct-lg" style="color:var(--ok)">✅ Tamaño ganador PUB</div>
+    <div style="font-size:13px;font-weight:700;font-family:'DM Mono',monospace;margin-bottom:4px">150 – 250 m²</div>
+    <div style="font-size:12px;color:var(--mu);line-height:1.6">Los 5 PUBs más eficientes tienen entre 150 y 250m². El óptimo absoluto: Parque 93 (199m²) con $1.424K/m². Formato compacto en corredor premium.</div>
+  </div>
+  <div class="card" style="border-color:var(--ok)">
+    <div class="ct-lg" style="color:var(--ok)">✅ Tamaño ganador BODEGA</div>
+    <div style="font-size:13px;font-weight:700;font-family:'DM Mono',monospace;margin-bottom:4px">25 – 80 m²</div>
+    <div style="font-size:12px;color:var(--mu);line-height:1.6">Pasadena (25m²) y Imperial (32m²) son las más eficientes por m². Parkway (70m²) es el sweet spot ideal: eficiencia alta con capacidad suficiente para generar $70M+.</div>
+  </div>
+  <div class="card" style="border-color:var(--bad)">
+    <div class="ct-lg" style="color:var(--bad)">🚫 Tamaños a evitar</div>
+    <div style="font-size:13px;font-weight:700;font-family:'DM Mono',monospace;margin-bottom:4px">&gt;300m² PUBs · &gt;100m² BOD</div>
+    <div style="font-size:12px;color:var(--mu);line-height:1.6">Cedritos (500m²), Avda 19 (500m²), Movistar (500m²) son los peores. Terraza Pasteur (192m²) es la bodega más ineficiente. El tamaño grande destruye el margen antes de que el volumen pueda compensarlo.</div>
+  </div>
+</div>
+<div class="card" style="margin-top:13px;border-color:var(--gd)">
+  <div class="ct-lg">Escenario Candelaria — ¿Renegociar o convertir?</div>
+  <div id="candelariaScenario"></div>
+</div>
+</div>
+
+<!-- ════════════ PRECIOS ════════════ -->
+<div class="tc" id="tab-precios">
+<div class="callout c-gold">
+  <span style="font-size:16px;flex-shrink:0">💰</span>
+  <div><strong>Posicionamiento de precios BBC vs competencia — Abril 2026.</strong> Fuente: archivo de precios de competencia Abr 2026 (Irish, Mono, Germania, Beer Station, BEER, 3 Cordilleras) + propuesta PTC Mayo 2026 BBC. Bavaria excluido — es el proveedor, no un competidor. Bruder: sin datos disponibles. <strong>Conclusión clave: BBC PUB es el más caro del mercado en pinta ALE. Solo BEER cobra más.</strong></div>
+</div>
+<div class="sec">Benchmark pinta (500ml) — SKU de referencia para comparación de zonas</div>
+<div class="g2" style="margin-bottom:14px">
+  <div class="card">
+    <div class="ct">Pinta ALE/Core (comparable a Cajica) — precios reales Abr 2026 + BBC propuesta Jun 2026</div>
+    <div class="cw" style="height:250px"><canvas id="pr1"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="ct">Pinta Lager — precios reales Abr 2026 + BBC propuesta Jun 2026</div>
+    <div class="cw" style="height:250px"><canvas id="pr2"></canvas></div>
+  </div>
+</div>
+<div class="card" style="margin-bottom:14px">
+  <div class="ct">Tabla comparativa completa — Pinta · Jarra · Vaso</div>
+  <table class="price-comp-tbl" id="priceTable"></table>
+</div>
+<div class="g2">
+  <div class="card">
+    <div class="ct">Jarra ALE (1600ml) — precios reales</div>
+    <div class="cw" style="height:220px"><canvas id="pr3"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="ct-lg">Interpretación estratégica</div>
+    <div id="priceNarr"></div>
+  </div>
+</div>
+</div>
+
+<!-- ════════════ COMPETENCIA ════════════ -->
+<div class="tc" id="tab-competencia">
+<div class="callout c-red">
+  <span style="font-size:16px;flex-shrink:0">🔴</span>
+  <div><strong>Competencia mapeada · Mayo 2026</strong> — 29 locales de 10 marcas georreferenciados y clasificados. Fuente: Google Places + archivo de precios Abr 2026 + cartas de marca. <strong>Zona Comercial concentra el 80% de la competencia directa.</strong> BBC PUB es el más caro del mercado — 30% por encima del Irish en pinta ALE.</div>
+</div>
+<div style="display:grid;grid-template-columns:300px 1fr;gap:14px;margin-bottom:14px">
+  <div class="map-outer">
+    <div class="ct">Mapa BBC + Competencia</div>
+    <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:8px">
+      <button class="map-ctrl-btn on" onclick="setCompV('ambos',this)">BBC + Comp</button>
+      <button class="map-ctrl-btn" onclick="setCompV('comp',this)">Solo comp.</button>
+      <button class="map-ctrl-btn" onclick="setCompV('bbc',this)">Solo BBC</button>
+    </div>
+    <svg id="compMap" viewBox="0 0 300 380" style="display:block;width:100%;background:var(--bg);border-radius:8px"></svg>
+    <div id="compMapLeg" style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:6px;font-size:10px;color:var(--mu)"></div>
+  </div>
+  <div>
+    <div class="sec">Densidad competidores por zona</div>
+    <div id="compDensity" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px"></div>
+    <div class="sec">Conclusiones de precios</div>
+    <div class="callout c-red" style="margin-bottom:8px">
+      <span style="font-size:14px;flex-shrink:0">⚠️</span>
+      <div><strong>BBC PUB propuesto ($24.500 Cajica pinta) es el más caro del mercado.</strong> Irish cobra $18.900 (−23%), Mono Bandido $21.900 (−11%), Germania $20.900 (−15%). Solo BEER ($25.000) cobra más. BBC no compite por precio — compite por experiencia y producto. Eso funciona en Parque 93, Calle 85 y Salitre. No funciona en puntos con contribución baja.</div>
+    </div>
+    <div class="callout c-ok">
+      <span style="font-size:14px;flex-shrink:0">✅</span>
+      <div><strong>BBC BODEGA propuesta ($20.000) es competitiva.</strong> Queda entre Irish Especial ($19.900) y Germania ($20.900). Beer Station revende BBC a $23.900 — más caro que BBC propio. La propuesta de bodega tiene posicionamiento de precio sano.</div>
+    </div>
+  </div>
+</div>
+<div class="sec">Fichas por marca</div>
+<div id="brandCards"></div>
+</div>
+
+<!-- ════════════ EVALUADOR ════════════ -->
+<div class="tc" id="tab-evaluador">
+<div class="callout c-blue">
+  <span style="font-size:16px;flex-shrink:0">🏗</span>
+  <div><strong>Evaluador de locales candidatos</strong> — Proyecta viabilidad usando benchmarks reales P&L Abril 2026. Incluye recomendación de lista de precios y alerta si el local no supera los umbrales mínimos (PUB &gt;$200M · BOD &gt;$70M). Zona Universitaria marcada en alerta.</div>
+</div>
+<div class="g2">
+  <div class="card">
+    <div class="ct-lg">Datos del local candidato</div>
     <div class="form-grid">
       <div class="fg" style="grid-column:span 2">
         <label>Dirección / descripción del local</label>
-        <input type="text" id="f-dir" placeholder="Ej: Calle 85 # 15-22, El Chicó · 2do piso" />
+        <input type="text" id="f-dir" placeholder="Ej: Calle 85 # 13-06 · 150m² · corredor gastronómico" />
       </div>
       <div class="fg">
         <label>Tipo de operación</label>
@@ -386,20 +503,20 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);font-
       <div class="fg">
         <label>Zona BBC</label>
         <select id="f-zone" onchange="updateBench()">
-          <option value="COM">Zona Comercial</option>
-          <option value="CC">Centro Comercial</option>
-          <option value="COR">Zona Corporativa</option>
-          <option value="UNI">Zona Universitaria</option>
-          <option value="RES">Zona Residencial</option>
+          <option value="COM">Zona Comercial ✅</option>
+          <option value="CC">Centro Comercial (solo PUBs)</option>
+          <option value="COR">Zona Corporativa ✅</option>
+          <option value="UNI">Zona Universitaria ⚠️ Cautela</option>
+          <option value="RES">Zona Residencial (solo estrato 5+)</option>
         </select>
       </div>
       <div class="fg">
         <label>Área m²</label>
-        <input type="number" id="f-area" placeholder="Ej: 80" min="10" max="1000" />
+        <input type="number" id="f-area" placeholder="Ej: 150" min="10" max="600" />
       </div>
       <div class="fg">
         <label>Arriendo mensual (COP)</label>
-        <input type="number" id="f-arr" placeholder="Ej: 9500000" min="500000" />
+        <input type="number" id="f-arr" placeholder="Ej: 18000000" min="1000000" />
       </div>
       <div class="fg" style="grid-column:span 2">
         <label>Contexto del local</label>
@@ -422,67 +539,52 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);font-
 <div id="resultPanel"></div>
 </div>
 
-<!-- ═══════════ NARRATIVA ═══════════ -->
+<!-- ════════════ NARRATIVA ════════════ -->
 <div class="tc" id="tab-narrativa">
 <div class="g2">
 <div>
-  <div class="sec">Análisis estratégico — 5 hallazgos clave</div>
+  <div class="sec">Hallazgos clave — junio 2026</div>
   <div class="nblk" style="border-color:var(--COM)">
-    <div class="nblk-h" style="color:var(--COM)">1. Ticket y mesa: Zona Comercial lidera pero por comportamiento, no por precio</div>
-    <div class="nblk-b">El TK de $192K en Zona Comercial equivale a 9.4 pintas clásicas Pub A — en realidad refleja mesa de 2-3 personas con consumo mixto (cerveza + tabla/picada). En Zona Corporativa, el TK de Bodega de $82K es el más eficiente del sistema: 4.7 pintas por visita, típico del almuerzo ejecutivo. El PTC +5.6%/+7.6% amplía la ventaja vs Bavaria a $3K-5K por pinta — argumento de precio clave para el mercado corporativo y universitario.</div>
+    <div class="nblk-h" style="color:var(--COM)">1. El cliente SÍ cambia por zona — no solo el corredor</div>
+    <div class="nblk-b">Centro Comercial es la zona con el cliente más explorador del portafolio (38.5% temporadas, Cajica solo 24.5%). Zona Comercial tiene el segundo mayor share premium (34.8%). En cambio, Corporativa y Universitaria son las más predecibles (Cajica 37-38%, temporadas bajas). El patrón es claro: a mayor sofisticación del corredor, mayor exploración de producto. El licor es uniforme (9-13%) — sube con el formato PUB, no con la zona.</div>
   </div>
   <div class="nblk" style="border-color:var(--COR)">
-    <div class="nblk-h" style="color:var(--COR)">2. Tráfico: Corporativa = única zona donde L-J supera al fin de semana (64% vs 36%)</div>
-    <div class="nblk-b">Esta diferencia define un modelo operacional distinto: menor dotación de personal los fines de semana, mayor enfoque en almuerzo y happy hour. Centro Comercial y Residencial son los más dependientes del FDS (61% y 66%), lo que los hace más vulnerables a temporadas bajas y puentes. Zona Comercial tiene el perfil más balanceado (57% FDS), ideal para caja estable.</div>
+    <div class="nblk-h" style="color:var(--COR)">2. Corporativa: la única zona donde el cliente va entre semana — y la BODEGA supera al PUB</div>
+    <div class="nblk-b">64% de ventas de L-J (vs 36-66% FDS en el resto). BODEGA CORFERIAS (29.9%) supera en contribución al PUB SALITRE (27.0%). El trabajador corporativo promedia 4.7 pintas/visita en bodega — el consumidor más eficiente del sistema. Esta zona justifica 2-3 bodegas adicionales en el eje Calle 26/Salitre oeste sin saturación visible.</div>
+  </div>
+  <div class="nblk" style="border-color:var(--bad)">
+    <div class="nblk-h" style="color:var(--bad)">3. BBC PUB es el más caro del mercado — y eso requiere justificarlo con experiencia</div>
+    <div class="nblk-b">Con la propuesta PTC, BBC PUB Cajica pinta queda a $24.500: Irish $18.900 (BBC +30%), Mono Bandido $21.900 (BBC +12%), Germania $20.900 (BBC +17%). Solo BEER ($25.000) cobra más. Esto es una decisión estratégica consciente que funciona en Parque 93, Calle 85 y Salitre — pero en puntos con contribución baja (Candelaria 14.2%, Belaíre 20.8%) el precio premium sin experiencia premium es el problema de fondo, no el arriendo.</div>
   </div>
   <div class="nblk" style="border-color:var(--UNI)">
-    <div class="nblk-h" style="color:var(--UNI)">3. Perfil consumidor: la brecha de captura más grande está en Zona Universitaria</div>
-    <div class="nblk-b">200,000 estudiantes y solo 6 puntos BBC (4 propios + 2 franquicias, incluyendo Héroes recién reclasificado). El TK bajo ($55K Bodega) no es debilidad — es frecuencia alta con ticket por debajo del potencial. La Bodega Héroes en Zona Universitaria (-23.9% contrib.) está en ramp-up y aún no captura ese perfil. El PTC +7.62% en Bodega A suma solo $3-4K por visita al estudiante, nivel tolerable sin impactar el tráfico.</div>
-  </div>
-  <div class="nblk" style="border-color:var(--CC)">
-    <div class="nblk-h" style="color:var(--CC)">4. Centro Comercial: el arriendo destruye el margen de las BODEGAs</div>
-    <div class="nblk-b">Las Bodegas en CC tienen contribución promedio de -2.8% — están en pérdida. La carga de arriendo (25-37% del NR) no se puede compensar con el volumen de un formato pequeño. Solo PUBs compactos en CCs premium (Centro Mayor 24.8%, Plaza Américas 21.4%) son viables. Plaza Claro (nuevo toolkit, CC) tiene 16.7% de contribución y arriendo del 22.9% — está en ramp-up pero el camino es largo.</div>
+    <div class="nblk-h" style="color:var(--UNI)">4. Zona Universitaria — recomendación revisada: NO expandir</div>
+    <div class="nblk-b">BBC no compite con el segmento estudiantil. El Irish cobra $18.900 pinta ALE, Germania $20.900. BBC PUB propone $24.500 — 30% más caro. El arriendo es desproporcionado vs NR. HÉROES arrancó excesivamente lento (NR promedio $1M/mes vs benchmark $70M). PUB CANDELARIA genera $70M/mes con 22.9% arriendo — con renegociación del arriendo al 70% (de $23.9M a ~$14M), la contribución subiría de 14.2% a 20%+ sin cambiar nada más. Ese es el movimiento a hacer, no abrir más puntos.</div>
   </div>
   <div class="nblk" style="border-color:var(--gd)" style="background:var(--gd-bg)">
-    <div class="nblk-h" style="color:#6A4A00">5. Toolkit de arquitectura: COLINA valida el concepto, HÉROES necesita más tiempo</div>
-    <div class="nblk-b">PUB COLINA (remodelado mar. 2026) tiene el food share más alto del sistema: 26.8%. El nuevo diseño está impulsando el consumo de alimentos exactamente como se esperaba. BOD CHICÓ (nuevo toolkit, dic. 2026): 32.8% contrib. en su primer mes — por encima del avg de bodegas COM (24.8%). BOD HÉROES: -23.9% contrib., arriendo 37.2%, NR $16M — necesita al menos 6 meses más para evaluar, dado que fue trasladada a Zona Universitaria y tiene potencial de captura del clúster Chapinero universitario.</div>
+    <div class="nblk-h" style="color:#6A4000">5. Los puntos estrella tienen 4 cosas en común — ese es el filtro de expansión</div>
+    <div class="nblk-b"><strong>Parque 93, Calle 85, Salitre, Andino</strong>: (1) Están en el corredor activo — el cliente los encuentra, no los busca. (2) Arriendo entre 12-22% del NR. (3) 150-250m² para PUBs. (4) Food share ≥20%. Cualquier local nuevo que no cumpla las 4 condiciones no abre. El umbral de NR es la señal más clara: PUB &gt;$200M mes, BODEGA &gt;$70M mes. Chicó ($54M/mes) todavía no llega al umbral de bodega — está en ramp-up y es el caso a seguir.</div>
   </div>
 </div>
 <div>
-  <div class="sec">Recomendaciones de expansión</div>
-  <div class="nblk" style="border-color:var(--UNI)">
-    <div class="nblk-h" style="color:var(--UNI)">#1 BODEGA · Zona Universitaria — apertura inmediata · 3-4 nuevas bodegas</div>
-    <div class="nblk-b">El formato BODEGA rinde 23.9% de contribución en esta zona vs 14.2% del PUB. Los arriendos en La Candelaria y Chapinero bajo están entre $4-8M/mes para 40-70m². Lista recomendada: Bodega A. Target: radio Javeriana–Los Andes–Rosario–Externado. Payback estimado: 8-12 meses. El PTC +7.62% en Bodega A mejora el margen de cada nueva bodega en aprox. $3M/mes sin afectar el tráfico estudiantil.</div>
-  </div>
-  <div class="nblk" style="border-color:var(--COR)">
-    <div class="nblk-h" style="color:var(--COR)">#2 BODEGA · Zona Corporativa — eje Salitre-Conecta-WTC · 2-3 nuevas bodegas</div>
-    <div class="nblk-b">BOD CORFERIAS (29.9%) y BOD CALLE 100 (23.2%) confirman el formato. Locales de 40-70m² en plataformas comerciales de edificios de oficinas con arriendos $8-15M/mes. Lista recomendada: Bodega A. El trabajador corporativo es el consumidor más eficiente del sistema en bodega: 4.7 pintas por visita, 32 tickets/día. Priorizar Av. 26 occidente y el eje Calle 72-80 empresarial.</div>
-  </div>
-  <div class="nblk" style="border-color:var(--COM)">
-    <div class="nblk-h" style="color:var(--COM)">#3 PUB · Zona Comercial sur — PUBs compactos (&lt;150m²) en corredores con arriendo &lt;18%</div>
-    <div class="nblk-b">PUB SAN MARTÍN (38.4%, 250m², COP $182M) y PUB GALERÍAS (29.6%, 200m²) demuestran que el corredor sur tiene los mejores arriendos del sistema. Buscar locales de 100-200m² en Galerías, Teusaquillo, Parkway y Restrepo. <strong>Evitar PUBs &gt;300m² en el norte</strong>: Cedritos (500m², 11.1% contrib.) y Avda 19 (500m², 2.4%) son los peores del sistema. Lista recomendada: Pub A.</div>
-  </div>
-  <div class="nblk" style="border-color:var(--bad)">
-    <div class="nblk-h" style="color:var(--bad)">🚫 NO abrir: BODEGAS en Centro Comercial · PUBs grandes en norte residencial</div>
-    <div class="nblk-b">Las bodegas en CC están en pérdida promedio. Ni el PTC ni el incremento de tráfico pueden compensar arriendos del 25-37%. Los PUBs grandes en el norte (Cedritos, Usaquén norte) tienen arriendos del 33-37% que destruyen el margen sin importar el NR. La regla de oro: Bodega BBC viable si arriendo &lt; 20% del NR proyectado. PUB BBC viable si arriendo &lt; 18% del NR proyectado.</div>
-  </div>
-  <div style="background:var(--gd-bg);border:1.5px solid var(--gd-bd);border-radius:var(--rl);padding:13px 15px">
-    <div style="font-size:12px;font-weight:700;color:#6A4000;margin-bottom:6px">🎯 Conclusión ejecutiva — PTC + Expansión</div>
-    <div style="font-size:12px;color:#5A3800;line-height:1.7">El incremento PTC propuesto (+7.6% Bodega A) llega en el momento exacto de aceleración de bodegas. Cada nueva bodega bien ubicada (40-70m², arriendo &lt;$10M) en Zona Universitaria o Corporativa tiene payback de 8-14 meses a tasas de contribución del 23-30%. BBC tiene ventaja competitiva de precio vs Bavaria en todos los formatos — el PTC la amplía, no la reduce.</div>
+  <div class="sec">Prioridad de expansión — actualizada Jun 2026</div>
+  <div id="priorlist"></div>
+  <div class="callout c-gold" style="margin-top:14px">
+    <div class="callout-icon" style="font-size:16px;flex-shrink:0">🎯</div>
+    <div style="font-size:12px;color:#4A3000;line-height:1.7"><strong>La regla de oro:</strong> BODEGA BBC viable si arriendo &lt;20% del NR proyectado. PUB BBC viable si arriendo &lt;18% del NR proyectado. El incremento PTC +7.6% en Bodega A llega en el momento correcto para las bodegas bien ubicadas — mejora el margen sin afectar la competitividad (BBC BODEGA sigue siendo más barata que German y el Irish).</div>
   </div>
 </div>
 </div>
 </div>
 
 <script>
-const PDVS=[["BD001", "PUB ANDINO", "PUB", "COM", 4.6675486, -74.0533974, 200, 27.2, 22.9, 20.3, false, false], ["BD002", "PUB AVDA 19", "PUB", "COM", 4.7014448, -74.0492089, 500, 2.4, 33.6, 13.8, false, false], ["BD003", "PUB PARQUE 93", "PUB", "COM", 4.6758123, -74.0476627, 199, 30.2, 14.4, 22.8, false, false], ["BD004", "PUB USAQU\u00c9N", "PUB", "COM", 4.6955392, -74.0301332, 200, 13.9, 34.3, 18.2, false, false], ["BD005", "PUB CEDRITOS", "PUB", "COM", 4.7223283, -74.0465222, 500, 11.1, 37.0, 15.4, false, false], ["BD006", "PUB CALLE 85", "PUB", "COM", 4.6694288, -74.0535314, 350, 32.8, 16.1, 24.2, false, false], ["BD007", "PUB ROSALES", "PUB", "COM", 4.6541949, -74.05375, 180, 22.1, 18.9, 19.8, false, false], ["BD009", "PUB PEPE SIERRA", "PUB", "COM", 4.6977024, -74.0458895, 161, 20.4, 19.2, 17.3, false, false], ["BD011", "PUB TIT\u00c1N", "PUB", "COM", 4.6948684, -74.0862551, 230, 28.9, 16.8, 21.4, false, false], ["BD012", "PUB GALER\u00cdAS", "PUB", "COM", 4.6426338, -74.0735066, 200, 29.6, 18.2, 22.9, false, false], ["BD013", "PUB SAN MART\u00cdN", "PUB", "COM", 4.6187413, -74.0678212, 250, 38.4, 12.1, 25.8, false, false], ["BD020", "PUB CALLE 63", "PUB", "COM", 4.6484319, -74.0602499, 172, 28.2, 17.5, 21.6, false, false], ["BD021", "PUB MOVISTAR", "PUB", "COM", 4.6487278, -74.077305, 500, 20.8, 21.4, 18.9, false, false], ["BD053", "BOD LOURDES", "BOD", "COM", 4.65007, -74.063139, 45, 31.6, 14.2, 10.2, false, false], ["BD056", "BOD RESTREPO", "BOD", "COM", 4.584142, -74.099479, 62, 22.4, 16.8, 9.8, false, false], ["BD059", "MINIPUB CL 97", "BOD", "COM", 4.6857326, -74.0569611, 295, 10.2, 22.1, 8.4, false, false], ["BD060", "BOD PARKWAY", "BOD", "COM", 4.629566, -74.074938, 70, 47.6, 8.8, 11.2, false, false], ["BD061", "BOD CALLE 67", "BOD", "COM", 4.653401, -74.062471, 40, 28.1, 14.6, 9.6, false, false], ["BD062", "BOD CHIC\u00d3", "BOD", "COM", 4.6826961, -74.0460713, 100, 32.8, 15.0, 12.4, true, false], ["BD066", "BOD CALLE 93", "BOD", "COM", 4.675882, -74.047715, 98, 29.6, 14.8, 11.8, false, false], ["BD067", "BOD PORTAL 80", "BOD", "COM", 4.710366, -74.111564, 45, 18.2, 18.4, 8.2, false, false], ["BD014", "PUB CENTRO MAYOR", "PUB", "CC", 4.5918883, -74.1235783, 150, 24.8, 18.2, 25.4, false, false], ["BD016", "PUB PL AM\u00c9RICAS", "PUB", "CC", 4.6193252, -74.1336829, 360, 21.4, 22.4, 22.8, false, false], ["BD017", "PUB PL CENTRAL", "PUB", "CC", 4.6320627, -74.1153258, 200, 21.4, 22.4, 20.2, false, false], ["BD054", "BOD DIVER PLAZA", "BOD", "CC", 4.7017925, -74.1154362, 211, -0.6, 28.2, 7.8, false, false], ["BD069", "BOD PLAZA CLARO", "BOD", "CC", 4.651359, -74.1065611, 80, 16.7, 22.9, 8.8, true, false], ["BD008", "PUB SALITRE", "PUB", "COR", 4.6558214, -74.1061631, 250, 27.0, 21.4, 24.8, false, false], ["BD019", "PUB CONECTA", "PUB", "COR", 4.6828244, -74.1197655, 234, 21.2, 22.4, 21.8, false, false], ["BD055", "BOD CORFERIAS", "BOD", "COR", 4.631067, -74.086729, 48, 29.9, 14.8, 12.4, false, false], ["BD068", "BOD CALLE 100", "BOD", "COR", 4.685326, -74.050373, 70, 23.2, 18.4, 11.8, false, false], ["BD010", "PUB CANDELARIA", "PUB", "UNI", 4.6003575, -74.0700897, 150, 14.2, 22.9, 14.2, false, false], ["BD050", "BOD TERRAZA PASTEUR", "BOD", "UNI", 4.609579, -74.070167, 192, 25.1, 18.2, 8.8, false, false], ["BD058", "BOD CALLE 43", "BOD", "UNI", 4.630825, -74.066312, 60, 22.7, 19.2, 7.6, false, false], ["BD063", "BOD H\u00c9ROES", "BOD", "UNI", 4.6661109, -74.0627932, 60, -23.9, 37.2, 5.2, true, false], ["BD015", "PUB BELA\u00cdRE", "PUB", "RES", 4.7270529, -74.024304, 126, 20.8, 18.2, 18.4, false, false], ["BD018", "PUB COLINA", "PUB", "RES", 4.7293654, -74.0674228, 190, 26.8, 14.2, 26.8, false, true], ["BD051", "BOD VILLA PRADO", "BOD", "RES", 4.754586, -74.04944, 60, 12.4, 14.8, 7.2, false, false], ["BD052", "BOD PASADENA", "BOD", "RES", 4.691396, -74.062682, 25, 18.4, 16.4, 8.2, false, false], ["BD057", "BOD BOSA CENTRO", "BOD", "RES", 4.6082445, -74.184651, 40, 8.2, 18.4, 6.8, false, false], ["BD064", "BOD MODELO", "BOD", "RES", 4.669127, -74.083119, 145, 10.8, 22.4, 7.4, false, false], ["BD065", "BOD IMPERIAL", "BOD", "RES", 4.7495221, -74.094418, 32, 18.8, 12.4, 8.8, false, false]];
-const FRANQS=[["B33", "BEER PALS JAVERIANA", "BOD", "UNI", 4.62886, -74.06528, 86], ["B17", "BEER PALS CL 109", "BOD", "RES", 4.69531, -74.05007, 44], ["B22", "EL BREWER COLINA 152", "BOD", "CC", 4.73837, -74.06546, 48], ["B27", "NUESTRO BOGOT\u00c1", "BOD", "CC", 4.6832, -74.11685, 127], ["B15", "HARBOUR ALSACIA", "BOD", "CC", 4.64538, -74.12977, 70], ["B19", "HARBOUR HAYUELOS", "BOD", "CC", 4.66391, -74.1305, 60], ["B04", "VANDELAY UNICENTRO", "BOD", "CC", 4.7022, -74.04338, 75], ["B20", "AHG CALLE 165", "BOD", "RES", 4.74704, -74.04831, 52], ["B40", "AHG GRAN ESTACI\u00d3N", "BOD", "COR", 4.64823, -74.10146, 80], ["B23", "AHG CE 127 (PUB)", "PUB", "COR", 4.70975, -74.06156, 102], ["B30", "AHG UNICENTRO OCC.", "BOD", "CC", 4.72367, -74.11496, 70], ["B41", "KUZUDAMA MALL PLAZA", "BOD", "COM", 4.61807, -74.08823, 72], ["B14", "OLD STYLE TEQUENDAMA", "BOD", "COM", 4.6129, -74.07068, 85], ["B29", "WTC CALLE 100", "BOD", "COR", 4.68067, -74.04094, 50], ["B16", "POLA SALITRE", "BOD", "COR", 4.6393, -74.09806, 58], ["B31", "BOD CALLE 90", "BOD", "COM", 4.67414, -74.05274, 90], ["5", "PUB CHAPINERO KUZUDAMA", "PUB", "COM", 4.64386, -74.06127, 78], ["8", "PUB SANTAF\u00c9 KUZUDAMA", "PUB", "CC", 4.76323, -74.04593, 126], ["4", "PUB VILLA DEL R\u00cdO", "PUB", "CC", 4.59862, -74.15227, 174], ["6", "VOLANDO ALTO CL 19", "PUB", "COM", 4.60397, -74.06916, 100], ["B07", "ZONA BBC CL 140", "BOD", "RES", 4.72036, -74.03852, 65], ["B12", "ZONA BBC PORTO ALEGRE", "BOD", "CC", 4.7278, -74.06503, 90], ["B26", "ZONA BBC CL 150", "BOD", "RES", 4.73202, -74.04508, 65], ["B01", "ZONA BBC GRANADA HILLS", "BOD", "COM", 4.72941, -74.04913, 50], ["B09", "CANDELARIA FRQ", "BOD", "UNI", 4.59713, -74.07126, 42]];
-const ZONES={"COM": {"name": "Zona Comercial", "c": "#2A5E0E", "bg": "#E8F3DA", "tk_pub": 192, "tk_bod": 95, "contrib_pub": 28.1, "contrib_bod": 24.8, "arr_pub": 18.0, "arr_bod": 16.0, "food_pub": 22.0, "food_bod": 10.5, "tix_pub": 45, "tix_bod": 28, "fds": 57, "sat": "Media-alta", "pot_pub": "Medio", "pot_bod": "Medio-alto", "desc": "Corredor gastron\u00f3mico con vida nocturna (Parque 93, Calle 85, Rosales, Usaqu\u00e9n, Galer\u00edas, Parkway). Estratos 3-6."}, "CC": {"name": "Centro Comercial", "c": "#8A6A08", "bg": "#FBF3E0", "tk_pub": 168, "tk_bod": 62, "contrib_pub": 22.5, "contrib_bod": -2.8, "arr_pub": 19.5, "arr_bod": 28.0, "food_pub": 24.0, "food_bod": 8.0, "tix_pub": 52, "tix_bod": 18, "fds": 61, "sat": "Alta", "pot_pub": "Bajo-medio", "pot_bod": "Muy bajo", "desc": "Dentro de centros comerciales (Centro Mayor, Pl. Am\u00e9ricas, Pl. Central, Hayuelos, Santaf\u00e9, Unicentro). Tr\u00e1fico dependiente del mall."}, "COR": {"name": "Zona Corporativa", "c": "#6A1818", "bg": "#FAE8E8", "tk_pub": 185, "tk_bod": 82, "contrib_pub": 24.1, "contrib_bod": 26.6, "arr_pub": 21.4, "arr_bod": 17.4, "food_pub": 23.0, "food_bod": 12.0, "tix_pub": 38, "tix_bod": 32, "fds": 36, "sat": "Baja", "pot_pub": "Alto", "pot_bod": "Alto", "desc": "Oficinas y parques empresariales (Salitre, Conecta Fontib\u00f3n, Corferias, WTC Calle 100, CE 127). Consumo L-V."}, "UNI": {"name": "Z. Universitaria", "c": "#0E3E8E", "bg": "#E0ECFB", "tk_pub": 128, "tk_bod": 55, "contrib_pub": 14.2, "contrib_bod": 23.9, "arr_pub": 22.9, "arr_bod": 18.6, "food_pub": 14.0, "food_bod": 8.0, "tix_pub": 41, "tix_bod": 35, "fds": 48, "sat": "Muy baja", "pot_pub": "Medio", "pot_bod": "M\u00e1ximo", "desc": "Cl\u00faster universitario (La Candelaria, Calle 43, Javeriana, Los Andes, Rosario, Externado). 200,000+ estudiantes."}, "RES": {"name": "Zona Residencial", "c": "#3A6814", "bg": "#E8F6DA", "tk_pub": 95, "tk_bod": 42, "contrib_pub": 18.3, "contrib_bod": 14.1, "arr_pub": 16.0, "arr_bod": 12.0, "food_pub": 20.5, "food_bod": 7.0, "tix_pub": 28, "tix_bod": 18, "fds": 66, "sat": "Media", "pot_pub": "Bajo", "pot_bod": "Bajo", "desc": "Barrios residenciales (Colina, Bela\u00edre, Pasadena, Imperial, Villa del Prado, Bosa). Clientela local, alta dependencia FDS."}};
-const PRICING={"PUB_A": {"lager_vaso": 14500, "lager_pinta": 20500, "lager_jarra": 56000, "lager_jirafa": 100000, "premium_vaso": 17500, "premium_pinta": 24000, "premium_jarra": 65500, "flagship_vaso": 18000, "flagship_pinta": 24500, "flagship_jarra": 70000, "ponderado": 20500, "canal": "Pub A"}, "PUB_B": {"lager_vaso": 13500, "lager_pinta": 18500, "lager_jarra": 52000, "lager_jirafa": 95000, "premium_vaso": 16000, "premium_pinta": 22000, "premium_jarra": 60000, "flagship_vaso": 17000, "flagship_pinta": 23000, "flagship_jarra": 65000, "ponderado": 18500, "canal": "Pub B"}, "BOD_A": {"lager_vaso": 13000, "lager_pinta": 17500, "lager_jarra": 49900, "lager_jirafa": 88900, "premium_vaso": 14000, "premium_pinta": 19500, "premium_jarra": 53900, "flagship_vaso": 14500, "flagship_pinta": 20000, "flagship_jarra": 55900, "ponderado": 17500, "canal": "Bodega A"}};
-const MAP_LABELS=[[4.71, -74.072, "SUBA", 8], [4.695, -74.046, "USAQU\u00c9N", 8], [4.676, -74.049, "PARQUE 93", 7], [4.667, -74.053, "CALLE 85", 7], [4.65, -74.064, "CHAPINERO", 8], [4.641, -74.073, "GALER\u00cdAS", 7], [4.631, -74.075, "PARKWAY", 7], [4.618, -74.068, "SAN MART\u00cdN", 7], [4.605, -74.07, "LA CANDELARIA", 7], [4.592, -74.124, "CENTRO MAYOR", 7], [4.62, -74.133, "PL. AM\u00c9RICAS", 7], [4.655, -74.106, "SALITRE", 8], [4.632, -74.116, "PL. CENTRAL", 7], [4.683, -74.12, "CONECTA", 7], [4.729, -74.067, "COLINA C.", 7]];
-const LOCS=[{"name": "Usaqu\u00e9n", "color": "#2A5E0E", "zone": "COM", "pts": "224,42 288,46 292,102 258,108 230,98 218,72"}, {"name": "Suba", "color": "#3A6814", "zone": "RES", "pts": "118,38 224,42 218,72 178,92 148,110 112,104 98,76"}, {"name": "Engativ\u00e1", "color": "#8A6A08", "zone": "CC", "pts": "98,142 175,138 198,162 198,196 148,200 102,196 88,174"}, {"name": "Barrios U.", "color": "#2A5E0E", "zone": "COM", "pts": "175,138 210,132 228,150 218,172 198,162"}, {"name": "Chapinero", "color": "#2A5E0E", "zone": "COM", "pts": "210,132 250,128 260,162 242,178 218,172 228,150"}, {"name": "Teusaquillo", "color": "#6A1818", "zone": "COR", "pts": "148,200 198,196 212,218 192,238 158,236 138,220"}, {"name": "Fontib\u00f3n", "color": "#6A1818", "zone": "COR", "pts": "88,186 148,186 148,200 138,220 108,222 82,206"}, {"name": "Kennedy", "color": "#8A6A08", "zone": "CC", "pts": "74,218 138,220 144,252 134,274 98,278 68,258 62,240"}, {"name": "Pta. Aranda", "color": "#8A6A08", "zone": "CC", "pts": "138,220 168,240 168,260 144,268 134,274 144,252"}, {"name": "Santaf\u00e9", "color": "#0E3E8E", "zone": "UNI", "pts": "192,238 228,240 228,268 202,280 168,268 168,240"}, {"name": "La Candelaria", "color": "#0E3E8E", "zone": "UNI", "pts": "202,280 228,268 228,290 210,294 196,284"}, {"name": "A. Nari\u00f1o", "color": "#8A6A08", "zone": "CC", "pts": "168,268 202,280 196,284 186,300 162,298 154,282"}, {"name": "Rafael Uribe", "color": "#3A6814", "zone": "RES", "pts": "186,300 210,294 218,316 202,328 180,322 170,308"}, {"name": "Ciudad Bol.", "color": "#3A6814", "zone": "RES", "pts": "102,280 154,282 162,298 148,318 118,328 88,318 78,298"}, {"name": "Bosa", "color": "#3A6814", "zone": "RES", "pts": "48,256 98,278 98,318 78,328 52,312 38,284"}];
+const PDVS=[["BD001", "PUB ANDINO", "PUB", "COM", 4.6675486, -74.0533974, 200, 27.2, 22.9, 20.3, false, false], ["BD002", "PUB AVDA 19", "PUB", "COM", 4.7014448, -74.0492089, 500, 2.4, 33.6, 13.8, false, false], ["BD003", "PUB PARQUE 93", "PUB", "COM", 4.6758123, -74.0476627, 199, 30.2, 14.4, 22.8, false, false], ["BD004", "PUB USAQUÉN", "PUB", "COM", 4.6955392, -74.0301332, 200, 13.9, 34.3, 18.2, false, false], ["BD005", "PUB CEDRITOS", "PUB", "COM", 4.7223283, -74.0465222, 500, 11.1, 37.0, 15.4, false, false], ["BD006", "PUB CALLE 85", "PUB", "COM", 4.6694288, -74.0535314, 350, 32.8, 16.1, 24.2, false, false], ["BD007", "PUB ROSALES", "PUB", "COM", 4.6541949, -74.05375, 180, 22.1, 18.9, 19.8, false, false], ["BD009", "PUB PEPE SIERRA", "PUB", "COM", 4.6977024, -74.0458895, 161, 20.4, 19.2, 17.3, false, false], ["BD011", "PUB TITÁN", "PUB", "COM", 4.6948684, -74.0862551, 230, 28.9, 16.8, 21.4, false, false], ["BD012", "PUB GALERÍAS", "PUB", "COM", 4.6426338, -74.0735066, 200, 29.6, 18.2, 22.9, false, false], ["BD013", "PUB SAN MARTÍN", "PUB", "COM", 4.6187413, -74.0678212, 250, 38.4, 12.1, 25.8, false, false], ["BD020", "PUB CALLE 63", "PUB", "COM", 4.6484319, -74.0602499, 172, 28.2, 17.5, 21.6, false, false], ["BD021", "PUB MOVISTAR", "PUB", "COM", 4.6487278, -74.077305, 500, 20.8, 21.4, 18.9, false, false], ["BD053", "BOD LOURDES", "BOD", "COM", 4.65007, -74.063139, 45, 31.6, 14.2, 10.2, false, false], ["BD056", "BOD RESTREPO", "BOD", "COM", 4.584142, -74.099479, 62, 22.4, 16.8, 9.8, false, false], ["BD059", "MINIPUB CL 97", "BOD", "COM", 4.6857326, -74.0569611, 295, 10.2, 22.1, 8.4, false, false], ["BD060", "BOD PARKWAY", "BOD", "COM", 4.629566, -74.074938, 70, 47.6, 8.8, 11.2, false, false], ["BD061", "BOD CALLE 67", "BOD", "COM", 4.653401, -74.062471, 40, 28.1, 14.6, 9.6, false, false], ["BD062", "BOD CHICÓ", "BOD", "COM", 4.6826961, -74.0460713, 100, 32.8, 15.0, 12.4, true, false], ["BD066", "BOD CALLE 93", "BOD", "COM", 4.675882, -74.047715, 98, 29.6, 14.8, 11.8, false, false], ["BD067", "BOD PORTAL 80", "BOD", "COM", 4.710366, -74.111564, 45, 18.2, 18.4, 8.2, false, false], ["BD014", "PUB CENTRO MAYOR", "PUB", "CC", 4.5918883, -74.1235783, 150, 24.8, 18.2, 25.4, false, false], ["BD016", "PUB PL AMÉRICAS", "PUB", "CC", 4.6193252, -74.1336829, 360, 21.4, 22.4, 22.8, false, false], ["BD017", "PUB PL CENTRAL", "PUB", "CC", 4.6320627, -74.1153258, 200, 21.4, 22.4, 20.2, false, false], ["BD054", "BOD DIVER PLAZA", "BOD", "CC", 4.7017925, -74.1154362, 211, -0.6, 28.2, 7.8, false, false], ["BD069", "BOD PLAZA CLARO", "BOD", "CC", 4.651359, -74.1065611, 80, 16.7, 22.9, 8.8, true, false], ["BD008", "PUB SALITRE", "PUB", "COR", 4.6558214, -74.1061631, 250, 27.0, 21.4, 24.8, false, false], ["BD019", "PUB CONECTA", "PUB", "COR", 4.6828244, -74.1197655, 234, 21.2, 22.4, 21.8, false, false], ["BD055", "BOD CORFERIAS", "BOD", "COR", 4.631067, -74.086729, 48, 29.9, 14.8, 12.4, false, false], ["BD068", "BOD CALLE 100", "BOD", "COR", 4.685326, -74.050373, 70, 23.2, 18.4, 11.8, false, false], ["BD010", "PUB CANDELARIA", "PUB", "UNI", 4.6003575, -74.0700897, 150, 14.2, 22.9, 14.2, false, false], ["BD050", "BOD TERRAZA PASTEUR", "BOD", "UNI", 4.609579, -74.070167, 192, 25.1, 18.2, 8.8, false, false], ["BD058", "BOD CALLE 43", "BOD", "UNI", 4.630825, -74.066312, 60, 22.7, 19.2, 7.6, false, false], ["BD063", "BOD HÉROES", "BOD", "UNI", 4.6661109, -74.0627932, 60, -23.9, 37.2, 5.2, true, false], ["BD015", "PUB BELAÍRE", "PUB", "RES", 4.7270529, -74.024304, 126, 20.8, 18.2, 18.4, false, false], ["BD018", "PUB COLINA", "PUB", "RES", 4.7293654, -74.0674228, 190, 26.8, 14.2, 26.8, false, true], ["BD051", "BOD VILLA PRADO", "BOD", "RES", 4.754586, -74.04944, 60, 12.4, 14.8, 7.2, false, false], ["BD052", "BOD PASADENA", "BOD", "RES", 4.691396, -74.062682, 25, 18.4, 16.4, 8.2, false, false], ["BD057", "BOD BOSA CENTRO", "BOD", "RES", 4.6082445, -74.184651, 40, 8.2, 18.4, 6.8, false, false], ["BD064", "BOD MODELO", "BOD", "RES", 4.669127, -74.083119, 145, 10.8, 22.4, 7.4, false, false], ["BD065", "BOD IMPERIAL", "BOD", "RES", 4.7495221, -74.094418, 32, 18.8, 12.4, 8.8, false, false]];
+const FRANQS=[["B33", "BEER PALS JAVERIANA", "BOD", "UNI", 4.62886, -74.06528, 86], ["B17", "BEER PALS CL 109", "BOD", "RES", 4.69531, -74.05007, 44], ["B22", "EL BREWER COLINA 152", "BOD", "CC", 4.73837, -74.06546, 48], ["B27", "NUESTRO BOGOTÁ", "BOD", "CC", 4.6832, -74.11685, 127], ["B15", "HARBOUR ALSACIA", "BOD", "CC", 4.64538, -74.12977, 70], ["B19", "HARBOUR HAYUELOS", "BOD", "CC", 4.66391, -74.1305, 60], ["B04", "VANDELAY UNICENTRO", "BOD", "CC", 4.7022, -74.04338, 75], ["B20", "AHG CALLE 165", "BOD", "RES", 4.74704, -74.04831, 52], ["B40", "AHG GRAN ESTACIÓN", "BOD", "COR", 4.64823, -74.10146, 80], ["B23", "AHG CE 127 (PUB)", "PUB", "COR", 4.70975, -74.06156, 102], ["B30", "AHG UNICENTRO OCC.", "BOD", "CC", 4.72367, -74.11496, 70], ["B41", "KUZUDAMA MALL PLAZA", "BOD", "COM", 4.61807, -74.08823, 72], ["B14", "OLD STYLE TEQUENDAMA", "BOD", "COM", 4.6129, -74.07068, 85], ["B29", "WTC CALLE 100", "BOD", "COR", 4.68067, -74.04094, 50], ["B16", "POLA SALITRE", "BOD", "COR", 4.6393, -74.09806, 58], ["B31", "BOD CALLE 90", "BOD", "COM", 4.67414, -74.05274, 90], ["5", "PUB CHAPINERO KUZUDAMA", "PUB", "COM", 4.64386, -74.06127, 78], ["8", "PUB SANTAFÉ KUZUDAMA", "PUB", "CC", 4.76323, -74.04593, 126], ["4", "PUB VILLA DEL RÍO", "PUB", "CC", 4.59862, -74.15227, 174], ["6", "VOLANDO ALTO CL 19", "PUB", "COM", 4.60397, -74.06916, 100], ["B07", "ZONA BBC CL 140", "BOD", "RES", 4.72036, -74.03852, 65], ["B12", "ZONA BBC PORTO ALEGRE", "BOD", "CC", 4.7278, -74.06503, 90], ["B26", "ZONA BBC CL 150", "BOD", "RES", 4.73202, -74.04508, 65], ["B01", "ZONA BBC GRANADA HILLS", "BOD", "COM", 4.72941, -74.04913, 50], ["B09", "CANDELARIA FRQ", "BOD", "UNI", 4.59713, -74.07126, 42]];
+const ZONES={"COM": {"name": "Zona Comercial", "c": "#2A5E0E", "bg": "#E8F3DA", "tk_pub": 192, "tk_bod": 95, "contrib_pub": 28.1, "contrib_bod": 24.8, "arr_pub": 18.0, "arr_bod": 16.0, "food_pub": 20.3, "food_bod": 10.5, "tix_pub": 45, "tix_bod": 28, "fds": 57, "sat": "Media-alta", "pot_pub": "Medio", "pot_bod": "Medio-alto", "cajica_pct": 21.1, "licor_pct": 13.1, "premium_pct": 34.8, "top_sku": "Cajica Jarra", "top_sku_pct": 22.9, "nr_m2_pub_ideal": "150–250m²", "nr_m2_bod_ideal": "25–80m²", "desc": "Corredor gastronómico con vida nocturna (Parque 93, Calle 85, Rosales, Usaquén, Galerías, Parkway). Estratos 3-6. El cliente es el más explorador del portafolio: 34.8% de temporadas y premium. Cajica es líder pero con el porcentaje más bajo de la red (32.8%). BBC PUB está $5.600 por encima del Irish y $2.600 sobre el Mono Bandido en la misma zona."}, "CC": {"name": "Centro Comercial", "c": "#8A6A08", "bg": "#FBF3E0", "tk_pub": 168, "tk_bod": 62, "contrib_pub": 22.5, "contrib_bod": -2.8, "arr_pub": 19.5, "arr_bod": 28.0, "food_pub": 16.9, "food_bod": 8.0, "tix_pub": 52, "tix_bod": 18, "fds": 61, "sat": "Alta", "pot_pub": "Bajo-medio", "pot_bod": "Muy bajo", "cajica_pct": 16.9, "licor_pct": 13.0, "premium_pct": 38.5, "top_sku": "Cajica Jarra", "top_sku_pct": 19.1, "nr_m2_pub_ideal": "150–250m²", "nr_m2_bod_ideal": "25–80m²", "desc": "Tráfico dependiente del mall. El cliente de CC es el MÁS EXPLORADOR del portafolio: menor dependencia de Cajica (24.5%) y mayor consumo de premium/temporadas (38.5%). Miximiel, Bácata y San Patrick se venden más aquí. BODEGAs en pérdida promedio (-2.8%). Solo PUBs compactos <200m² son viables."}, "COR": {"name": "Zona Corporativa", "c": "#6A1818", "bg": "#FAE8E8", "tk_pub": 185, "tk_bod": 82, "contrib_pub": 24.1, "contrib_bod": 26.6, "arr_pub": 21.4, "arr_bod": 17.4, "food_pub": 23.0, "food_bod": 12.0, "tix_pub": 38, "tix_bod": 32, "fds": 36, "sat": "Baja", "pot_pub": "Alto", "pot_bod": "Alto", "cajica_pct": 24.1, "licor_pct": 11.8, "premium_pct": 31.3, "top_sku": "Cajica Jarra", "top_sku_pct": 29.9, "nr_m2_pub_ideal": "150–250m²", "nr_m2_bod_ideal": "40–70m²", "desc": "Zona L-J: única donde el consumo entre semana (64%) supera al FDS (36%). Cliente predecible: Cajica 37.7%, temporadas bajas. Bodega encaja mejor que pub para el formato almuerzo/happy hour ejecutivo. BODEGA supera al PUB en contribución (26.6% vs 24.1%)."}, "UNI": {"name": "Z. Universitaria", "c": "#0E3E8E", "bg": "#E0ECFB", "tk_pub": 128, "tk_bod": 55, "contrib_pub": 14.2, "contrib_bod": 23.9, "arr_pub": 22.9, "arr_bod": 18.6, "food_pub": 14.2, "food_bod": 8.0, "tix_pub": 41, "tix_bod": 35, "fds": 48, "sat": "Muy baja", "pot_pub": "No recomendado", "pot_bod": "Con cautela", "cajica_pct": 28.0, "licor_pct": 9.1, "premium_pct": 25.8, "top_sku": "Cajica Jarra", "top_sku_pct": 22.1, "nr_m2_pub_ideal": "No recomendado", "nr_m2_bod_ideal": "No expandir", "desc": "⚠️ Recomendación revisada: NO expandir. BBC no compite por precio con el estudiante ($24.500 vs $18.900 del Irish, $19.900 de Germania). El arriendo es desproporcionado vs NR. Héroes arrancó excesivamente lento (-23.9% contrib., arriendo 37.2%). El cliente real de la zona es el profesional y turista, no el estudiante — y ese segmento es limitado."}, "RES": {"name": "Zona Residencial", "c": "#3A6814", "bg": "#E8F6DA", "tk_pub": 95, "tk_bod": 42, "contrib_pub": 18.3, "contrib_bod": 14.1, "arr_pub": 16.0, "arr_bod": 12.0, "food_pub": 20.5, "food_bod": 7.0, "tix_pub": 28, "tix_bod": 18, "fds": 66, "sat": "Media", "pot_pub": "Solo premium", "pot_bod": "Muy bajo", "cajica_pct": 24.5, "licor_pct": 11.3, "premium_pct": 30.0, "top_sku": "Cajica Jarra", "top_sku_pct": 25.2, "nr_m2_pub_ideal": "150–200m² estrato 5+", "nr_m2_bod_ideal": "No recomendado", "desc": "Alta dependencia FDS (66%). Ticket más bajo del sistema. Solo viable en enclaves de estrato 5-6 (Colina 26.8% contrib., Belaíre). Colina remodelado tiene el food share más alto del sistema (26.8%) — el nuevo toolkit de arquitectura funciona. Evitar barrios populares y formatos bodega."}};
+const COMP_PRICES={"El Mono Bandido": {"lager_pinta": 18900, "ale_pinta": 21900, "ale_jarra": 55900, "lager_vaso": 13900}, "El Irish Pub": {"lager_pinta": 18900, "ale_pinta": 18900, "ale_especial_pinta": 19900, "ale_temporada_pinta": 20900, "ale_jarra": 50900, "lager_vaso": 14900}, "Germania": {"lager_pinta": 19900, "ale_pinta": 20900, "ale_jarra": 52900, "lager_vaso": 15900}, "Beer Station": {"ale_propia_pinta": 21900, "ale_bbc_pinta": 23900, "ale_propia_jarra": 59900, "ale_bbc_jarra": 62900}, "BEER (pub)": {"ale_pinta": 25000, "ale_litro": 29500, "ale_vaso": 16900}, "3 Cordilleras": {"ale_vaso": 12000, "ale_jarra": 47800, "ale_litro": 33500}, "Bruder": {"pinta": null, "jarra": null, "nota": "Sin datos disponibles — ver issuu.com/bruder_cerveza"}, "BBC PUB actual": {"lager_pinta": 19500, "ale_pinta": 22500, "temp_pinta": 27500, "ale_jarra": 62500, "lager_vaso": 13900}, "BBC PUB Jun2026": {"lager_pinta": 20500, "ale_pinta": 24500, "temp_pinta": 29500, "ale_jarra": 66000, "lager_vaso": 14500}, "BBC BOD actual": {"lager_pinta": 15500, "ale_pinta": 17500, "temp_pinta": 18900, "ale_jarra": 47500, "lager_vaso": 11500}, "BBC BOD Jun2026": {"lager_pinta": 17500, "ale_pinta": 20000, "temp_pinta": 21900, "ale_jarra": 55900, "lager_vaso": 13000}};
+const NR_EFF=[["PUB PARQUE 93", 199, 283, 1424, "COM", true], ["PUB CENTRO MAYOR", 150, 122, 814, "CC", true], ["PUB CALLE 63", 172, 126, 733, "COM", true], ["PUB ANDINO", 200, 137, 687, "COM", true], ["PUB SALITRE", 250, 161, 644, "COR", true], ["PUB CALLE 85", 350, 209, 597, "COM", true], ["PUB SAN MARTÍN", 250, 137, 548, "COM", true], ["PUB GALERIAS", 200, 104, 519, "COM", false], ["PUB ROSALES", 180, 86, 480, "COM", false], ["PUB CANDELARIA", 150, 70, 466, "UNI", false], ["PUB COLINA", 190, 87, 459, "RES", false], ["PUB PL CENTRAL", 200, 91, 457, "CC", false], ["PUB PL AMÉRICAS", 360, 147, 408, "CC", false], ["PUB CONNECTA", 234, 80, 340, "COR", false], ["PUB CEDRITOS", 500, 139, 279, "COM", false], ["PUB AVDA 19", 500, 103, 207, "COM", false], ["PUB MOVISTAR", 500, 65, 129, "COM", false], ["BOD PASADENA", 25, 24, 971, "RES", true], ["BOD IMPERIAL", 32, 31, 955, "RES", true], ["BOD PARKWAY", 70, 61, 873, "COM", true], ["BOD PORTAL 80", 45, 29, 654, "COM", true], ["BOD PLAZA CLARO", 80, 49, 613, "CC", true], ["BOD CHICÓ", 100, 54, 538, "COM", true], ["BOD LOURDES", 45, 21, 459, "COM", false], ["BOD CALLE 67", 40, 17, 413, "COM", false], ["BOD CALLE 43", 60, 16, 273, "UNI", false], ["BOD CALLE 100", 70, 19, 273, "COR", false], ["BOD CALLE 93", 98, 26, 265, "COM", false], ["BOD MODELO", 145, 34, 232, "RES", false], ["BOD CORFERIAS", 48, 11, 220, "COR", false], ["BOD TERRAZA PASTEUR", 192, 29, 149, "UNI", false], ["BOD HÉROES", 60, 1, 19, "UNI", false]];
+const CANDELARIA={"actual_pub": {"nr": 70, "arr": 23.9, "arr_pct": 22.9, "contrib": 14.2, "food_pct": 14.2}, "esc_renegocia": {"nr": 70, "arr": 14.0, "arr_pct": 16.7, "contrib": 20.5, "food_pct": 14.2, "nota": "Renegociar arriendo al 70% (de $23.9M a ~$14M). Mantener formato PUB. Contribución sube de 14.2% a ~20.5% sin cambiar el NR."}, "esc_bodega": {"nr": 42, "arr": 12.0, "arr_pct": 18.5, "contrib": 22.0, "food_pct": 8.0, "nota": "Convertir a Bodega + arriendo al 50%. NR cae ~40% por menor TK. Contribución % mejor pero resultado absoluto similar. Solo viable si el arriendo baja de $10M."}, "recomendacion": "Primero renegociar arriendo al 70-75% manteniendo el formato PUB. Si arriendo baja de $16M, la contribución sube a 20%+ sin sacrificar NR. La conversión a bodega solo tiene sentido con arriendo <$10M."};
+const COMP=[["Irish Zona T", "El Irish Pub", 4.66766, -74.053628, "COM", 4.5, 2672, "PUB", "Cadena líder. Patio exterior, cerveza propia. ALE pinta: $18.900 — BBC 30% más caro."], ["Irish Candelaria", "El Irish Pub", 4.597247, -74.071095, "UNI", 4.7, 2747, "PUB", "Competencia directa PUB CANDELARIA. ALE pinta: $18.900."], ["Irish Qta Camacho", "El Irish Pub", 4.654924, -74.059227, "COM", 4.6, 1273, "PUB", "IPAs propias. Patio exterior. ALE pinta: $19.900."], ["Irish Usaquén", "El Irish Pub", 4.694785, -74.031628, "COM", 4.6, 3566, "PUB", "3.566 reseñas. ALE pinta: $18.900. BBC es 30% más caro."], ["Irish Parque 93", "El Irish Pub", 4.675733, -74.048992, "COM", 4.7, 513, "PUB", "Nuevo punto. ALE pinta $18.900. Frente a BBC Parque 93."], ["Irish Pepe Sierra", "El Irish Pub", 4.698252, -74.047654, "COM", 4.6, 763, "PUB", "Terraza, dog-friendly. ALE pinta: $18.900."], ["Irish Salitre", "El Irish Pub", 4.65548, -74.109498, "COR", 5.0, 4, "PUB", "Nuevo en Maloka Salitre. ALE pinta: $18.900."], ["Irish San Felipe", "El Irish Pub", 4.66782, -74.063808, "COM", 4.7, 576, "PUB", "Craft + juegos. ALE pinta: $18.900."], ["McCarthy's Zona Rosa", "McCarthy's", 4.66541, -74.053704, "COM", 4.6, 2062, "PUB", "Bandas en vivo. Happy hour 2x1 hasta 8pm."], ["Mono Bandido 93", "El Mono Bandido", 4.675112, -74.048912, "COM", 4.8, 7289, "PUB", "Top reseñado de Bogotá. ALE pinta $21.900. Jarra ALE $55.900."], ["Mono Bandido Zona T", "El Mono Bandido", 4.667829, -74.054258, "COM", 4.5, 4111, "PUB", "2 pisos, sillas swing. ALE pinta $21.900."], ["Mono Bandido Chapinero", "El Mono Bandido", 4.640234, -74.060741, "COM", 4.7, 5073, "PUB", "Chapinero bohemio. ALE pinta $21.900."], ["Mono Bandido Qta Camacho", "El Mono Bandido", 4.653878, -74.060021, "COM", 4.7, 5917, "PUB", "Ambiente rustico premium. ALE pinta $21.900."], ["Mono Bandido Cl 127", "El Mono Bandido", 4.704938, -74.048694, "COM", 4.8, 7514, "PUB", "El más reseñado. ALE pinta $21.900. Espacio enorme."], ["Germania Candelaria", "Germania", 4.600726, -74.070739, "UNI", 4.7, 103, "BOD", "Artesanal alemana. Lager pinta $19.900, ALE $20.900, Jarra $52.900."], ["La Rana Dorada Usaquén", "La Rana Dorada", 4.695216, -74.031825, "COM", 4.9, 64, "PUB", "Rating 4.9. Craft, bowling, beer garden. Sin datos de precio."], ["Pola del Pub", "Pola del Pub", 4.66782, -74.063808, "COM", 4.7, 576, "PUB", "Craft propio (IPA, APA, Stout). Juegos. Precio accesible."], ["Beer Station Cl116", "Beer Station", 4.696379, -74.04411, "COM", 4.5, 1915, "BAR", "ALE propia pinta $21.900. ALE BBC pinta $23.900."], ["Beer Station Cl83", "Beer Station", 4.668399, -74.053981, "COM", 4.5, 556, "BAR", "Zona T. ALE BBC pinta $23.900 — revende BBC más caro que BBC mismo."], ["Beer Station PzaCentral", "Beer Station", 4.631763, -74.115819, "CC", 4.5, 737, "BAR", "Mismo CC que BBC Plaza Central. ALE propia $21.900."], ["Beer Station DiverPlaza", "Beer Station", 4.701626, -74.11583, "CC", 4.5, 772, "BAR", "Mismo CC que BBC Diver Plaza. ALE propia $21.900."], ["Bruder Calle 83", "Bruder", 4.66723, -74.05419, "COM", 4.8, 4133, "PUB", "Microcervecería, frutas colombianas. Rating 4.8. Sin precios disponibles."], ["Bruder Santafé CC", "Bruder", 4.762456, -74.046536, "CC", 4.9, 3584, "PUB", "El mejor rated Bruder. Rating 4.9. Sin precios disponibles."], ["Bruder Pepe Sierra", "Bruder", 4.697796, -74.046307, "COM", null, null, "PUB", "Nuevo punto en Pepe Sierra. Sin datos aún."], ["Ovejo Zona T", "El Ovejo", 4.667707, -74.053254, "COM", 4.5, 2100, "BAR", "Burgers + 3 Cordilleras. Hasta 3am V-S."], ["Ovejo Sta. Bárbara", "El Ovejo", 4.701445, -74.049209, "COM", null, null, "BAR", "Av. Cra. 19 # 118-62. Zona BBC Avda 19."], ["Ovejo Cedritos", "El Ovejo", 4.722328, -74.038518, "COM", null, null, "BAR", "Calle 140. Competencia directa con BBC Cedritos."], ["Ovejo Calle 79", "El Ovejo", 4.665, -74.104, "COM", null, null, "BAR", "Calle 79B # 78C-97. Sede reciente. Expansión activa."], ["Hanna Hops Usaquén", "Hanna Hops", 4.695703, -74.030236, "COM", 4.8, 342, "PUB", "Brewpub premium. Rating 4.8. Sin precios disponibles."]];
 const ZORD=['COM','CC','COR','UNI','RES'];
-
 const ZC={
   ALL:{n:'Todas',c:'#0E0E0C',bg:'#F1F0EB'},
   COM:{n:'Zona Comercial',c:'#2A5E0E',bg:'#E8F3DA'},
@@ -491,210 +593,189 @@ const ZC={
   UNI:{n:'Z. Universitaria',c:'#0E3E8E',bg:'#E0ECFB'},
   RES:{n:'Zona Residencial',c:'#3A6814',bg:'#E8F6DA'}
 };
-
-let aZ='ALL', aF='ALL', rZ='ALL', rF='ALL', sC='c', sD=-1;
-let mapView='zonas';
+const BRAND_COLORS={'El Irish Pub':'#B91C1C','El Mono Bandido':'#7C3AED','Germania':'#1D4ED8','La Rana Dorada':'#065F46','Pola del Pub':'#92400E','Beer Station':'#0369A1','Bruder':'#9A3412','El Ovejo':'#166534','Hanna Hops':'#701A75',"McCarthy's":'#C2410C'};
+const NR_MAP={BD001:137,BD002:103,BD003:283,BD004:124,BD005:139,BD006:209,BD007:86,BD009:75,BD011:137,BD012:104,BD013:137,BD020:126,BD021:65,BD053:21,BD056:17,BD059:27,BD060:61,BD061:17,BD062:54,BD066:26,BD067:29,BD014:122,BD016:147,BD017:91,BD054:54,BD063:1,BD069:49,BD008:161,BD019:80,BD055:11,BD068:19,BD010:70,BD050:29,BD058:16,BD015:49,BD018:87,BD051:18,BD052:24,BD057:12,BD064:34,BD065:31};
+// PDVS: [code,name,fmt,zone,lat,lon,area,contrib,arr,food,new_tk,remo]
+let aZ='ALL',aF='ALL',rZ='ALL',rF='ALL',sC='r',sD=-1,mapView='zonas',compView='ambos';
 let ch={};
-
-const fM=n=>n>=1e9?'$'+(n/1e9).toFixed(1)+'B':n>=1e6?'$'+(n/1e6).toFixed(0)+'M':n>=1000?'$'+(n/1000).toFixed(0)+'K':'$'+n.toFixed(0);
-// NR lookup: use contrib as proxy for circle sizing (real NR not in PDVS)
-// Map NR by code from lookup table
-const NR_MAP={BD001:185.9,BD002:98.4,BD003:385.1,BD004:145.2,BD005:188.4,BD006:290.8,BD007:124.6,BD009:82.1,BD011:196.5,BD012:149.4,BD013:182.0,BD020:168.8,BD021:75.4,BD053:46.8,BD056:41.4,BD059:27.0,BD060:34.2,BD061:32.4,BD062:60.5,BD066:59.2,BD067:28.8,BD014:203.4,BD016:215.6,BD017:122.4,BD054:53.9,BD069:23.4,BD008:203.4,BD019:122.4,BD055:25.2,BD068:37.8,BD010:104.4,BD050:61.2,BD058:34.2,BD063:16.2,BD015:57.6,BD018:118.8,BD051:37.8,BD052:52.2,BD057:32.4,BD064:23.4,BD065:73.8};
-function getNR(p){return NR_MAP[p[0]]||0;}
+const fM=n=>n>=1000?'$'+(n/1e3).toFixed(0)+'B':n>=1?'$'+n.toFixed(0)+'M':'$'+(n*1000).toFixed(0)+'K';
 const fP=p=>p!=null?p.toFixed(1)+'%':'—';
 const pCol=p=>p>=28?'#1A7838':p>=18?'#C47808':'#9A1818';
 const aCol=p=>p<=16?'#1A7838':p<=22?'#C47808':'#9A1818';
 const dc=id=>{if(ch[id]){ch[id].destroy();delete ch[id];}};
-
-function zavg(z,f,idx){
-  const ps=PDVS.filter(p=>p[3]===z&&(f==='ALL'||p[2]===f));
-  const vs=ps.map(p=>p[idx]).filter(v=>v!=null);
-  return vs.length?vs.reduce((s,v)=>s+v,0)/vs.length:null;
-}
-function zsum(z,f,idx){
-  return PDVS.filter(p=>p[3]===z&&(f==='ALL'||p[2]===f)).reduce((s,p)=>s+(p[idx]||0),0);
-}
-function filtP(){
-  return PDVS.filter(p=>(aZ==='ALL'||p[3]===aZ)&&(aF==='ALL'||p[2]===aF));
-}
+function getNR(p){return NR_MAP[p[0]]||0;}
+function zavg(z,f,idx){const ps=PDVS.filter(p=>p[3]===z&&(f==='ALL'||p[2]===f));const vs=ps.map(p=>p[idx]).filter(v=>v!=null);return vs.length?vs.reduce((s,v)=>s+v,0)/vs.length:null;}
+function filtP(){return PDVS.filter(p=>(aZ==='ALL'||p[3]===aZ)&&(aF==='ALL'||p[2]===aF));}
 
 // ── MAP ──
-function toXY(lat,lon,W=340,H=400){
-  return [(lon+74.30)/0.33*W, (4.79-lat)/0.265*H];
-}
+const LOCS=[
+  {zone:'COM',pts:'128,112 245,112 245,290 145,290 145,275 128,275'},
+  {zone:'COR',pts:'100,168 220,168 220,244 100,244'},
+  {zone:'UNI',pts:'178,220 208,220 208,280 178,280'},
+  {zone:'CC',pts:'75,222 150,222 150,295 75,295'},
+  {zone:'CC',pts:'185,72 230,72 230,118 185,118'},
+  {zone:'RES',pts:'152,82 248,82 248,118 152,118'},
+];
+const MAP_LABELS=[[4.710,-74.072,'SUBA',7],[4.695,-74.046,'USAQUÉN',7],[4.676,-74.049,'P93',6],[4.667,-74.053,'CALLE 85',6],[4.650,-74.064,'CHAPINERO',7],[4.641,-74.073,'GALERÍAS',6],[4.619,-74.068,'SAN MARTÍN',6],[4.605,-74.070,'CANDELARIA',6],[4.655,-74.106,'SALITRE',6],[4.683,-74.120,'CONECTA',6],[4.729,-74.067,'COLINA',6]];
 
-function buildMap(svgId='mainMap',W=340,H=400){
+function toXY(lat,lon,W=340,H=400){return [(lon+74.235)/0.265*W,(4.84-lat)/0.375*H];}
+function buildMap(svgId='mainMap',W=340,H=400,showComp=false){
   const el=document.getElementById(svgId);if(!el)return;
-  let s='';
-  // Background
-  s+=`<rect width="${W}" height="${H}" fill="#EDECE7"/>`;
-  // Draw localidades polygons
-  LOCS.forEach(loc=>{
-    const zc=ZC[loc.zone];
-    s+=`<polygon points="${loc.pts}" fill="${zc.c}" fill-opacity="0.09" stroke="${zc.c}" stroke-opacity="0.18" stroke-width="0.8"/>`;
-  });
-  // Bogotá outline
-  const outline=`M 84,12 L 298,48 L 318,215 L 280,388 L 162,398 L 82,390 L 16,340 L 12,188 L 28,68 Z`;
-  s+=`<path d="${outline}" fill="none" stroke="#B8B4A8" stroke-width="1.5"/>`;
-  // Draw key streets (simplified)
-  s+=`<line x1="165" y1="30" x2="170" y2="390" stroke="#E8E5DC" stroke-width="1" stroke-dasharray="4,4" opacity="0.6"/>`;
-  // Map labels (neighbourhoods)
-  MAP_LABELS.forEach(([lat,lon,txt,sz])=>{
-    const [x,y]=toXY(lat,lon,W,H);
-    s+=`<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" font-size="${sz}" fill="#9A9688" font-family="DM Sans,sans-serif" text-anchor="middle" font-weight="500" opacity="0.75">${txt}</text>`;
-  });
-  // Zone area labels
-  const zLabels=[
-    ['COM',4.670,-74.055,'COMERCIAL'],
-    ['COR',4.650,-74.105,'CORPORATIVA'],
-    ['UNI',4.605,-74.068,'UNIVERSITARIA'],
-    ['CC', 4.620,-74.128,'CC'],
-    ['RES',4.748,-74.060,'RESIDENCIAL'],
-  ];
-  zLabels.forEach(([z,lat,lon,txt])=>{
-    const [x,y]=toXY(lat,lon,W,H);
-    const zc=ZC[z];
-    s+=`<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" font-size="8.5" fill="${zc.c}" fill-opacity="0.5" font-family="DM Sans,sans-serif" text-anchor="middle" font-weight="700">${txt}</text>`;
-  });
-
-  // Franquicias
-  FRANQS.forEach(f=>{
-    const [x,y]=toXY(f[4],f[5],W,H);
-    const zc=ZC[f[3]]||ZC.COM;
-    const dim=aZ!=='ALL'&&f[2]!==aZ?0.15:0.55;
-    const col=mapView==='formato'?(f[1].includes('PUB')?'#0E3E8E':'#3A6814'):zc.c;
-    s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="none" stroke="${col}" stroke-width="1" stroke-opacity="${dim}" style="cursor:pointer" data-name="${f[1]}" data-zone="${zc.n}" data-tipo="Franquicia" data-fmt="${f[1].includes('PUB')?'PUB':'BOD'}"></circle>`;
-  });
-  // Propios
-  const maxNR=Math.max(...PDVS.map(p=>getNR(p)));
-  PDVS.forEach(p=>{
-    const [x,y]=toXY(p[4],p[5],W,H);
-    const zc=ZC[p[3]];
-    const nr=getNR(p);
-    const r=Math.max(4.5,Math.min(14,4+nr/maxNR*14));
-    const dimZ=aZ!=='ALL'&&p[3]!==aZ;
-    const dimF=aF!=='ALL'&&p[2]!==aF;
-    const dim=dimZ||dimF?0.18:0.88;
-    let fill,stroke,sw;
-    if(mapView==='formato'){
-      fill=p[2]==='PUB'?'#0E3E8E':'#3A6814';stroke=fill;sw=1;
-    } else if(mapView==='contrib'){
-      fill=pCol(p[8]);stroke=fill;sw=1;
-    } else {
-      fill=zc.c;stroke=p[10]?'#C9A84C':p[11]?'#8B5CF6':zc.c;sw=p[10]||p[11]?2.5:1;
-    }
-    const tip=`${p[1]} · ${zc.n} · ${p[2]} · NR $${p[7]}M · Contrib ${fP(p[8])} · Arr ${fP(p[9])} · ${p[7]}m²${p[10]?' ⭐ Nuevo toolkit':''}${p[11]?' 🔄 Remodelado':''}`;
-    s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${fill}" fill-opacity="${dim}" stroke="${stroke}" stroke-width="${sw}" stroke-opacity="${Math.max(dim,0.4)}" style="cursor:pointer" data-tip="${tip}"></circle>`;
-  });
+  let s=`<rect width="${W}" height="${H}" fill="#EDECE7"/>`;
+  LOCS.forEach(loc=>{const zc=ZC[loc.zone];s+=`<polygon points="${loc.pts}" fill="${zc.c}" fill-opacity="0.08" stroke="${zc.c}" stroke-opacity="0.18" stroke-width="0.8"/>`;});
+  s+=`<path d="M 72,12 L 288,40 L 315,215 L 270,398 L 158,425 L 72,415 L 15,360 L 12,185 L 28,66 Z" fill="none" stroke="#B8B4A8" stroke-width="1.5"/>`;
+  MAP_LABELS.forEach(([lat,lon,txt,sz])=>{const[x,y]=toXY(lat,lon,W,H);s+=`<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" font-size="${sz}" fill="#9A9688" font-family="DM Sans,sans-serif" text-anchor="middle" font-weight="500" opacity="0.75">${txt}</text>`;});
+  const zLbls=[['COM',4.668,-74.055,'COMERCIAL'],['COR',4.650,-74.107,'CORPORATIVA'],['UNI',4.605,-74.068,'UNIVERSITARIA'],['CC',4.620,-74.128,'CC'],['RES',4.748,-74.060,'RESIDENCIAL']];
+  zLbls.forEach(([z,lat,lon,txt])=>{const[x,y]=toXY(lat,lon,W,H);const zc=ZC[z];s+=`<text x="${x.toFixed(0)}" y="${y.toFixed(0)}" font-size="8.5" fill="${zc.c}" fill-opacity="0.45" font-family="DM Sans,sans-serif" text-anchor="middle" font-weight="700">${txt}</text>`;});
+  // Competitors
+  if(showComp&&compView!=='bbc'){
+    COMP.forEach(c=>{const[x,y]=toXY(c[2],c[3],W,H);const col=BRAND_COLORS[c[1]]||'#555';s+=`<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})" style="cursor:pointer"><polygon points="0,-5 5,4 -5,4" fill="${col}" fill-opacity="0.8" stroke="#fff" stroke-width="0.8"/><title>${c[0]} · ${c[1]}
+${c[8]}</title></g>`;});
+  }
+  // BBC Franquicias
+  if(!showComp||compView!=='comp'){
+    FRANQS.forEach(f=>{const[x,y]=toXY(f[4],f[5],W,H);const zc=ZC[f[3]]||ZC.COM;const dim=aZ!=='ALL'&&f[3]!==aZ?0.15:0.5;s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.5" fill="none" stroke="${zc.c}" stroke-width="1" stroke-opacity="${dim}"><title>${f[1]} (FRQ)</title></circle>`;});
+    const maxNR=Math.max(...PDVS.map(p=>getNR(p)));
+    PDVS.forEach(p=>{const[x,y]=toXY(p[4],p[5],W,H);const zc=ZC[p[3]];const nr=getNR(p);const r=mapView==='nr'?Math.max(4,Math.min(13,3.5+nr/maxNR*11)):Math.max(4.5,Math.min(13,4+nr/maxNR*11));const dimZ=aZ!=='ALL'&&p[3]!==aZ,dimF=aF!=='ALL'&&p[2]!==aF;const dim=dimZ||dimF?0.18:0.88;let fill,stroke,sw;
+      if(mapView==='formato'){fill=p[2]==='PUB'?'#0E3E8E':'#3A6814';stroke=fill;sw=1;}
+      else if(mapView==='contrib'){fill=pCol(p[7]);stroke=fill;sw=1;}
+      else{fill=zc.c;stroke=p[10]?'#C9A84C':p[11]?'#8B5CF6':zc.c;sw=p[10]||p[11]?2.5:1;}
+      const nr_txt=nr?` · NR $${nr}M`:'';const cont_txt=p[7]?` · ${fP(p[7])} contrib.`:'';
+      s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${fill}" fill-opacity="${dim}" stroke="${stroke}" stroke-width="${sw}" stroke-opacity="${Math.max(dim,0.35)}" style="cursor:pointer"><title>${p[1]} · ${ZC[p[3]].n} · ${p[2]}${nr_txt}${cont_txt}${p[10]?' ⭐':''}${p[11]?' 🔄':''}</title></circle>`;
+    });
+  }
   el.innerHTML=s;
-  // Tooltip listeners
-  el.querySelectorAll('circle').forEach(c=>{
-    c.addEventListener('mouseenter',function(e){
-      const tip=this.dataset.tip||`${this.dataset.name} · ${this.dataset.zone} (${this.dataset.tipo})`;
-      const tt=document.getElementById('tooltip');
-      tt.style.display='block';tt.innerHTML=tip.replace(/ · /g,'<br>');
-      tt.style.left=(e.clientX+12)+'px';tt.style.top=(e.clientY-8)+'px';
-    });
-    c.addEventListener('mousemove',function(e){
-      const tt=document.getElementById('tooltip');
-      tt.style.left=(e.clientX+12)+'px';tt.style.top=(e.clientY-8)+'px';
-    });
-    c.addEventListener('mouseleave',()=>{document.getElementById('tooltip').style.display='none';});
+  el.querySelectorAll('circle,g').forEach(c=>{
+    c.addEventListener('mouseenter',function(e){const tt=document.getElementById('tooltip');tt.style.display='block';tt.innerHTML=(this.querySelector('title')?.textContent||'').split('\n').join('<br>');tt.style.left=(e.clientX+12)+'px';tt.style.top=(e.clientY-8)+'px';});
+    c.addEventListener('mousemove',e=>{const tt=document.getElementById('tooltip');tt.style.left=(e.clientX+12)+'px';tt.style.top=(e.clientY-8)+'px';});
+    c.addEventListener('mouseleave',()=>document.getElementById('tooltip').style.display='none');
   });
-  // Legend
   const leg=document.getElementById('mapLeg');
   if(leg){
-    if(mapView==='zonas'){
-      leg.innerHTML=ZORD.map(z=>`<div class="ml-row"><div class="ml-sq" style="background:${ZC[z].c}"></div><div class="ml-txt">${ZC[z].n}</div></div>`).join('');
-    } else if(mapView==='formato'){
-      leg.innerHTML=`<div class="ml-row"><div class="ml-sq" style="background:#0E3E8E"></div><div class="ml-txt">PUBs</div></div><div class="ml-row"><div class="ml-sq" style="background:#3A6814"></div><div class="ml-txt">BODEGAs</div></div>`;
-    } else {
-      leg.innerHTML=`<div class="ml-row"><div class="ml-sq" style="background:#1A7838"></div><div class="ml-txt">Contrib &gt;28%</div></div><div class="ml-row"><div class="ml-sq" style="background:#C47808"></div><div class="ml-txt">18-28%</div></div><div class="ml-row"><div class="ml-sq" style="background:#9A1818"></div><div class="ml-txt">&lt;18%</div></div>`;
-    }
+    if(mapView==='zonas')leg.innerHTML=ZORD.map(z=>`<span style="display:flex;align-items:center;gap:4px;font-size:10px;color:var(--mu)"><span style="width:8px;height:8px;border-radius:50%;background:${ZC[z].c}"></span>${ZC[z].n.replace('Zona ','')}</span>`).join('');
+    else if(mapView==='formato')leg.innerHTML='<span style="font-size:10px;color:#0E3E8E">● PUBs</span><span style="font-size:10px;color:#3A6814;margin-left:8px">● BODEGAs</span>';
+    else if(mapView==='contrib')leg.innerHTML='<span style="font-size:10px;color:#1A7838">● &gt;28%</span><span style="font-size:10px;color:#C47808;margin-left:8px">● 18-28%</span><span style="font-size:10px;color:#9A1818;margin-left:8px">● &lt;18%</span>';
+    else leg.innerHTML='<span style="font-size:10px;color:var(--mu)">Tamaño proporcional al NR mensual</span>';
   }
   const hint=document.getElementById('mapHint');
-  if(hint) hint.textContent=mapView==='zonas'?'● Propio (tamaño=NR) · ◦ Franquicia · ⭐ Nuevo toolkit · 🔄 Remodelado':mapView==='formato'?'Propios coloreados por formato (Azul=PUBs · Verde=BODEGAs)':'Contribución: Verde &gt;28% · Ámbar 18-28% · Rojo &lt;18%';
+  if(hint){if(mapView==='zonas')hint.textContent='● Propio (tamaño=NR) · ◦ Franquicia · ⭐ Nuevo toolkit · 🔄 Remodelado';else if(mapView==='formato')hint.textContent='Azul=PUBs · Verde=BODEGAs';else if(mapView==='contrib')hint.textContent='Color = % contribución Abril 2026';else hint.textContent='Tamaño proporcional al NR mensual Ene-Abr 2026';}
 }
 
-function buildSmallMap(){buildMap('sMap',280,330);}
-
-// ── ZONE INTRO CARDS ──
+// ── ZONE CARDS ──
 function buildZoneCards(){
   const el=document.getElementById('zonecards');
   el.innerHTML=ZORD.map(z=>{
-    const zd=ZONES[z];const zc=ZC[z];
-    const propios=PDVS.filter(p=>p[3]===z);
-    const franqs=FRANQS.filter(f=>f[3]===z);
-    const params=[`${propios.length} propios`,`${franqs.length} franquicias`,`TK PUB $${zd.tk_pub}K`,`TK BOD $${zd.tk_bod}K`,zd.sat+' saturación'];
+    const zd=ZONES[z],zc=ZC[z];
+    const propios=PDVS.filter(p=>p[3]===z);const franqs=FRANQS.filter(f=>f[3]===z);
+    const params=[`${propios.length} propios`,`${franqs.length} FRQs`,`TK PUB $${zd.tk_pub}K`,`TK BOD $${zd.tk_bod}K`,`Cajica ${zd.cajica_pct}%`,`Licor ${zd.licor_pct}%`];
+    const alertaUNI=z==='UNI'?`<div class="callout c-red" style="margin:8px 0;padding:8px 12px;font-size:11px">⚠️ <strong>Zona de cautela.</strong> BBC PUB es 30% más caro que el Irish en esta zona. No se recomienda expansión.</div>`:'';
     return `<div class="iz" style="border-color:${zc.c};background:${zc.bg}">
       <div class="iz-title" style="color:${zc.c}">${zc.n}</div>
+      ${alertaUNI}
       <div class="iz-desc">${zd.desc}</div>
       <div class="iz-params">${params.map(p=>`<span class="iz-param" style="background:${zc.bg};color:${zc.c}">${p}</span>`).join('')}</div>
-      <div style="font-size:10px;font-weight:700;color:var(--mu);margin-bottom:4px">PROPIOS</div>
+      <div style="font-size:10px;font-weight:700;color:var(--mu);margin-bottom:4px">PROPIOS (${propios.length})</div>
       <div class="iz-pdvs">${propios.map(p=>`<span class="pdv-chip" style="background:${zc.bg};color:${zc.c};border:1px solid ${zc.c}35">${p[1]}${p[10]?' ⭐':''}${p[11]?' 🔄':''}</span>`).join('')}</div>
-      ${franqs.length?`<div style="font-size:10px;font-weight:700;color:var(--mu);margin:6px 0 4px">FRANQUICIAS</div><div class="iz-pdvs">${franqs.map(f=>`<span class="pdv-chip frq" style="background:${zc.bg};color:${zc.c};border:1px dashed ${zc.c}50">${f[1]}</span>`).join('')}</div>`:''}
-      <div style="display:flex;gap:16px;margin-top:10px;padding-top:8px;border-top:1px solid ${zc.c}25;font-size:11px">
-        <div><span style="color:var(--mu)">Mejor formato: </span><strong style="color:${zd.contrib_pub>zd.contrib_bod?zc.c:'#3A6814'}">${zd.contrib_pub>zd.contrib_bod?'PUB':'BODEGA'}</strong></div>
-        <div><span style="color:var(--mu)">Contrib PUB: </span><strong style="color:${pCol(zd.contrib_pub)}">${fP(zd.contrib_pub)}</strong></div>
-        <div><span style="color:var(--mu)">Contrib BOD: </span><strong style="color:${pCol(zd.contrib_bod)}">${fP(zd.contrib_bod)}</strong></div>
+      ${franqs.length?`<div style="font-size:10px;font-weight:700;color:var(--mu);margin:6px 0 4px">FRANQUICIAS (${franqs.length})</div><div class="iz-pdvs">${franqs.map(f=>`<span class="pdv-chip" style="background:${zc.bg};color:${zc.c};border:1px dashed ${zc.c}50">${f[1]}</span>`).join('')}</div>`:''}
+      <div style="display:flex;gap:14px;margin-top:10px;padding-top:8px;border-top:1px solid ${zc.c}25;font-size:11px">
+        <div><span style="color:var(--mu)">Mejor formato: </span><strong style="color:${zd.contrib_pub>zd.contrib_bod?zc.c:'#2A5E0E'}">${zd.contrib_pub>zd.contrib_bod?'PUB':'BODEGA'}</strong></div>
+        <div><span style="color:var(--mu)">PUB: </span><strong style="color:${pCol(zd.contrib_pub)}">${fP(zd.contrib_pub)}</strong></div>
+        <div><span style="color:var(--mu)">BOD: </span><strong style="color:${pCol(zd.contrib_bod)}">${fP(zd.contrib_bod)}</strong></div>
       </div>
     </div>`;
   }).join('');
 }
 
-// ── KPI ──
+// ── KPIs ──
 function buildKPIs(){
-  const ps=filtP();
-  const nr=ps.reduce((s,p)=>s+getNR(p),0);
-  const cs=ps.filter(p=>p[7]!=null).map(p=>p[7]);
-  const as=ps.filter(p=>p[8]!=null).map(p=>p[8]);
-  const avgC=cs.length?cs.reduce((s,v)=>s+v,0)/cs.length:0;
-  const avgA=as.length?as.reduce((s,v)=>s+v,0)/as.length:0;
+  const ps=filtP();const nr=ps.reduce((s,p)=>s+getNR(p),0);
+  const cs=ps.filter(p=>p[7]!=null).map(p=>p[7]);const avgC=cs.length?cs.reduce((s,v)=>s+v,0)/cs.length:0;
+  const as=ps.filter(p=>p[8]!=null).map(p=>p[8]);const avgA=as.length?as.reduce((s,v)=>s+v,0)/as.length:0;
+  const pubs=ps.filter(p=>p[2]==='PUB').length,bods=ps.filter(p=>p[2]==='BOD').length;
   const kpis=[
-    {l:'PDVs en vista',v:`${ps.filter(p=>p[2]==='PUB').length}P + ${ps.filter(p=>p[2]==='BOD').length}B`,s:'propios seleccionados',bar:null},
-    {l:'NR Total Abril',v:'$'+(nr/1e3).toFixed(0)+'M',s:'COP · propios',bar:{v:nr,max:1400,c:'#2A5E0E'}},
+    {l:'PDVs activos',v:`${pubs}P + ${bods}B`,s:'propios en selección',bar:null},
+    {l:'NR Total/mes',v:'$'+nr+'M',s:'COP avg Ene-Abr 2026',bar:{v:nr,max:1400,c:'#2A5E0E'}},
     {l:'Contribución Avg',v:fP(avgC),s:'% margen en PDV',bar:{v:avgC,max:45,c:pCol(avgC)}},
     {l:'Arriendo Avg',v:fP(avgA),s:'% del NR · meta 15-16%',bar:{v:avgA,max:40,c:aCol(avgA)}},
-    {l:'Formato líder',v:aZ==='ALL'?'COM·PUB':(ZONES[aZ].contrib_pub>ZONES[aZ].contrib_bod?'PUB':'BOD'),s:'Mayor contribución',bar:null},
+    {l:'Zona top',v:aZ==='ALL'?'COM·PUB':(ZONES[aZ].contrib_pub>ZONES[aZ].contrib_bod?'PUB':'BOD'),s:'Mayor contribución',bar:null},
   ];
   document.getElementById('zkpis').innerHTML=kpis.map(k=>`<div class="kpi"><div class="kl">${k.l}</div><div class="kv">${k.v}</div><div class="ks">${k.s}</div>${k.bar?`<div class="kbar"><div class="kfil" style="width:${Math.min(100,k.bar.v/k.bar.max*100).toFixed(0)}%;background:${k.bar.c}"></div></div>`:''}</div>`).join('');
 }
 
 // ── SCORECARDS ──
 function buildScores(){
-  const rnk=[...ZORD].sort((a,b)=>(zavg(b,'ALL',8)||0)-(zavg(a,'ALL',8)||0));
+  const rnk=[...ZORD].sort((a,b)=>(zavg(b,aF,7)||0)-(zavg(a,aF,7)||0));
   document.getElementById('scards').innerHTML=ZORD.map(z=>{
-    const zd=ZONES[z];const zc=ZC[z];const isOn=aZ==='ALL'||aZ===z;
+    const zd=ZONES[z],zc=ZC[z];const isOn=aZ==='ALL'||aZ===z;
     const ac=zavg(z,aF,7)||0;const aa=zavg(z,aF,8)||0;const af=zavg(z,aF,9)||0;
     const rnkN=rnk.indexOf(z)+1;
-    const maxNR=Math.max(...ZORD.map(zz=>zsum(zz,aF,7)));
+    const maxNR=Math.max(...ZORD.map(zz=>PDVS.filter(p=>p[3]===zz&&(aF==='ALL'||p[2]===aF)).reduce((s,p)=>s+getNR(p),0)));
+    const zNR=PDVS.filter(p=>p[3]===z&&(aF==='ALL'||p[2]===aF)).reduce((s,p)=>s+getNR(p),0);
+    const alertaUNI=z==='UNI'?'<div style="font-size:9px;color:#9A1818;margin-top:4px">⚠️ Cautela expansión</div>':'';
     return `<div class="sc${isOn?' on':''}" style="${isOn?`border-color:${zc.c};background:${zc.bg}`:''}" onclick="setZ('${z}',null)">
       <div class="sc-hd"><div class="sc-nm" style="color:${zc.c}">${zc.n.replace('Zona ','')}</div><div class="sc-rk" style="background:${zc.c}">${rnkN}</div></div>
       <div class="sc-big" style="color:${pCol(ac)}">${fP(ac)}</div>
-      <div class="sc-unit">Contrib · ${PDVS.filter(p=>p[3]===z&&(aF==='ALL'||p[2]===aF)).length} PDVs</div>
-      ${[{l:'NR total',v:PDVS.filter(p=>p[3]===z&&(aF==='ALL'||p[2]===aF)).reduce((s,p)=>s+getNR(p),0)/Math.max(...ZORD.map(zz=>PDVS.filter(p=>p[3]===zz&&(aF==='ALL'||p[2]===aF)).reduce((s,p)=>s+getNR(p),0))),lv:fM(PDVS.filter(p=>p[3]===z&&(aF==='ALL'||p[2]===aF)).reduce((s,p)=>s+getNR(p),0))},{l:'Contrib',v:ac/45,lv:fP(ac)},{l:'Food %',v:af/30,lv:fP(af)}].map(b=>`<div class="sc-bar"><div class="sc-blbl">${b.l}</div><div class="sc-btrk"><div class="sc-bfil" style="width:${Math.min(100,b.v*100).toFixed(0)}%;background:${zc.c}"></div></div><div class="sc-bval">${b.lv}</div></div>`).join('')}
+      <div class="sc-unit">Contrib · ${PDVS.filter(p=>p[3]===z&&(aF==='ALL'||p[2]===aF)).length} PDVs${alertaUNI}</div>
+      ${[{l:'NR total',v:zNR/maxNR,lv:'$'+zNR+'M'},{l:'Contrib',v:ac/45,lv:fP(ac)},{l:'Food %',v:af/30,lv:fP(af)},{l:'Cajica %',v:(zd.cajica_pct||0)/45,lv:(zd.cajica_pct||0)+'%'}].map(b=>`<div class="sc-bar"><div class="sc-blbl">${b.l}</div><div class="sc-btrk"><div class="sc-bfil" style="width:${Math.min(100,b.v*100).toFixed(0)}%;background:${zc.c}"></div></div><div class="sc-bval">${b.lv}</div></div>`).join('')}
       <div class="sc-ft"><div><div class="sc-fk">TK ${aF==='BOD'?'BOD':'PUB'}</div><div class="sc-fv">$${aF==='BOD'?zd.tk_bod:zd.tk_pub}K</div></div><div style="text-align:right"><div class="sc-fk">Arr avg</div><div class="sc-fv" style="color:${aCol(aa)}">${fP(aa)}</div></div></div>
     </div>`;
   }).join('');
 }
 
-// CHARTS
+// ── CHARTS ──
 function buildC1(){dc('c1');const bg=ZORD.map(z=>aZ==='ALL'||aZ===z?ZC[z].c+'CC':'#C8C4B488');
-ch.c1=new Chart(document.getElementById('c1'),{type:'bar',data:{labels:ZORD.map(z=>ZC[z].n.replace('Zona ','')),datasets:[{data:ZORD.map(z=>PDVS.filter(p=>p[3]===z&&(aF==='ALL'||p[2]===aF)).reduce((s,p)=>s+getNR(p),0)),backgroundColor:bg,borderWidth:0,borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:v=>'$'+v.raw.toFixed(0)+'M'}}},scales:{x:{ticks:{font:{size:10}},grid:{display:false}},y:{ticks:{callback:v=>'$'+v+'M',font:{size:9}}}}}});}
-function buildC2(){dc('c2');ch.c2=new Chart(document.getElementById('c2'),{type:'bar',data:{labels:ZORD.map(z=>ZC[z].n.replace('Zona ','')),datasets:[{label:'PUBs',data:ZORD.map(z=>zavg(z,'PUB',7)),backgroundColor:'#0E3E8EBB',borderRadius:4,borderWidth:0},{label:'BODs',data:ZORD.map(z=>zavg(z,'BOD',7)),backgroundColor:'#3A6814BB',borderRadius:4,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:10}}}},scales:{x:{ticks:{font:{size:10}},grid:{display:false}},y:{ticks:{callback:v=>v+'%',font:{size:9}}}}}});}
-function buildC3(){dc('c3');ch.c3=new Chart(document.getElementById('c3'),{type:'bar',data:{labels:ZORD.map(z=>ZC[z].n.replace('Zona ','')),datasets:[{label:'PUBs',data:ZORD.map(z=>ZONES[z].tk_pub),backgroundColor:'#0E3E8EBB',borderRadius:4,borderWidth:0},{label:'BODs',data:ZORD.map(z=>ZONES[z].tk_bod),backgroundColor:'#3A6814BB',borderRadius:4,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:10}}},tooltip:{callbacks:{label:v=>'$'+v.raw+'K'}}},scales:{x:{ticks:{font:{size:10}},grid:{display:false}},y:{ticks:{callback:v=>'$'+v+'K',font:{size:9}}}}}});}
-function buildC4(){dc('c4');ch.c4=new Chart(document.getElementById('c4'),{type:'bar',data:{labels:ZORD.map(z=>ZC[z].n.replace('Zona ','')),datasets:[{label:'Arr PUBs',data:ZORD.map(z=>zavg(z,'PUB',8)),backgroundColor:'#6A1818BB',borderRadius:4,borderWidth:0},{label:'Arr BODs',data:ZORD.map(z=>zavg(z,'BOD',8)),backgroundColor:'#8A6A08BB',borderRadius:4,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:10}}}},scales:{x:{ticks:{font:{size:10}},grid:{display:false}},y:{ticks:{callback:v=>v+'%',font:{size:9}}}}}});}
-function buildC5(){dc('c5');ch.c5=new Chart(document.getElementById('c5'),{type:'bar',data:{labels:ZORD.map(z=>ZC[z].n.replace('Zona ','')),datasets:[{label:'Food PUBs',data:ZORD.map(z=>zavg(z,'PUB',9)),backgroundColor:'#2A5E0EBB',borderRadius:4,borderWidth:0},{label:'Food BODs',data:ZORD.map(z=>zavg(z,'BOD',9)),backgroundColor:'#2A5E0E66',borderRadius:4,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:10}}}},scales:{x:{ticks:{font:{size:10}},grid:{display:false}},y:{ticks:{callback:v=>v+'%',font:{size:9}}}}}});}
+  const data=ZORD.map(z=>PDVS.filter(p=>p[3]===z&&(aF==='ALL'||p[2]===aF)).reduce((s,p)=>s+getNR(p),0));
+  ch.c1=new Chart(document.getElementById('c1'),{type:'bar',data:{labels:ZORD.map(z=>ZC[z].n.replace('Zona ','')),datasets:[{data,backgroundColor:bg,borderWidth:0,borderRadius:5}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:v=>'$'+v.raw+'M'}}},scales:{x:{ticks:{font:{size:10}},grid:{display:false}},y:{ticks:{callback:v=>'$'+v+'M',font:{size:9}}}}}});}
+function buildC2(){dc('c2');
+  ch.c2=new Chart(document.getElementById('c2'),{type:'bar',data:{labels:ZORD.map(z=>ZC[z].n.replace('Zona ','')),datasets:[{label:'PUBs',data:ZORD.map(z=>zavg(z,'PUB',7)),backgroundColor:'#0E3E8EBB',borderRadius:4,borderWidth:0},{label:'BODs',data:ZORD.map(z=>zavg(z,'BOD',7)),backgroundColor:'#2A5E0EBB',borderRadius:4,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:10}}}},scales:{x:{ticks:{font:{size:10}},grid:{display:false}},y:{ticks:{callback:v=>v+'%',font:{size:9}}}}}});}
+function buildC3(){dc('c3');
+  const bg=ZORD.map(z=>aZ==='ALL'||aZ===z?ZC[z].c+'CC':'#C8C4B488');
+  ch.c3=new Chart(document.getElementById('c3'),{type:'bar',data:{labels:ZORD.map(z=>ZC[z].n.replace('Zona ','')),datasets:[{label:'PUBs',data:ZORD.map(z=>ZONES[z].tk_pub),backgroundColor:'#0E3E8EBB',borderRadius:4,borderWidth:0},{label:'BODs',data:ZORD.map(z=>ZONES[z].tk_bod),backgroundColor:'#2A5E0EBB',borderRadius:4,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:10}}},tooltip:{callbacks:{label:v=>'$'+v.raw+'K'}}},scales:{x:{ticks:{font:{size:10}},grid:{display:false}},y:{ticks:{callback:v=>'$'+v+'K',font:{size:9}}}}}});}
+function buildC4(){dc('c4');
+  ch.c4=new Chart(document.getElementById('c4'),{type:'bar',data:{labels:ZORD.map(z=>ZC[z].n.replace('Zona ','')),datasets:[{label:'PUBs',data:ZORD.map(z=>zavg(z,'PUB',8)),backgroundColor:'#6A1818BB',borderRadius:4,borderWidth:0},{label:'BODs',data:ZORD.map(z=>zavg(z,'BOD',8)),backgroundColor:'#8A6A08BB',borderRadius:4,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:10}}}},scales:{x:{ticks:{font:{size:10}},grid:{display:false}},y:{ticks:{callback:v=>v+'%',font:{size:9}}}}}});}
+function buildC5(){dc('c5');
+  const foodPub=ZORD.map(z=>ZONES[z].food_pub);const foodBod=ZORD.map(z=>ZONES[z].food_bod);
+  ch.c5=new Chart(document.getElementById('c5'),{type:'bar',data:{labels:ZORD.map(z=>ZC[z].n.replace('Zona ','')),datasets:[{label:'PUBs (meta 26%)',data:foodPub,backgroundColor:'#2A5E0EBB',borderRadius:4,borderWidth:0},{label:'BODs (meta 16%)',data:foodBod,backgroundColor:'#2A5E0E66',borderRadius:4,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:10}}}},scales:{x:{ticks:{font:{size:10}},grid:{display:false}},y:{ticks:{callback:v=>v+'%',font:{size:9}}}}}});}
 
-// ── RANK TABLE ──
+// ── SKU TAB ──
+function buildSKU(){
+  const SKU_DATA={
+    COM:{cerv:64.4,food:20.3,licor:13.1,otros:2.2,cajica:21.1,premium:34.8,top3:['Cajica Jarra 22.9%','Cajica Pinta 6.8%','Miximiel Jarra 6.6%'],licor_pct:13.1},
+    CC: {cerv:68.8,food:16.9,licor:13.0,otros:1.3,cajica:16.9,premium:38.5,top3:['Cajica Jarra 19.1%','Rosé Jarra 11.1%','Miximiel Jarra 10.4%'],licor_pct:13.0},
+    COR:{cerv:63.9,food:22.3,licor:11.8,otros:2.0,cajica:24.1,premium:31.3,top3:['Cajica Jarra 29.9%','Miximiel Jarra 8.1%','Rosé Jarra 7.9%'],licor_pct:11.8},
+    UNI:{cerv:74.4,food:14.2,licor:9.1,otros:2.3,cajica:28.0,premium:25.8,top3:['Cajica Jarra 22.1%','Cajica Pinta 11.4%','Rosé Jarra 6.0%'],licor_pct:9.1},
+    RES:{cerv:69.3,food:17.4,licor:11.3,otros:2.0,cajica:24.5,premium:30.0,top3:['Cajica Jarra 25.2%','Monserrate Jarra 6.9%','Rosé Jarra 6.7%'],licor_pct:11.3},
+  };
+  // Chart sk1: mix
+  dc('sk1');ch.sk1=new Chart(document.getElementById('sk1'),{type:'bar',data:{labels:ZORD.map(z=>ZC[z].n.replace('Zona ','')),datasets:[{label:'Cerveza',data:ZORD.map(z=>SKU_DATA[z].cerv),backgroundColor:'#C9A84CCC',borderWidth:0,stack:'s'},{label:'Alimentos',data:ZORD.map(z=>SKU_DATA[z].food),backgroundColor:'#2A5E0ECC',borderWidth:0,stack:'s'},{label:'Licores',data:ZORD.map(z=>SKU_DATA[z].licor),backgroundColor:'#6A1818CC',borderWidth:0,stack:'s'},{label:'Otros',data:ZORD.map(z=>SKU_DATA[z].otros),backgroundColor:'#88888888',borderWidth:0,stack:'s'}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:10}}}},scales:{x:{stacked:true,ticks:{font:{size:10}},grid:{display:false}},y:{stacked:true,max:105,ticks:{callback:v=>v+'%',font:{size:9}}}}}});
+  // sk2: licor
+  dc('sk2');ch.sk2=new Chart(document.getElementById('sk2'),{type:'bar',data:{labels:ZORD.map(z=>ZC[z].n.replace('Zona ','')),datasets:[{data:ZORD.map(z=>SKU_DATA[z].licor_pct),backgroundColor:ZORD.map(z=>ZC[z].c+'BB'),borderRadius:5,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:v=>v.raw+'% del NR'}}},scales:{x:{ticks:{font:{size:10}},grid:{display:false}},y:{ticks:{callback:v=>v+'%',font:{size:9}}}}}});
+  // sk3: cajica dependencia
+  dc('sk3');ch.sk3=new Chart(document.getElementById('sk3'),{type:'bar',data:{labels:ZORD.map(z=>ZC[z].n.replace('Zona ','')),datasets:[{label:'% Cajica del NR total',data:ZORD.map(z=>SKU_DATA[z].cajica),backgroundColor:ZORD.map(z=>ZC[z].c+'BB'),borderRadius:5,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:v=>v.raw+'% del NR total'}}},scales:{x:{ticks:{font:{size:10}},grid:{display:false}},y:{ticks:{callback:v=>v+'%',font:{size:9}}}}}});
+  // sk4: premium/temporadas
+  dc('sk4');ch.sk4=new Chart(document.getElementById('sk4'),{type:'bar',data:{labels:ZORD.map(z=>ZC[z].n.replace('Zona ','')),datasets:[{label:'Temporadas y premium (% NR cerveza)',data:ZORD.map(z=>SKU_DATA[z].premium),backgroundColor:ZORD.map(z=>ZC[z].c+'BB'),borderRadius:5,borderWidth:0}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:v=>v.raw+'% del NR cerveza'}}},scales:{x:{ticks:{font:{size:10}},grid:{display:false}},y:{ticks:{callback:v=>v+'%',font:{size:9}}}}}});
+  // Profile cards
+  const el=document.getElementById('skuProfiles');
+  el.innerHTML=`<div class="sec">Perfil detallado por zona — top SKUs y comportamiento de consumo</div>
+  <div class="g5">${ZORD.map(z=>{const d=SKU_DATA[z];const zc=ZC[z];const insight=z==='CC'?'Cliente más explorador. Menor dependencia Cajica. Más temporadas.':z==='COM'?'Balance ideal. Buen mix premium. La zona más completa.':z==='COR'?'Predecible pero eficiente. Bodega > Pub en contribución.':z==='UNI'?'⚠️ Precio BBC no competitivo vs Irish y Germania.':'Alta dependencia FDS. Colina remodelado lidera en food.';
+  return `<div class="sku-zone-card">
+    <div class="sku-zone-hd"><div style="width:10px;height:10px;border-radius:50%;background:${zc.c};flex-shrink:0"></div><div class="sku-zone-name" style="color:${zc.c}">${zc.n.replace('Zona ','')}</div></div>
+    ${[{l:'Cajica %',v:d.cajica,max:35,c:zc.c},{l:'Premium/Temp',v:d.premium,max:45,c:zc.c},{l:'Food %',v:d.food,max:30,c:'#2A5E0E'},{l:'Licor %',v:d.licor,max:16,c:'#6A1818'}].map(b=>`<div class="sku-bar-row"><span class="sku-bar-lbl">${b.l}</span><div class="sku-bar-trk"><div class="sku-bar-fil" style="width:${Math.min(100,b.v/b.max*100).toFixed(0)}%;background:${b.c}"></div></div><span class="sku-bar-val">${b.v}%</span></div>`).join('')}
+    <div style="font-size:10px;color:var(--mu);margin-top:8px;padding-top:6px;border-top:1px solid var(--bd)">${d.top3.map(s=>`<div>→ ${s}</div>`).join('')}</div>
+    <div style="font-size:10px;font-style:italic;color:${zc.c};margin-top:6px">${insight}</div>
+  </div>`}).join('')}</div>`;
+}
+
+// ── RANKING TABLE ──
+let rZ2='ALL',rF2='ALL';
 function buildRankTable(){
   const pC=p=>p===1?'#C9A84C':p===2?'#1A7838':p===3?'#C47808':p===4?'#6A1818':'#888';
   const rows=[
-    {z:'COM',pc:28.1,bc:24.8,tkP:192,tkB:95,food:22,sat:'Media-alta',potP:'Medio',potB:'Medio-alto',prioP:3,prioB:2},
-    {z:'CC', pc:22.5,bc:-2.8,tkP:168,tkB:62,food:24,sat:'Alta',potP:'Bajo',potB:'Muy bajo',prioP:4,prioB:5},
-    {z:'COR',pc:24.1,bc:26.6,tkP:185,tkB:82,food:23,sat:'Baja',potP:'Alto',potB:'Alto',prioP:2,prioB:2},
-    {z:'UNI',pc:14.2,bc:23.9,tkP:128,tkB:55,food:14,sat:'Muy baja',potP:'Medio',potB:'Máximo',prioP:5,prioB:1},
-    {z:'RES',pc:18.3,bc:14.1,tkP:95, tkB:42,food:21,sat:'Media',potP:'Bajo',potB:'Bajo',prioP:4,prioB:4},
+    {z:'COM',pc:28.1,bc:24.8,tkP:192,tkB:95,food:20.3,sat:'Media-alta',potP:'Medio',potB:'Medio-alto',prioP:3,prioB:2},
+    {z:'CC', pc:22.5,bc:-2.8,tkP:168,tkB:62,food:16.9,sat:'Alta',potP:'Bajo',potB:'No abrir',prioP:4,prioB:5},
+    {z:'COR',pc:24.1,bc:26.6,tkP:185,tkB:82,food:22.3,sat:'Baja',potP:'Alto',potB:'Alto',prioP:2,prioB:1},
+    {z:'UNI',pc:14.2,bc:23.9,tkP:128,tkB:55,food:14.2,sat:'Muy baja',potP:'⚠️ Cautela',potB:'⚠️ No expandir',prioP:5,prioB:5},
+    {z:'RES',pc:18.3,bc:14.1,tkP:95, tkB:42,food:17.4,sat:'Media',potP:'Solo est.5+',potB:'Muy bajo',prioP:4,prioB:4},
   ];
   document.getElementById('rankTbl').innerHTML=`<thead style="background:var(--bg)"><tr>
     <th style="padding:8px 10px;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;border-bottom:1.5px solid var(--bd)">Zona</th>
@@ -704,11 +785,10 @@ function buildRankTable(){
     <th style="padding:8px 10px;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;border-bottom:1.5px solid var(--bd);text-align:center">Contrib BOD</th>
     <th style="padding:8px 10px;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;border-bottom:1.5px solid var(--bd);text-align:center">Food%</th>
     <th style="padding:8px 10px;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;border-bottom:1.5px solid var(--bd)">Saturación</th>
+    <th style="padding:8px 10px;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;border-bottom:1.5px solid var(--bd)">Potencial</th>
     <th style="padding:8px 10px;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;border-bottom:1.5px solid var(--bd);text-align:center">Prio PUB</th>
     <th style="padding:8px 10px;font-size:10px;font-weight:700;color:var(--mu);text-transform:uppercase;border-bottom:1.5px solid var(--bd);text-align:center">Prio BOD</th>
-  </tr></thead>
-  <tbody style="background:var(--sf)">${rows.map(r=>{
-    const zc=ZC[r.z];
+  </tr></thead><tbody style="background:var(--sf)">${rows.map(r=>{const zc=ZC[r.z];
     return `<tr>
 <td style="padding:8px 10px"><span style="font-size:11px;font-weight:700;color:${zc.c};background:${zc.bg};padding:3px 9px;border-radius:20px">${zc.n}</span></td>
 <td style="text-align:center;font-family:'DM Mono',monospace;font-weight:600;padding:8px 10px">$${r.tkP}K</td>
@@ -717,162 +797,308 @@ function buildRankTable(){
 <td style="text-align:center;padding:8px 10px"><span style="color:${pCol(r.bc)};font-weight:700;font-family:'DM Mono',monospace">${fP(r.bc)}</span></td>
 <td style="text-align:center;font-family:'DM Mono',monospace;padding:8px 10px">${r.food}%</td>
 <td style="padding:8px 10px;font-size:11px;color:var(--mu)">${r.sat}</td>
+<td style="padding:8px 10px;font-size:11px">${r.potP} / ${r.potB}</td>
 <td style="text-align:center;padding:8px 10px"><span class="prio-badge" style="background:${pC(r.prioP)}">${r.prioP}</span></td>
 <td style="text-align:center;padding:8px 10px"><span class="prio-badge" style="background:${pC(r.prioB)}">${r.prioB}</span></td>
 </tr>`;}).join('')}</tbody>`;
 }
 
-// ── PDV TABLE ──
 function buildPDVTable(){
   const ps=PDVS.filter(p=>(rZ==='ALL'||p[3]===rZ)&&(rF==='ALL'||p[2]===rF));
   const zavgMap={};
-  ZORD.forEach(z=>['PUB','BOD'].forEach(f=>{
-    const vs=PDVS.filter(q=>q[3]===z&&q[2]===f&&q[7]!=null).map(q=>q[7]);
-    zavgMap[z+'_'+f]=vs.length?vs.reduce((s,v)=>s+v,0)/vs.length:0;
-  }));
+  ZORD.forEach(z=>['PUB','BOD'].forEach(f=>{const vs=PDVS.filter(q=>q[3]===z&&q[2]===f&&q[7]!=null).map(q=>q[7]);zavgMap[z+'_'+f]=vs.length?vs.reduce((s,v)=>s+v,0)/vs.length:0;}));
   let rows=ps.map(p=>{
-    const nm2=p[6]>0?getNR(p)/p[6]:0;
-    const rel=zavgMap[p[3]+'_'+p[2]]>0?p[7]/zavgMap[p[3]+'_'+p[2]]:1;
+    const nr=getNR(p);const nm2=p[6]>0?nr/p[6]:0;const rel=zavgMap[p[3]+'_'+p[2]]>0?p[7]/zavgMap[p[3]+'_'+p[2]]:1;
     const cat=rel>=1.3?'ESTRELLA':rel>=0.85?'NORMAL':'BAJO';
-    return {n:p[1],f:p[2],z:p[3],r:getNR(p),c:p[7],a:p[8],fo:p[9],ar:p[6],e:nm2,ov:rel,cat,ntk:p[10],rmo:p[11]};
+    const thres=p[2]==='PUB'?200:70;const nrOk=nr>=thres;
+    return {n:p[1],f:p[2],z:p[3],r:nr,c:p[7],a:p[8],fo:p[9],ar:p[6],e:nm2,ov:rel,cat,ntk:p[10],rmo:p[11],nrOk};
   }).sort((a,b)=>{const av=a[sC]??0,bv=b[sC]??0;return sD*(typeof av==='string'?av.localeCompare(bv):bv-av);});
-  document.getElementById('rtitle').textContent=`${rows.length} propios · ${rZ==='ALL'?'Todas las zonas':ZC[rZ].n}${rF!=='ALL'?' · '+rF+'s':''} — P&L Abril 2026`;
+  document.getElementById('rtitle').textContent=`${rows.length} propios · ${rZ==='ALL'?'Todas las zonas':ZC[rZ].n}${rF!=='ALL'?' · '+rF+'s':''} · Umbral: PUBs >$200M · BODEGAs >$70M`;
   document.getElementById('pdvBody').innerHTML=rows.map((r,i)=>{
     const zc=ZC[r.z];
     const cb=r.cat==='ESTRELLA'?'<span class="chip c-star">★</span>':r.cat==='BAJO'?'<span class="chip c-low">▼</span>':'<span class="chip c-norm">—</span>';
-    const tg=r.ntk?'<span class="chip c-new">⭐</span>':r.rmo?'<span class="chip c-remo">🔄</span>':'';
+    const tg=r.ntk?'<span class="chip c-frq">⭐ Nuevo</span>':r.rmo?'<span class="chip c-warn">🔄 Remo</span>':'';
+    const nrClass=r.nrOk?'nr-hit':'nr-miss';
     return `<tr>
 <td style="font-weight:500">${i+1}. ${r.n}</td>
 <td><span class="chip ${r.f==='PUB'?'c-pub':'c-bod'}">${r.f}</span></td>
 <td><span style="font-size:10px;font-weight:700;color:${zc.c};background:${zc.bg};padding:2px 8px;border-radius:20px">${zc.n.replace('Zona ','')}</span></td>
-<td class="num" style="text-align:right">$${r.r}M</td>
+<td class="num ${nrClass}" style="text-align:right">$${r.r}M</td>
 <td style="text-align:right"><span class="num" style="color:${pCol(r.c)};font-weight:700">${fP(r.c)}</span></td>
 <td style="text-align:right"><span class="num" style="color:${aCol(r.a)}">${fP(r.a)}</span></td>
 <td class="num" style="text-align:right">${fP(r.fo)}</td>
 <td class="num" style="text-align:right">${r.ar||'—'}</td>
-<td class="num" style="text-align:right;font-size:11px">$${r.e.toFixed(1)}M</td>
+<td class="num" style="text-align:right;font-size:11px">$${r.e.toFixed(0)}K</td>
 <td>${cb}</td><td>${tg}</td></tr>`;
   }).join('');
 }
 
-// ── PRICING ──
-function buildPricing(){
-  const channels=[
-    {key:'PUB_A',title:'Pub Lista A',sub:'Todos los pubs propios BBC Bogotá. IVA Cervezas 19% · IVA Licores 5%',color:'#0E3E8E',
-     skus:[{n:'Vaso Lager 330ml',p:14500},{n:'Pinta Lager 500ml ⭐',p:20500},{n:'Jarro 600ml',p:23000},{n:'Jarra 1600ml ⭐',p:56000},{n:'Jirafa 3000ml',p:100000},{n:'Pinta Premium 500ml',p:24000},{n:'Pinta Flagship 500ml',p:24500}]},
-    {key:'PUB_B',title:'Pub Lista B',sub:'Franquicias pub Tipo B. Precios ligeramente inferiores al canal A.',color:'#3A6814',
-     skus:[{n:'Vaso Lager 330ml',p:13500},{n:'Pinta Lager 500ml ⭐',p:18500},{n:'Jarro 600ml',p:21000},{n:'Jarra 1600ml ⭐',p:52000},{n:'Jirafa 3000ml',p:95000},{n:'Pinta Premium 500ml',p:22000},{n:'Pinta Flagship 500ml',p:23000}]},
-    {key:'BOD_A',title:'Bodega Lista A',sub:'Todas las bodegas propias Bogotá. No existe Bodega Lista B en Bogotá.',color:'#6A1818',
-     skus:[{n:'Vaso Lager 330ml',p:13000},{n:'Pinta Lager 500ml ⭐',p:17500},{n:'Jarra 1600ml ⭐',p:49900},{n:'Jirafa 3000ml',p:88900},{n:'Pinta Premium 500ml',p:19500},{n:'Pinta Flagship 500ml',p:20000}]},
-  ];
-  document.getElementById('pricingCards').innerHTML=channels.map(ch=>`<div class="price-card" style="border-color:${ch.color}35">
-    <div class="price-title" style="color:${ch.color}">${ch.title}</div>
-    <div class="price-sub">${ch.sub}</div>
-    ${ch.skus.map(s=>`<div class="sku-row"><span class="sku-name">${s.n}</span><span class="sku-price" style="color:${ch.color}">$${s.p.toLocaleString('es-CO')}</span></div>`).join('')}
-  </div>`).join('');
+// ── M2 TAB ──
+function buildM2(){
+  const pubs=NR_EFF.filter(r=>r[0].startsWith('PUB')).sort((a,b)=>b[3]-a[3]);
+  const bods=NR_EFF.filter(r=>r[0].startsWith('BOD')).sort((a,b)=>b[3]-a[3]);
+  const maxPub=Math.max(...pubs.map(r=>r[3]));
+  const maxBod=Math.max(...bods.map(r=>r[3]));
+  // Build bar charts manually for better control
+  const renderBars=(data,maxVal,threshold,el)=>{
+    let html='';
+    data.forEach(r=>{
+      const[name,area,nr_M,nr_m2,zone,isStar]=r;
+      const zc=ZC[zone]||ZC.COM;
+      const w=Math.min(100,nr_m2/maxVal*100);
+      const isOk=nr_M>=threshold;
+      const sizeOk=name.startsWith('PUB')?(area>=150&&area<=300):(area>=25&&area<=80);
+      const barCol=!isOk?'#9A1818':isStar?zc.c:zc.c;
+      html+=`<div class="m2-row">
+        <div class="m2-name" title="${name}" style="color:${!isOk?'#9A1818':'inherit'};font-weight:${isStar?'600':'400'}">${name}${isStar?' ⭐':''}</div>
+        <div class="m2-bar" style="width:${w.toFixed(0)}%;background:${barCol};opacity:${!isOk?0.6:0.9}">${nr_m2.toLocaleString('es-CO')}K/m²
+          ${nr_M<threshold?`<span class="m2-threshold">$${nr_M}M &lt; $${threshold}M</span>`:''}</div>
+        <div class="m2-val">${area}m² · $${nr_M}M</div>
+      </div>`;
+    });
+    document.getElementById(el).innerHTML=html;
+  };
+  renderBars(pubs,maxPub,200,'m2PubChart');
+  renderBars(bods,maxBod,70,'m2BodChart');
+  // Candelaria scenario
+  const can=CANDELARIA;
+  document.getElementById('candelariaScenario').innerHTML=`
+  <div class="sce-cards">
+    <div class="sce-card" style="border-color:#9A1818;background:#FAE8E8">
+      <div class="sce-card-t" style="color:#9A1818">😐 Actual (PUB sin cambios)</div>
+      <div class="sce-card-big" style="color:#C47808">${can.actual_pub.contrib.toFixed(1)}%</div>
+      <div class="sce-card-lbl">Contribución</div>
+      <div class="sce-card-row"><span>NR mensual</span><span class="num">$${can.actual_pub.nr}M</span></div>
+      <div class="sce-card-row"><span>Arriendo</span><span class="num" style="color:#9A1818">$${can.actual_pub.arr}M (${can.actual_pub.arr_pct.toFixed(1)}%)</span></div>
+      <div class="sce-card-row"><span>Food %</span><span class="num">${can.actual_pub.food_pct.toFixed(1)}%</span></div>
+    </div>
+    <div class="sce-card" style="border-color:#1A7838;background:#E8F5EA">
+      <div class="sce-card-t" style="color:#1A7838">✅ Renegociar arriendo al 70%</div>
+      <div class="sce-card-big" style="color:#1A7838">${can.esc_renegocia.contrib.toFixed(1)}%</div>
+      <div class="sce-card-lbl">Contribución estimada</div>
+      <div class="sce-card-row"><span>NR mensual</span><span class="num">$${can.esc_renegocia.nr}M</span></div>
+      <div class="sce-card-row"><span>Arriendo</span><span class="num" style="color:#1A7838">$${can.esc_renegocia.arr}M (${can.esc_renegocia.arr_pct.toFixed(1)}%)</span></div>
+      <div class="sce-card-row"><span>NR igual</span><span class="num">PUB se mantiene</span></div>
+    </div>
+    <div class="sce-card" style="border-color:#C47808;background:#FFFBEB">
+      <div class="sce-card-t" style="color:#C47808">⚠️ Convertir a Bodega + arr. 50%</div>
+      <div class="sce-card-big" style="color:#C47808">${can.esc_bodega.contrib.toFixed(1)}%</div>
+      <div class="sce-card-lbl">Contribución estimada</div>
+      <div class="sce-card-row"><span>NR mensual</span><span class="num" style="color:#9A1818">$${can.esc_bodega.nr}M (−40%)</span></div>
+      <div class="sce-card-row"><span>Arriendo</span><span class="num">$${can.esc_bodega.arr}M (${can.esc_bodega.arr_pct.toFixed(1)}%)</span></div>
+      <div class="sce-card-row"><span>Resultado abs.</span><span class="num">Similar al actual</span></div>
+    </div>
+  </div>
+  <div class="callout c-ok"><span style="font-size:14px;flex-shrink:0">💡</span><div><strong>Recomendación:</strong> ${can.recomendacion}</div></div>`;
+}
 
-  dc('pr1');
-  const skus=['Vaso 330','Pinta 500','Jarra 1600','Jirafa 3000'];
-  ch.pr1=new Chart(document.getElementById('pr1'),{type:'bar',
-    data:{labels:skus,datasets:[
-      {label:'Pub A BBC',data:[14500,20500,56000,100000],backgroundColor:'#0E3E8EBB',borderRadius:4,borderWidth:0},
-      {label:'Pub A Bavaria',data:[19100,23600,58500,104600],backgroundColor:'#0E3E8E33',borderRadius:4,borderWidth:0},
-      {label:'Bodega A BBC',data:[13000,17500,49900,88900],backgroundColor:'#6A1818BB',borderRadius:4,borderWidth:0},
-      {label:'Bodega A Bavaria',data:[16800,20800,51500,92100],backgroundColor:'#6A181833',borderRadius:4,borderWidth:0},
-    ]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:10}}},tooltip:{callbacks:{label:v=>'$'+v.raw.toLocaleString('es-CO')}}},
-    scales:{x:{ticks:{font:{size:10}},grid:{display:false}},y:{ticks:{callback:v=>'$'+(v/1000).toFixed(0)+'K',font:{size:9}}}}}});
-  dc('pr2');
-  const pubAdv=[19100,23600,58500,104600].map((v,i)=>((v-[14500,20500,56000,100000][i])/v*100));
-  const bodAdv=[16800,20800,51500,92100].map((v,i)=>((v-[13000,17500,49900,88900][i])/v*100));
-  ch.pr2=new Chart(document.getElementById('pr2'),{type:'bar',
-    data:{labels:skus,datasets:[
-      {label:'Pub A % bajo Bavaria',data:pubAdv,backgroundColor:'#0E3E8EBB',borderRadius:4,borderWidth:0},
-      {label:'Bodega A % bajo Bavaria',data:bodAdv,backgroundColor:'#6A1818BB',borderRadius:4,borderWidth:0},
-    ]},
-    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{labels:{font:{size:10}}},tooltip:{callbacks:{label:v=>v.dataset.label+': '+v.raw.toFixed(1)+'% más barato'}}},
-    scales:{x:{ticks:{font:{size:10}},grid:{display:false}},y:{ticks:{callback:v=>v.toFixed(0)+'%',font:{size:9}}}}}});
+// ── PRICING TAB ──
+function buildPricing(){
+  const ales=[
+    {m:'El Irish Pub',p:18900,tipo:'ALE trad.',bbc:false},
+    {m:'El Irish Pub',p:19900,tipo:'ALE especial',bbc:false},
+    {m:'El Mono Bandido',p:21900,tipo:'ALE',bbc:false},
+    {m:'Germania',p:20900,tipo:'ALE',bbc:false},
+    {m:'Beer Station',p:21900,tipo:'ALE propia',bbc:false},
+    {m:'Beer Station',p:23900,tipo:'ALE BBC',bbc:false},
+    {m:'BBC PUB actual',p:22500,tipo:'ALE (Cajica)',bbc:true},
+    {m:'BBC PUB Jun 2026',p:24500,tipo:'ALE (Cajica)',bbc:true},
+    {m:'BEER (pub)',p:25000,tipo:'ALE',bbc:false},
+    {m:'BBC BOD actual',p:17500,tipo:'ALE',bbc:true},
+    {m:'BBC BOD Jun 2026',p:20000,tipo:'ALE',bbc:true},
+  ].sort((a,b)=>a.p-b.p);
+  const lagers=[
+    {m:'El Irish Pub',p:18900,bbc:false},
+    {m:'El Mono Bandido',p:18900,bbc:false},
+    {m:'Germania',p:19900,bbc:false},
+    {m:'Beer Station',p:21900,tipo:'Club Colombia',bbc:false},
+    {m:'BBC PUB actual',p:19500,bbc:true},
+    {m:'BBC PUB Jun 2026',p:20500,bbc:true},
+    {m:'BBC BOD actual',p:15500,bbc:true},
+    {m:'BBC BOD Jun 2026',p:17500,bbc:true},
+  ].sort((a,b)=>a.p-b.p);
+  const jarras=[
+    {m:'El Irish Pub (trad)',p:50900,bbc:false},
+    {m:'El Irish Pub (esp)',p:51900,bbc:false},
+    {m:'Germania',p:52900,bbc:false},
+    {m:'El Mono Bandido',p:55900,bbc:false},
+    {m:'BBC BOD Jun 2026',p:55900,bbc:true},
+    {m:'Beer Station propia',p:59900,bbc:false},
+    {m:'BBC PUB actual',p:62500,bbc:true},
+    {m:'Beer Station BBC',p:62900,bbc:false},
+    {m:'BBC PUB Jun 2026',p:66000,bbc:true},
+  ].sort((a,b)=>a.p-b.p);
+
+  const makeChart=(id,data,fmtY=v=>'$'+v.toLocaleString('es-CO'))=>{
+    dc(id);
+    const labels=data.map(d=>d.m+(d.tipo?' ('+d.tipo+')':''));
+    const colors=data.map(d=>d.bbc?'#C9A84C':'#6A6760');
+    const alphas=data.map(d=>d.bbc?'EE':'88');
+    return new Chart(document.getElementById(id),{type:'bar',data:{labels,datasets:[{data:data.map(d=>d.p),backgroundColor:colors.map((c,i)=>c+alphas[i]),borderWidth:0,borderRadius:4}]},options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:v=>fmtY(v.raw)}}},scales:{x:{ticks:{callback:v=>'$'+(v/1000).toFixed(0)+'K',font:{size:9}},grid:{color:'#F0EEE7'}},y:{ticks:{font:{size:9}}}}}});
+  };
+  ch.pr1=makeChart('pr1',ales);
+  ch.pr2=makeChart('pr2',lagers);
+  ch.pr3=makeChart('pr3',jarras);
+
+  // Price table
+  const rows=[
+    {m:'3 Cordilleras',tv:12000,tp:null,tj:47800,lv:null,lp:18900,lj:50900,note:'Bar de la planta'},
+    {m:'El Irish Pub',tv:14900,tp:18900,tj:50900,lv:14900,lp:18900,lj:50900,note:'ALE = Trad. · Esp: $19.900'},
+    {m:'El Mono Bandido',tv:13900,tp:18900,tj:51900,lv:13900,lp:21900,lj:55900,note:''},
+    {m:'Germania',tv:15900,tp:19900,tj:51900,lv:16900,lp:20900,lj:52900,note:'Litro: $29.900'},
+    {m:'Beer Station',tv:null,tp:21900,tj:59900,lv:17900,lp:21900,lj:59900,note:'Propia. BBC: pinta $23.900'},
+    {m:'BEER (pub)',tv:16900,tp:25000,tj:null,lv:16900,lp:25000,lj:null,note:'Solo ALE'},
+    {m:'Bruder',tv:null,tp:null,tj:null,lv:null,lp:null,lj:null,note:'Sin datos disponibles'},
+    {m:'BBC PUB actual',tv:13900,tp:19500,tj:52900,lv:16500,lp:22500,lj:62500,note:'BBC',bbc:true},
+    {m:'BBC PUB Jun 2026',tv:14500,tp:20500,tj:56000,lv:18000,lp:24500,lj:66000,note:'PTC propuesta',bbc:true},
+    {m:'BBC BOD actual',tv:11500,tp:15500,tj:42500,lv:13500,lp:17500,lj:47500,note:'BBC',bbc:true},
+    {m:'BBC BOD Jun 2026',tv:13000,tp:17500,tj:49900,lv:14500,lp:20000,lj:55900,note:'PTC propuesta',bbc:true},
+  ];
+  const fmt=v=>v?'$'+v.toLocaleString('es-CO'):`<span class="px-na">—</span>`;
+  document.getElementById('priceTable').innerHTML=`<thead><tr><th>Marca</th><th style="text-align:right">Lager Vaso</th><th style="text-align:right">Lager Pinta ⭐</th><th style="text-align:right">Lager Jarra</th><th style="text-align:right">ALE Vaso</th><th style="text-align:right">ALE Pinta ⭐</th><th style="text-align:right">ALE Jarra</th><th>Nota</th></tr></thead><tbody>${rows.map(r=>{
+    const bbc_pub_ale=24500;
+    const gapAle=r.tp?r.tp-bbc_pub_ale:null;
+    // gapClass;
+    return `<tr class="${r.bbc?'bbc-row':''}">
+<td style="font-weight:${r.bbc?700:400}">${r.m}</td>
+<td style="text-align:right;font-family:'DM Mono',monospace">${fmt(r.tv)}</td>
+<td style="text-align:right;font-family:'DM Mono',monospace">${fmt(r.lp)}</td>
+<td style="text-align:right;font-family:'DM Mono',monospace">${fmt(r.lj)}</td>
+<td style="text-align:right;font-family:'DM Mono',monospace">${fmt(r.tv)}</td>
+<td style="text-align:right;font-family:'DM Mono',monospace;font-weight:600">${r.tp?'$'+r.tp.toLocaleString('es-CO'):'<span class="px-na">—</span>'}</td>
+<td style="text-align:right;font-family:'DM Mono',monospace">${fmt(r.tj)}</td>
+<td style="font-size:10.5px;color:var(--mu)">${r.note}</td></tr>`;}).join('')}</tbody>`;
+
+  // Narrative
+  document.getElementById('priceNarr').innerHTML=`
+  <div class="nblk" style="border-color:#9A1818;margin-bottom:8px">
+    <div class="nblk-h" style="color:#9A1818">BBC PUB es el más caro del mercado</div>
+    <div class="nblk-b">Con la propuesta PTC, BBC PUB Cajica pinta ($24.500) queda como la opción más cara del mercado, solo superada por BEER ($25.000). El Irish cobra $5.600 menos (−23%), el Mono $2.600 menos (−11%). Esto no es un problema en puntos con experiencia premium (Parque 93, Calle 85) — pero en puntos que ya tienen contribución baja, el precio alto sin experiencia diferenciada es la raíz del problema.</div>
+  </div>
+  <div class="nblk" style="border-color:#1A7838;margin-bottom:8px">
+    <div class="nblk-h" style="color:#1A7838">BBC BODEGA tiene posicionamiento competitivo sano</div>
+    <div class="nblk-b">BBC BOD Jun 2026 ($20.000 ALE pinta) queda entre el Irish Especial ($19.900) y Germania ($20.900). Es la propuesta más competitiva del sistema. <strong>Dato notable:</strong> Beer Station revende BBC a $23.900 pinta ALE — $3.900 más caro que BBC propio. El mercado acepta ese precio en otro formato.</div>
+  </div>
+  <div class="nblk" style="border-color:#C9A84C">
+    <div class="nblk-h" style="color:#6A4A00">Jarra: BBC ya era el más caro — el incremento amplía la brecha</div>
+    <div class="nblk-b">BBC PUB jarra ALE actual ($62.500) ya supera a Irish ($50.900), Mono ($55.900) y Germania ($52.900). Con Jun 2026 ($66.000) la brecha con el Irish llega a $15.100 por jarra. El cliente que pide jarra no es price-sensitive — pero este es un argumento que los locales con arriendo alto y NR bajo no pueden sostener solos.</div>
+  </div>`;
+}
+
+// ── COMPETITION TAB ──
+function buildCompMap(){
+  buildMap('compMap',300,380,true);
+}
+
+function buildCompDensity(){
+  const el=document.getElementById('compDensity');if(!el)return;
+  const bbc_cnt={COM:27,CC:14,COR:8,UNI:6,RES:11};
+  const comp_cnt={};COMP.forEach(c=>{comp_cnt[c[4]]=(comp_cnt[c[4]]||0)+1;});
+  el.innerHTML=ZORD.map(z=>{
+    const bbc=bbc_cnt[z]||0,comp=comp_cnt[z]||0;
+    const zc=ZC[z];const pressure=comp===0?'Libre':comp<=2?'Baja':comp<=5?'Media':'Alta';
+    const pCol2=comp===0?'#059669':comp<=2?'#D97706':comp<=5?'#DC7800':'#B91C1C';
+    return `<div style="background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:10px 12px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px">
+        <span style="font-size:11.5px;font-weight:700;color:${zc.c}">${zc.n.replace('Zona ','')}</span>
+        <span style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:${pCol2}22;color:${pCol2}">${pressure}</span>
+      </div>
+      <div style="font-size:11px;color:var(--mu)">BBC: ${bbc} · Comp: <strong style="color:${pCol2}">${comp}</strong></div>
+      <div style="height:5px;background:var(--bd);border-radius:3px;overflow:hidden;margin-top:5px"><div style="width:${Math.min(100,comp/10*100).toFixed(0)}%;height:100%;background:${pCol2};border-radius:3px"></div></div>
+    </div>`;
+  }).join('');
+}
+
+function buildBrandCards(){
+  const brands={
+    'El Irish Pub':{icon:'🍺',type:'PUB',threat:'ALTA',desc:'La cadena más grande de pubs en Bogotá. ALE pinta: $18.900 — BBC es 30% más caro. 8 locales en las mismas zonas que BBC. Su ventaja de precio es significativa. Su desventaja: cerveza propia menos reconocida que BBC.'},
+    'El Mono Bandido':{icon:'🐒',type:'PUB',threat:'ALTA',desc:'El local más reseñado de Bogotá en esta categoría. ALE pinta: $21.900. Concepto instagrameable único. 5 locales. 11% más barato que BBC Pub. Atrae al segmento joven exigente en experiencia.'},
+    'Bruder':{icon:'🏭',type:'PUB',threat:'ALTA',desc:'Microcervecería con rating 4.8-4.9 — el mejor del mercado. Cervezas con frutas colombianas (lulo, maracuyá). Precios no disponibles. Expansión activa. Perfil premium que compite directamente con BBC en propuesta artesanal.'},
+    'Beer Station':{icon:'⚽',type:'BAR',threat:'MEDIA',desc:'ALE propia pinta: $21.900. ALE BBC pinta: $23.900 — revenden BBC más caro que BBC mismo. 4 locales incluyendo Plaza Central y Diver Plaza (mismos CCs que BBC). Formato sports bar.'},
+    'Germania':{icon:'🇩🇪',type:'BOD',threat:'MEDIA',desc:'ALE pinta: $20.900, Lager: $19.900. Cervecería alemana artesanal. 1 local en Candelaria. BBC BOD Jun 2026 ($20.000) queda en paridad con Germania. Competencia directa solo en Zona Universitaria.'},
+    'El Ovejo':{icon:'🐑',type:'BAR',threat:'MEDIA',desc:'4 locales: Zona T, Sta. Bárbara, Cedritos, Calle 79. Expansión activa en el norte. Burgers + 3 Cordilleras. Hasta las 3am. Presencia en Cedritos y Sta. Bárbara compite directamente con BBC Cedritos y Avda 19.'},
+    'La Rana Dorada':{icon:'🐸',type:'PUB',threat:'MEDIA',desc:'Nuevo punto en Usaquén. Rating 4.9 (el más alto de todos los competidores). Craft + bowling + beer garden. Embrionario pero con potencial de escalar.'},
+    'Hanna Hops':{icon:'🌿',type:'PUB',threat:'BAJA',desc:'Brewpub premium en Usaquén. Rating 4.8. Selección curada. 1 local. Sin precios disponibles.'},
+    "McCarthy's":{icon:'🎸',type:'PUB',threat:'BAJA',desc:'Bandas en vivo todas las noches desde 9pm. 2x1 hasta 8pm. 1 local Zona Rosa. Perfil más nocturno.'},
+    'Pola del Pub':{icon:'🍻',type:'PUB',threat:'BAJA',desc:'Craft propio (IPA, APA, Stout). Juegos. Precio accesible. 1 local San Felipe.'},
+  };
+  const threatColor={ALTA:'#B91C1C',MEDIA:'#D97706',BAJA:'#059669'};
+  const brandLocs={};COMP.forEach(c=>{if(!brandLocs[c[1]])brandLocs[c[1]]=[];brandLocs[c[1]].push(c);});
+  document.getElementById('brandCards').innerHTML=Object.entries(brands).map(([brand,info])=>{
+    const locs=brandLocs[brand]||[];const col=BRAND_COLORS[brand]||'#555';
+    const totalRev=locs.reduce((s,l)=>s+(l[6]||0),0);
+    const avgR=locs.filter(l=>l[5]).map(l=>l[5]);const avg=avgR.length?avgR.reduce((s,v)=>s+v,0)/avgR.length:null;
+    return `<div class="comp-brand"><div class="comp-brand-hd"><div><div class="comp-brand-nm" style="color:${col}">${info.icon} ${brand}</div><div style="font-size:10.5px;color:var(--mu)">${locs.length} locales · ${totalRev.toLocaleString('es-CO')} reseñas${avg?' · Rating '+avg.toFixed(1):''}</div></div><div style="text-align:right"><div style="font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;background:${threatColor[info.threat]}22;color:${threatColor[info.threat]}">Amenaza ${info.threat}</div></div></div>
+    <div style="font-size:12px;color:var(--mu);margin-bottom:10px;line-height:1.6">${info.desc}</div>
+    <div>${locs.map(l=>{const z=ZC[l[4]]||ZC.COM;return `<div class="comp-loc-row"><div class="comp-dot" style="background:${z.c}"></div><div style="flex:1"><div style="font-weight:600">${l[0]}</div><div style="font-size:10.5px;color:var(--mu)">${z.n} · ${l[5]?'Rating '+l[5]+' ('+l[6]+' res.)':'Sin datos rating'}</div><div style="font-size:10.5px;color:var(--mu)">${l[8]}</div></div></div>`}).join('')}</div></div>`;
+  }).join('');
 }
 
 // ── EVALUADOR ──
 function updateBench(){
-  const z=document.getElementById('f-zone').value;
-  const fmt=document.getElementById('f-fmt').value;
+  const z=document.getElementById('f-zone').value;const fmt=document.getElementById('f-fmt').value;
   const zd=ZONES[z];const zc=ZC[z];
-  const tk=fmt==='PUB'?zd.tk_pub:zd.tk_bod;
-  const c=fmt==='PUB'?zd.contrib_pub:zd.contrib_bod;
-  const a=fmt==='PUB'?zd.arr_pub:zd.arr_bod;
-  const tix=fmt==='PUB'?zd.tix_pub:zd.tix_bod;
-  const lista=fmt==='PUB'?'Pub Lista A':'Bodega Lista A';
-  const peers=PDVS.filter(p=>p[3]===z&&p[2]===fmt).sort((a,b)=>b[8]-a[8]);
+  const tk=(fmt==='PUB'?zd.tk_pub:zd.tk_bod);const c=fmt==='PUB'?zd.contrib_pub:zd.contrib_bod;const a=fmt==='PUB'?zd.arr_pub:zd.arr_bod;const tix=fmt==='PUB'?zd.tix_pub:zd.tix_bod;
+  const lista=fmt==='PUB'?'Pub Lista A':'Bodega Lista A';const minNR=fmt==='PUB'?200:70;
+  const peers=PDVS.filter(p=>p[3]===z&&p[2]===fmt).sort((a,b)=>b[7]-a[7]);
+  const alertUNI=z==='UNI'?`<div class="callout c-red" style="padding:8px 12px;font-size:11px;margin-top:8px">⚠️ Zona Universitaria: BBC no compite en precio con el segmento estudiantil. Evaluar con cautela.</div>`:'';
   document.getElementById('benchPanel').innerHTML=`<div class="ct-lg">Benchmarks · ${zd.name} · ${fmt}</div>
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">
-    ${[{l:'TK prom',v:'$'+tk+'K COP'},{l:'Contrib avg',v:fP(c),c:pCol(c)},{l:'Arriendo avg',v:fP(a),c:aCol(a)},{l:'Tickets/día',v:tix+' tix'},{l:'Lista recomendada',v:lista},{l:'Saturación',v:zd.sat}].map(k=>`<div class="kpi"><div class="kl">${k.l}</div><div class="kv" ${k.c?`style="color:${k.c}"`:''}>${k.v}</div></div>`).join('')}
-  </div>
-  <div style="font-size:11px;font-weight:700;color:var(--mu);margin-bottom:6px;text-transform:uppercase;letter-spacing:.4px">Peers más similares</div>
-  ${peers.slice(0,4).map(p=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bd);font-size:11.5px"><span>${p[1]}</span><span class="num" style="color:${pCol(p[8])};font-weight:600">${fP(p[8])}</span></div>`).join('')}
-  <div style="font-size:10px;color:var(--hi);margin-top:8px">${zd.desc}</div>`;
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">${[{l:'TK prom',v:'$'+tk+'K'},{l:'Contrib avg',v:fP(c),c:pCol(c)},{l:'Arriendo avg',v:fP(a),c:aCol(a)},{l:'Tickets/día',v:tix+' tix'},{l:'Lista recomendada',v:lista},{l:'NR mínimo',v:'$'+minNR+'M/mes'}].map(k=>`<div class="kpi"><div class="kl">${k.l}</div><div class="kv" ${k.c?`style="color:${k.c}"`:''}>${k.v}</div></div>`).join('')}</div>
+  <div style="font-size:11px;font-weight:700;color:var(--mu);margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px">Peers en zona</div>
+  ${peers.slice(0,4).map(p=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bd);font-size:11.5px"><span>${p[1]}</span><span style="font-family:'DM Mono',monospace;color:${pCol(p[7])};font-weight:600">${fP(p[7])}</span></div>`).join('')}
+  <div style="font-size:10px;color:var(--hi);margin-top:8px">${zd.desc.slice(0,150)}...</div>${alertUNI}`;
 }
 
 function evaluar(){
-  const dir=document.getElementById('f-dir').value||'Local candidato';
-  const fmt=document.getElementById('f-fmt').value;
-  const z=document.getElementById('f-zone').value;
-  const area=parseFloat(document.getElementById('f-area').value)||0;
-  const arr=parseFloat(document.getElementById('f-arr').value)||0;
-  if(!area||!arr){alert('Ingresa el área y el arriendo para continuar.');return;}
-  const zd=ZONES[z];const zc=ZC[z];
-  const tk=(fmt==='PUB'?zd.tk_pub:zd.tk_bod)*1000;
-  const tix=fmt==='PUB'?zd.tix_pub:zd.tix_bod;
-  const nrBase=tk*tix*30;
-  const nrCons=nrBase*.8;const nrOpt=nrBase*1.2;
+  const dir=document.getElementById('f-dir').value||'Local candidato';const fmt=document.getElementById('f-fmt').value;
+  const z=document.getElementById('f-zone').value;const area=parseFloat(document.getElementById('f-area').value)||0;const arr=parseFloat(document.getElementById('f-arr').value)||0;
+  if(!area||!arr){alert('Ingresa área y arriendo.');return;}
+  const zd=ZONES[z];const zc=ZC[z];const tk=(fmt==='PUB'?zd.tk_pub:zd.tk_bod)*1000;const tix=fmt==='PUB'?zd.tix_pub:zd.tix_bod;
+  const nrBase=tk*tix*30;const nrCons=nrBase*.8;const nrOpt=nrBase*1.2;
   const apB=arr/nrBase*100;const apC=arr/nrCons*100;const apO=arr/nrOpt*100;
-  const semC=apB<8?'#1A7838':apB<16?'#C47808':'#9A1818';
-  const semBg=apB<8?'#E8F5EA':apB<16?'#FEF4E0':'#FAE8E8';
-  const semBd=apB<8?'#A0D0A8':apB<16?'#F5D068':'#E0A0A0';
-  const rec=apB<8?'ABRIR ✅':apB<16?'EVALUAR MÁS 🟡':'NO ABRIR ❌';
-  const recW=apB<8?`El arriendo (${apB.toFixed(1)}%) está por debajo de la meta. Con el benchmark de ${zd.name} (${(fmt==='PUB'?zd.contrib_pub:zd.contrib_bod).toFixed(1)}% contrib promedio), este local proyecta viabilidad sólida. Lista recomendada: ${fmt==='PUB'?'Pub A':'Bodega A'}.`:apB<16?`El arriendo (${apB.toFixed(1)}%) está en zona de alerta. Viable si el volumen supera el benchmark. Negociar condiciones de arriendo antes de firmar (período de gracia, escalonado).`:`El arriendo (${apB.toFixed(1)}%) supera el umbral de riesgo. No viable a menos que el arriendo baje al menos 30%. Zona ${zd.name} tiene arriendo promedio de ${(fmt==='PUB'?zd.arr_pub:zd.arr_bod).toFixed(1)}%.`;
-  const fmtCOP=n=>'$'+(n/1e6).toFixed(1)+'M';
-  document.getElementById('resultPanel').innerHTML=`<div class="semaforo" style="background:${semBg};border-color:${semBd}">
-    <div class="sem-head" style="color:${semC}"><span style="font-size:20px">${apB<8?'🟢':apB<16?'🟡':'🔴'}</span>${rec}</div>
-    <div class="sem-sub" style="color:${semC}">${recW}</div>
-  </div>
-  <div class="esc-wrap">
-    <div style="font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin:12px 0 8px">Proyección · 3 escenarios · ${dir}</div>
-    <table class="esc-table">
-      <thead><tr><th>Métrica</th><th style="background:#FEF4E0">🟡 Conservador (80%)</th><th>🔵 Base (100%)</th><th style="background:#E8F5EA">🟢 Optimista (120%)</th></tr></thead>
-      <tbody>
-        ${[
-          ['Zona',zd.name,zd.name,zd.name],
-          ['Formato · Lista',fmt+' · '+(fmt==='PUB'?'Pub A':'Bodega A'),fmt,fmt],
-          ['TK prom','$'+(tk/1000).toFixed(0)+'K','$'+(tk/1000).toFixed(0)+'K','$'+(tk/1000).toFixed(0)+'K'],
-          ['Tickets/día',Math.round(tix*.8),tix,Math.round(tix*1.2)],
-          ['NR mensual est.',fmtCOP(nrCons),fmtCOP(nrBase),fmtCOP(nrOpt)],
-          ['NR anual est.',fmtCOP(nrCons*12),fmtCOP(nrBase*12),fmtCOP(nrOpt*12)],
-          ['Arriendo/mes',fmtCOP(arr),fmtCOP(arr),fmtCOP(arr)],
-          ['Arriendo % NR',apC.toFixed(1)+'%',apB.toFixed(1)+'%',apO.toFixed(1)+'%'],
-          ['NR/m²',fmtCOP(nrCons/area),fmtCOP(nrBase/area),fmtCOP(nrOpt/area)],
-        ].map(r=>`<tr><td>${r[0]}</td><td class="esc-c">${r[1]}</td><td class="esc-b">${r[2]}</td><td class="esc-o">${r[3]}</td></tr>`).join('')}
-      </tbody>
-    </table>
-    <div style="background:var(--bg);border-radius:var(--r);padding:11px 14px;font-size:11.5px;color:var(--mu);margin-top:10px">
-      <strong style="color:var(--tx)">Peers en ${zd.name} (${fmt}):</strong> ${PDVS.filter(p=>p[3]===z&&p[2]===fmt).sort((a,b)=>b[8]-a[8]).slice(0,3).map(p=>`${p[1]} (${fP(p[8])})`).join(' · ')}
-    </div>
-  </div>`;
+  const minNR=fmt==='PUB'?200:70;const meetsThreshold=nrBase/1e6>=minNR;
+  const sizeOk=fmt==='PUB'?(area>=150&&area<=300):(area>=25&&area<=80);
+  let semC,semBg,semBd,rec,recW;
+  if(!meetsThreshold){semC='#9A1818';semBg='#FAE8E8';semBd='#E0A0A0';rec='NO ABRIR 🚫';recW=`El NR proyectado ($${(nrBase/1e6).toFixed(0)}M) no supera el umbral mínimo de $${minNR}M para ${fmt}. Independientemente del arriendo, el punto no genera el volumen necesario para ser estratégico.`;}
+  else if(apB<8){semC='#1A7838';semBg='#E8F5EA';semBd='#A0D0A8';rec='ABRIR ✅';recW=`Arriendo (${apB.toFixed(1)}%) muy por debajo de la meta. NR proyectado ($${(nrBase/1e6).toFixed(0)}M) supera el umbral de $${minNR}M. ${z==='UNI'?'Ojo: zona de cautela para expansión BBC.':''}`;}
+  else if(apB<18){semC='#C47808';semBg='#FEF4E0';semBd='#F5D068';rec='EVALUAR MÁS 🟡';recW=`Arriendo (${apB.toFixed(1)}%) en zona de alerta. NR proyectado ($${(nrBase/1e6).toFixed(0)}M) ${meetsThreshold?'supera':'no supera'} el umbral. Negociar condiciones.`;}
+  else{semC='#9A1818';semBg='#FAE8E8';semBd='#E0A0A0';rec='NO ABRIR ❌';recW=`Arriendo (${apB.toFixed(1)}%) excede umbral de riesgo.`;}
+  const fmtM=n=>'$'+(n/1e6).toFixed(1)+'M';const sizeWarning=!sizeOk?`<div class="callout c-red" style="margin-top:10px;padding:9px 12px;font-size:11px">⚠️ Área ${area}m² fuera del rango óptimo para ${fmt}: ${fmt==='PUB'?'150-250m²':'25-80m²'}. Revisar eficiencia.</div>`:'';
+  document.getElementById('resultPanel').innerHTML=`<div class="semaforo" style="background:${semBg};border-color:${semBd}"><div class="sem-head" style="color:${semC}">${apB<8&&meetsThreshold?'🟢':apB<18&&meetsThreshold?'🟡':'🔴'} ${rec}</div><div class="sem-sub" style="color:${semC}">${recW}</div></div>
+  ${sizeWarning}
+  <div style="margin-top:14px">
+  <div style="font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Proyección · 3 escenarios · ${dir}</div>
+  <table class="esc-table"><thead><tr><th>Métrica</th><th style="background:#FEF4E0">🟡 Conservador (80%)</th><th>🔵 Base (100%)</th><th style="background:#E8F5EA">🟢 Optimista (120%)</th></tr></thead><tbody>
+  ${[['Zona',zd.name,zd.name,zd.name],['Formato · Lista',fmt+' · '+(fmt==='PUB'?'Pub A':'Bod A'),fmt,fmt],['TK prom','$'+tk/1000+'K','$'+tk/1000+'K','$'+tk/1000+'K'],['Tickets/día',Math.round(tix*.8),tix,Math.round(tix*1.2)],['NR mensual',fmtM(nrCons),fmtM(nrBase),fmtM(nrOpt)],['Umbral mínimo','$'+minNR+'M',nrBase/1e6>=minNR?'✅ OK':'❌ Bajo',''],['Arriendo/mes',fmtM(arr),fmtM(arr),fmtM(arr)],['Arriendo % NR',apC.toFixed(1)+'%',apB.toFixed(1)+'%',apO.toFixed(1)+'%'],['NR/m²',fmtM(nrCons/area),fmtM(nrBase/area),fmtM(nrOpt/area)]].map(r=>`<tr><td>${r[0]}</td><td class="esc-c">${r[1]}</td><td class="esc-b">${r[2]}</td><td class="esc-o">${r[3]}</td></tr>`).join('')}
+  </tbody></table></div>`;
 }
 
-// INTERACTIONS
+// ── NARRATIVA ──
+function buildNarrativa(){
+  const priorlist=[
+    {z:'COR',rank:1,txt:'Bodega Corporativa — eje Salitre-Conecta-WTC. La única zona L-J. Corferias (29.9%) y el benchmark de bodega (26.6%) son los más sólidos. 2-3 bodegas de 40-70m² con arriendo <$15M en plataformas corporativas.'},
+    {z:'COM',rank:2,txt:'PUB Comercial sur compacto — Galerías, San Martín, Parkway, corredor Calle 63-72. Arriendo bajo + alta contribución + 150-250m². Evitar norte (Cedritos, Avda 19) por arriendo destructivo.'},
+    {z:'COM',rank:3,txt:'Bodega Comercial premium — el Chicó ($54M avg, 100m², 32.8%) es el benchmark. Buscar locales 40-80m² en el mismo corredor Chicó-P93. Arriendo <$12M.'},
+    {z:'CC',rank:4,txt:'PUB Centro Comercial compacto — solo en CCs premium (Centro Mayor 24.8%, Plaza Central 21.4%). Formato <200m². Nunca bodega en CC (promedio -2.8%).'},
+    {z:'UNI',rank:5,txt:'⚠️ Zona Universitaria — no expandir. Primero renegociar arriendo de Candelaria. BBC no es competitivo en precio vs Irish y Germania en esta zona. Héroes en observación.'},
+  ];
+  document.getElementById('priorlist').innerHTML=priorlist.map(r=>{const zc=ZC[r.z];const pC=r.rank===1?'#C9A84C':r.rank===2?'#1A7838':r.rank===3?'#C47808':'#6A1818';return `<div style="display:flex;gap:12px;padding:11px 14px;background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);margin-bottom:8px"><div style="width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font-size:13px;font-weight:800;color:#fff;background:${pC};flex-shrink:0">${r.rank}</div><div><div style="font-size:12px;font-weight:600;color:${zc.c};margin-bottom:3px">${zc.n}</div><div style="font-size:11px;color:var(--mu);line-height:1.55">${r.txt}</div></div></div>`;}).join('');
+}
+
+// ── INTERACTIONS ──
 function showT(id,el){
   document.querySelectorAll('.tc').forEach(t=>t.classList.remove('on'));
   document.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));
-  document.getElementById('tab-'+id).classList.add('on');el.classList.add('on');
-  window.scrollTo(0,0);
+  document.getElementById('tab-'+id).classList.add('on');el.classList.add('on');window.scrollTo(0,0);
   if(id==='intro'){buildMap();buildZoneCards();}
   if(id==='analisis'){buildAnalisis();}
+  if(id==='sku'){buildSKU();}
   if(id==='ranking'){buildRankTable();buildPDVTable();}
+  if(id==='m2'){buildM2();}
   if(id==='precios'){buildPricing();}
+  if(id==='competencia'){buildCompMap();buildCompDensity();buildBrandCards();}
   if(id==='evaluador'){updateBench();}
-  if(id==='competencia'){buildCompetencia();}
+  if(id==='narrativa'){buildNarrativa();}
 }
 function setZ(z,btn){
   aZ=z;
@@ -881,227 +1107,19 @@ function setZ(z,btn){
   else{const bs=document.querySelectorAll('[data-z="'+z+'"]');bs.forEach(b=>{b.classList.add('on');b.style.background=ZC[z].c;b.style.color='#fff';b.style.borderColor=ZC[z].c;});}
   buildAnalisis();
 }
-function setF(f,btn){
-  aF=f;
-  document.querySelectorAll('.ftog .fbt').forEach(b=>{b.classList.remove('on');b.style.background='';b.style.color='';});
-  btn.classList.add('on');btn.style.background=f==='ALL'?'var(--tx)':(f==='PUB'?'#0E3E8E':'#3A6814');btn.style.color='#fff';
-  buildAnalisis();
-}
+function setF(f,btn){aF=f;document.querySelectorAll('.ftog .fbt').forEach(b=>{b.classList.remove('on');b.style.background='';b.style.color='';});btn.classList.add('on');btn.style.background=f==='ALL'?'var(--tx)':(f==='PUB'?'#0E3E8E':'#2A5E0E');btn.style.color='#fff';buildAnalisis();}
 function setRZ(z,btn){rZ=z;document.querySelectorAll('[data-rz]').forEach(b=>{b.classList.remove('on');b.style.background='';b.style.color='';b.style.borderColor='';});btn.classList.add('on');if(z==='ALL'){btn.style.background='#0E0E0C';btn.style.color='#fff';}else{btn.style.background=ZC[z].c;btn.style.color='#fff';btn.style.borderColor=ZC[z].c;}buildPDVTable();}
-function setRF(f,btn){rF=f;document.querySelectorAll('[data-rf]').forEach(b=>{b.classList.remove('on');b.style.background='';b.style.color='';});btn.classList.add('on');btn.style.background=f==='ALL'?'var(--tx)':(f==='PUB'?'#0E3E8E':'#3A6814');btn.style.color='#fff';buildPDVTable();}
+function setRF(f,btn){rF=f;document.querySelectorAll('[data-rf]').forEach(b=>{b.classList.remove('on');b.style.background='';b.style.color='';});btn.classList.add('on');btn.style.background=f==='ALL'?'var(--tx)':(f==='PUB'?'#0E3E8E':'#2A5E0E');btn.style.color='#fff';buildPDVTable();}
 function setMapView(v,btn){mapView=v;document.querySelectorAll('.map-ctrl-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');buildMap();}
+function setCompV(v,btn){compView=v;document.querySelectorAll('#tab-competencia .map-ctrl-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');buildMap('compMap',300,380,true);}
 function srt(col){if(sC===col)sD=-sD;else{sC=col;sD=-1;}buildPDVTable();}
-
-function buildAnalisis(){buildKPIs();buildScores();buildSmallMap();buildC1();buildC2();buildC3();buildC4();buildC5();}
-
-const COMP=[["Irish Zona T", "El Irish Pub", 4.66766, -74.053628, "COM", 4.5, 2672, "PUB", "Cadena líder. Patio exterior, cerveza propia, dardos. Precio medio."], ["Irish Candelaria", "El Irish Pub", 4.597247, -74.071095, "UNI", 4.7, 2747, "PUB", "Competencia directa a PUB CANDELARIA. Patio tipo corte, fuerte con turistas y universitarios."], ["Irish Quinta Camacho", "El Irish Pub", 4.654924, -74.059227, "COM", 4.6, 1273, "PUB", "IPAs propias. Patio exterior. Buen perfil de producto artesanal."], ["Irish Usaquén", "El Irish Pub", 4.694785, -74.031628, "COM", 4.6, 3566, "PUB", "Mayor reseñas en Usaquén. Necesita remodelación según reviews. Top competidor zona norte."], ["Irish Parque 93", "El Irish Pub", 4.675733, -74.048992, "COM", 4.7, 513, "PUB", "Nuevo punto. Cerveza Rubia Original destacada. Competencia directa a PUB PARQUE 93."], ["Irish Pepe Sierra", "El Irish Pub", 4.698252, -74.047654, "COM", 4.6, 763, "PUB", "Terraza con calefacción. Dog-friendly. Colinda con BBC Pepe Sierra."], ["Irish Salitre", "El Irish Pub", 4.65548, -74.109498, "COR", 5.0, 4, "PUB", "Nuevo en Maloka Food Hall Salitre. Muy pocos datos aún — seguimiento."], ["Irish San Felipe", "El Irish Pub", 4.66782, -74.063808, "COM", 4.7, 576, "PUB", "Craft beer + juegos (pool, ping pong). Perfil nocturno. Buen ambiente."], ["McCarthy's Zona Rosa", "McCarthy's", 4.66541, -74.053704, "COM", 4.6, 2062, "PUB", "Bandas en vivo noche, 2 pisos, gran selección de cervezas. Happy hour 2x1 hasta 8pm."], ["Mono Bandido 93", "El Mono Bandido", 4.675112, -74.048912, "COM", 4.8, 7289, "PUB", "El más reseñado de la zona. Concepto único (notas en servilletas). Gastropub. Top 1 en Parque 93."], ["Mono Bandido Zona T", "El Mono Bandido", 4.667829, -74.054258, "COM", 4.5, 4111, "PUB", "2 pisos, swing chairs, sand volleyball net. Altamente instagrameable. Crowd joven."], ["Mono Bandido Chapinero", "El Mono Bandido", 4.640234, -74.060741, "COM", 4.7, 5073, "PUB", "Chapinero bohemio. Ambiente más íntimo. IPAs propias. Top de reseñas Chapinero."], ["Mono Bandido Qta Camacho", "El Mono Bandido", 4.653878, -74.060021, "COM", 4.7, 5917, "PUB", "Patio, ambiente rustico premium. Cocteles destacados. Muy concurrido fines de semana."], ["Mono Bandido Cl 127", "El Mono Bandido", 4.704938, -74.048694, "COM", 4.8, 7514, "PUB", "El más reseñado de toda la red. Norte de Bogotá. Espacio enorme, muchos sectores."], ["Germania Candelaria", "Germania", 4.600726, -74.070739, "UNI", 4.7, 103, "BOD", "Cervecería alemana artesanal. 1L de cerveza. Comida alemana. Zona universitaria-turística."], ["La Rana Dorada Usaquén", "La Rana Dorada", 4.695216, -74.031825, "COM", 4.9, 64, "PUB", "Nuevo punto, rating altísimo (4.9). Craft, bowling, beer garden. Spin-off del Irish. Ojo de cerca."], ["Pola del Pub", "Pola del Pub", 4.66782, -74.063808, "COM", 4.7, 576, "PUB", "Craft propio (IPA, APA, Stout, Golden Ale). Juegos. Ambiente joven. Precio accesible."], ["Beer Station Cl116", "Beer Station", 4.696379, -74.04411, "COM", 4.5, 1915, "BAR", "Sports bar con cervezas 3 Cordilleras. Precios medios. Buen flujo en Pepe Sierra."], ["Beer Station Cl83", "Beer Station", 4.668399, -74.053981, "COM", 4.5, 556, "BAR", "Zona T. Bar con cervezas craft. Competencia directa al corredor Calle 83-85."], ["Beer Station PzaCentral", "Beer Station", 4.631763, -74.115819, "CC", 4.5, 737, "BAR", "CC Plaza Central. Mismo CC que BBC Plaza Central. Competencia directa en piso."], ["Beer Station DiverPlaza", "Beer Station", 4.701626, -74.11583, "CC", 4.5, 772, "BAR", "CC Diver Plaza. Mismo CC que BBC Diver Plaza. Competencia directa."], ["Bruder Calle 83", "Bruder", 4.66723, -74.05419, "COM", 4.8, 4133, "PUB", "Microcervecería. Cervezas con frutas colombianas (lulo, maracuyá). Menú del día. Rating muy alto."], ["Bruder Santafé CC", "Bruder", 4.762456, -74.046536, "CC", 4.9, 3584, "PUB", "CC Santafé. El mejor rated de Bruder. Potencial comp. para franquicias del norte."], ["Bruder Pepe Sierra", "Bruder", 4.697796, -74.046307, "COM", null, null, "PUB", "Nuevo punto en Pepe Sierra. Sin datos de reseñas aún. Expansión activa de la cadena."], ["Ovejo Zona T", "El Ovejo", 4.667707, -74.053254, "COM", 4.5, 2100, "BAR", "Burgers + craft (3 Cordilleras). Zona T. Noches hasta las 3am V-S."], ["Ovejo Sta. B\u00e1rbara", "El Ovejo", 4.701445, -74.049209, "COM", null, null, "BAR", "Av. Cra. 19 # 118-62 · Santa B\u00e1rbara / Usaqu\u00e9n. Misma zona que BBC Avda 19 y Beer Station 116."], ["Ovejo Cedritos", "El Ovejo", 4.722328, -74.038518, "COM", null, null, "BAR", "Calle 140 # 16A-38 · Cedritos. Mismo corredor que BBC Cedritos — competencia directa."], ["Ovejo Calle 79", "El Ovejo", 4.665000, -74.104000, "COM", null, null, "BAR", "Calle 79B # 78C-97 · Sede reciente. Corredor occidental Calle 79. Expansi\u00f3n activa de la cadena."], ["Hanna Hops Usaquén", "Hanna Hops", 4.695703, -74.030236, "COM", 4.8, 342, "PUB", "Brewpub artesanal premium. Rating 4.8. Selección cuidada. Competencia directa a BBC Usaquén y PUB PEPE SIERRA."]];
-const BRAND_COLORS={"El Irish Pub": "#B91C1C", "El Mono Bandido": "#7C3AED", "Germania": "#1D4ED8", "La Rana Dorada": "#065F46", "Pola del Pub": "#92400E", "Beer Station": "#0369A1", "Bruder": "#9A3412", "El Ovejo": "#166534", "Hanna Hops": "#701A75", "McCarthy's": "#C2410C"};
-let compView='ambos';
-
-function buildCompMap(){
-  const el=document.getElementById('compMap');if(!el)return;
-  const W=300,H=380;
-  function tXY(lat,lon){return [(lon+74.235)/0.265*W,(4.84-lat)/0.375*H];}
-  const outline='M 72,12 L 288,40 L 315,215 L 270,398 L 158,425 L 72,415 L 15,360 L 12,185 L 28,66 Z';
-  // Scale to our viewbox
-  let s=`<rect width="${W}" height="${H}" fill="#EDECE7"/>`;
-  LOCS.forEach(loc=>{
-    const zc=ZC[loc.zone];
-    s+=`<polygon points="${loc.pts}" fill="${zc.c}" fill-opacity="0.07" stroke="${zc.c}" stroke-opacity="0.18" stroke-width="0.8"/>`;
-  });
-  
-  const scale=(v,lo,hi,toLo,toHi)=>toLo+(v-lo)/(hi-lo)*(toHi-toLo);
-  function pt(lat,lon){
-    const x=scale(lon,-74.22,-74.02,10,W-10);
-    const y=scale(lat,4.58,4.78,H-10,10);
-    return [x,y];
-  }
-
-  // BBC points
-  if(compView!=='solo_comp'){
-    const maxNR=Math.max(...PDVS.map(p=>getNR(p)));
-    FRANQS.forEach(f=>{
-      const [x,y]=pt(f[4],f[5]);
-      const zc=ZC[f[3]]||ZC.COM;
-      s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3" fill="none" stroke="${zc.c}" stroke-width="1" stroke-opacity="0.5"><title>${f[1]} (FRQ)</title></circle>`;
-    });
-    PDVS.forEach(p=>{
-      const [x,y]=pt(p[4],p[5]);
-      const zc=ZC[p[3]];
-      const r=Math.max(4,Math.min(11,3.5+getNR(p)/maxNR*11));
-      s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${zc.c}" fill-opacity="0.85" stroke="${zc.c}" stroke-width="1"><title>${p[1]} (BBC)</title></circle>`;
-    });
-  }
-  
-  // Competitors
-  if(compView!=='solo_bbc'){
-    COMP.forEach(c=>{
-      const [x,y]=pt(c[2],c[3]);
-      const col=BRAND_COLORS[c[1]]||'#555';
-      const r=c[7]==='rating_high'?6:5;
-      s+=`<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})" style="cursor:pointer"><circle r="5" fill="${col}" fill-opacity="0.85" stroke="#fff" stroke-width="1.2"/><title>${c[0]} · ${c[1]} · Rating ${c[5]||'N/D'} (${c[6]||'?'} reseñas)</title></g>`;
-    });
-  }
-  
-  el.innerHTML=s;
-  // Add tooltip
-  el.querySelectorAll('g').forEach(g=>{
-    g.addEventListener('mouseenter',function(e){
-      const tt=document.getElementById('tooltip');
-      tt.style.display='block';
-      tt.innerHTML=this.querySelector('title')?.textContent.replace(/ · /g,'<br>')||'';
-      tt.style.left=(e.clientX+12)+'px';tt.style.top=(e.clientY-8)+'px';
-    });
-    g.addEventListener('mousemove',e=>{const tt=document.getElementById('tooltip');tt.style.left=(e.clientX+12)+'px';tt.style.top=(e.clientY-8)+'px';});
-    g.addEventListener('mouseleave',()=>document.getElementById('tooltip').style.display='none');
-  });
-  
-  // Legend
-  const leg=document.getElementById('compMapLeg');
-  if(leg){
-    const brands=[...new Set(COMP.map(c=>c[1]))];
-    leg.innerHTML=brands.map(b=>`<div style="display:flex;align-items:center;gap:4px"><div style="width:8px;height:8px;border-radius:50%;background:${BRAND_COLORS[b]||'#555'};flex-shrink:0"></div><span style="font-size:10px;color:var(--mu)">${b}</span></div>`).join('');
-  }
-}
-
-function buildDensityCards(){
-  const el=document.getElementById('densityCards');if(!el)return;
-  const zoneNames={COM:'Zona Comercial',CC:'Centro Comercial',COR:'Corporativa',UNI:'Universitaria',RES:'Residencial'};
-  const bbc_by_zone={COM:27,CC:14,COR:8,UNI:6,RES:11};
-  const comp_by_zone={};
-  COMP.forEach(c=>{comp_by_zone[c[4]]=(comp_by_zone[c[4]]||0)+1;});
-  const maxComp=Math.max(...Object.values(comp_by_zone));
-  el.innerHTML=Object.entries(zoneNames).map(([z,zn])=>{
-    const bbc=bbc_by_zone[z]||0;const comp=comp_by_zone[z]||0;
-    const pressure=comp===0?'Libre':comp<=2?'Baja':comp<=5?'Media':'Alta';
-    const presColor=comp===0?'#059669':comp<=2?'#D97706':comp<=5?'#DC7800':'#B91C1C';
-    const zc=ZC[z];
-    return `<div style="background:var(--sf);border:1px solid var(--bd);border-radius:var(--r);padding:11px 13px">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:7px">
-        <div style="font-size:11.5px;font-weight:700;color:${zc.c}">${zn.replace('Zona ','')}</div>
-        <div style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:20px;background:${presColor}22;color:${presColor}">${pressure}</div>
-      </div>
-      <div style="display:flex;justify-content:space-between;font-size:11px;color:var(--mu)"><span>BBC (${bbc} puntos)</span><span style="color:${presColor};font-weight:700">Competidores (${comp})</span></div>
-      <div class="density-bar" style="margin-top:5px"><div class="density-fill" style="width:${Math.min(100,comp/Math.max(maxComp,1)*100).toFixed(0)}%;background:${presColor}"></div></div>
-      <div style="font-size:10px;color:var(--hi);margin-top:5px">${comp===0?'Sin competencia mapeada — oportunidad':COMP.filter(c=>c[4]===z).map(c=>c[1]).filter((v,i,a)=>a.indexOf(v)===i).join(' · ')}</div>
-    </div>`;
-  }).join('');
-}
-
-function buildBrandCards(){
-  const el=document.getElementById('brandCards');if(!el)return;
-  const brands={
-    'El Irish Pub':{icon:'🍺',type:'PUB',desc:'La cadena de pubs artesanales más grande de Bogotá. Cerveza propia (Rubia Original, IPA, Stout). Presencia en prácticamente todas las zonas BBC. 8 locales confirmados — expansión activa.',threat:'ALTA'},
-    'El Mono Bandido':{icon:'🐒',type:'PUB',desc:'Gastropub con concepto instagrameable único (notas en servilletas, sillas swing). Craft externo (no propio). El más reseñado de Bogotá en esta categoría. Concentrado en Zona Comercial norte.',threat:'ALTA'},
-    'Bruder':{icon:'🏭',type:'PUB',desc:'Microcervecería artesanal con beers de frutas colombianas (lulo, maracuyá). Rating 4.8-4.9 — el mejor del mercado. Menú del día + cerveza artesanal. Expansión activa en 2025-26.',threat:'ALTA'},
-    'Beer Station':{icon:'⚽',type:'BAR',desc:'Sports bar informal con cervezas 3 Cordilleras (Bavaria). 4 locales incluyendo competencia directa en Plaza Central y Diver Plaza. Precio más bajo que BBC. Perfil menos premium.',threat:'MEDIA'},
-    'McCarthy\'s':{icon:'🎸',type:'PUB',desc:'Pub con bandas en vivo todas las noches desde 9pm. 2x1 hasta las 8pm. 2 pisos en Zona Rosa. Perfil más nocturno y de entretenimiento que BBC.',threat:'MEDIA'},
-    'Germania':{icon:'🇩🇪',type:'BOD',desc:'Cervecería artesanal alemana en La Candelaria. Cervezas de 1 litro. Comida alemana. Solo 1 local — especializado, con poca escalabilidad. Competencia puntual en Zona Universitaria.',threat:'BAJA'},
-    'La Rana Dorada':{icon:'🐸',type:'PUB',desc:'Nuevo punto en Usaquén con rating excepcional (4.9). Craft + bowling + beer garden. Spin-off sofisticado del Irish. Embrionario pero con potencial de escalar rápido.',threat:'MEDIA'},
-    'Pola del Pub':{icon:'🍻',type:'PUB',desc:'Craft propio (IPA, APA, Stout, Golden Ale, Witbier). Juegos de mesa. Ambiente universitario-joven. San Felipe. Precio accesible. 1 local activo.',threat:'BAJA'},
-    'El Ovejo':{icon:'🐑',type:'BAR',desc:'Burgers + craft (3 Cordilleras). Zona T. Sports bar informal. Hasta las 3am. Precio medio. Más orientado a comida que a cerveza artesanal.',threat:'BAJA'},
-    'Hanna Hops':{icon:'🌿',type:'PUB',desc:'Brewpub artesanal premium en Usaquén. Rating 4.8 con reseñas de cerveceros expertos. Selección muy curada. Propuesta de valor diferenciada: conocimiento del producto y comodidad.',threat:'MEDIA'},
-  };
-  const threatColor={ALTA:'#B91C1C',MEDIA:'#D97706',BAJA:'#059669'};
-  const brandLocs={};
-  COMP.forEach(c=>{if(!brandLocs[c[1]])brandLocs[c[1]]=[];brandLocs[c[1]].push(c);});
-  
-  el.innerHTML=Object.entries(brands).map(([brand,info])=>{
-    const locs=brandLocs[brand]||[];
-    const avgRating=locs.filter(l=>l[5]).map(l=>l[5]);
-    const avgR=avgRating.length?avgRating.reduce((s,v)=>s+v,0)/avgRating.length:null;
-    const totalRev=locs.reduce((s,l)=>s+(l[6]||0),0);
-    const col=BRAND_COLORS[brand]||'#555';
-    return `<div class="comp-brand">
-      <div class="comp-brand-head">
-        <div>
-          <div class="comp-brand-name" style="color:${col}">${info.icon} ${brand}</div>
-          <div class="comp-brand-count">${locs.length} locales · ${totalRev.toLocaleString('es-CO')} reseñas totales · Avg rating: <span class="comp-rating ${avgR>=4.7?'rating-high':'rating-mid'}">${avgR?avgR.toFixed(1):'N/D'}</span></div>
-        </div>
-        <div style="text-align:right">
-          <div style="font-size:10px;font-weight:700;padding:3px 10px;border-radius:20px;background:${threatColor[info.threat]}22;color:${threatColor[info.threat]};margin-bottom:4px">Amenaza ${info.threat}</div>
-          <span class="comp-tag ${info.type==='PUB'?'comp-tag-pub':info.type==='BAR'?'comp-tag-bar':'comp-tag-bod'}">${info.type}</span>
-        </div>
-      </div>
-      <div style="font-size:12px;color:var(--mu);margin-bottom:10px;line-height:1.6">${info.desc}</div>
-      <div>${locs.map(l=>{
-        const z=ZC[l[4]]||ZC.COM;
-        const ratingStr=l[5]?`<span class="comp-rating ${l[5]>=4.7?'rating-high':'rating-mid'}">${l[5]}</span> (${(l[6]||0).toLocaleString('es-CO')} res.)`:'-';
-        return `<div class="comp-loc-row">
-          <div class="comp-dot" style="background:${z.c}"></div>
-          <div style="flex:1">
-            <div class="comp-loc-name">${l[0]}</div>
-            <div class="comp-loc-meta">${z.n} · Rating: ${ratingStr}</div>
-            <div class="comp-loc-note">${l[8]}</div>
-          </div>
-        </div>`;
-      }).join('')}</div>
-    </div>`;
-  }).join('');
-}
-
-function setCompView(v,btn){
-  compView=v;
-  document.querySelectorAll('#tab-competencia .map-ctrl-btn').forEach(b=>b.classList.remove('on'));
-  btn.classList.add('on');
-  buildCompMap();
-}
-
-function buildCompetencia(){
-  buildCompMap();
-  buildDensityCards();
-  buildBrandCards();
-}
+function buildAnalisis(){buildKPIs();buildScores();buildMap('sMap',280,330);buildC1();buildC2();buildC3();buildC4();buildC5();}
 
 // Init
-buildMap();
-buildZoneCards();
+buildMap();buildZoneCards();
 document.addEventListener('DOMContentLoaded',()=>{
   document.getElementById('f-zone').addEventListener('change',updateBench);
   document.getElementById('f-fmt').addEventListener('change',updateBench);
 });
 </script>
-
-<!-- ═══════════ COMPETENCIA ═══════════ -->
-<div class="tc" id="tab-competencia">
-
-<div class="callout c-red" style="background:#FEF2F2;border-color:#FCA5A5;color:#7F1D1D">
-  <span style="font-size:16px;flex-shrink:0">🔴</span>
-  <div><strong>Research de Competencia — Fuente: Google Places (mayo 2026).</strong> 26 locales de 10 marcas competidoras georreferenciados y clasificados por zona BBC. Datos: rating, número de reseñas, dirección y nota estratégica. <strong>Zona Comercial concentra el 77% de la competencia</strong> — y también el 51% de los puntos BBC propios. El corredor Calle 82-93 (Zona T / Parque 93) es el nodo con mayor densidad de rivales directos del sistema.</div>
-</div>
-
-<div style="display:grid;grid-template-columns:300px 1fr;gap:14px;margin-bottom:14px">
-  <!-- COMPETITION MAP -->
-  <div class="map-outer">
-    <div class="ct">Mapa competencia vs BBC</div>
-    <div class="map-controls">
-      <span class="zlbl">Ver:</span>
-      <button class="map-ctrl-btn on" onclick="setCompView('ambos',this)">BBC + Competencia</button>
-      <button class="map-ctrl-btn" onclick="setCompView('solo_comp',this)">Solo competidores</button>
-      <button class="map-ctrl-btn" onclick="setCompView('solo_bbc',this)">Solo BBC</button>
-    </div>
-    <div class="map-svg-wrap">
-      <svg id="compMap" viewBox="0 0 300 380" style="display:block;width:100%;background:var(--bg);border-radius:8px"></svg>
-    </div>
-    <div style="margin-top:8px;font-size:10px;color:var(--hi)">● BBC propio · ◦ BBC franquicia · ✕ Competidor</div>
-    <div id="compMapLeg" style="display:grid;grid-template-columns:1fr 1fr;gap:3px;margin-top:6px;font-size:10px;color:var(--mu)"></div>
-  </div>
-
-  <!-- DENSITY ANALYSIS -->
-  <div>
-    <div class="sec">Densidad de competencia por zona BBC</div>
-    <div id="densityCards" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px"></div>
-
-    <div class="sec">Conclusiones estratégicas</div>
-    <div class="insight-red"><strong>🔴 Zona Comercial — saturación alta.</strong> 20 locales competidores + 27 puntos BBC = 47 negocios similares concentrados en el mismo corredor. El Mono Bandido (5 locales) y El Irish Pub (7 locales) tienen presencia directa en los mismos cruces que BBC Parque 93, Calle 85 y Zona T. BBC necesita diferenciación clara de experiencia, no solo de producto.</div>
-    <div class="insight-amber"><strong>🟡 Bruder + Hanna Hops — amenaza premium creciente.</strong> Bruder (rating 4.8–4.9) y Hanna Hops (4.8) son los competidores con mejor valoración del mercado. Su propuesta es craft artesanal premium con menú del día (Bruder) o brewpub especializado (Hanna Hops). BBC Calle 85 y Parque 93 compiten en el mismo rango de precio.</div>
-    <div class="insight-green"><strong>🟢 Universitaria y Corporativa — sin competencia significativa.</strong> Solo Germania en Candelaria (UNI) y Irish Salitre sin datos consolidados (COR). Estas son las zonas de menor presión competitiva y mayor oportunidad de expansión BBC sin confrontar rivales consolidados.</div>
-  </div>
-</div>
-
-<!-- BRANDS DETAIL -->
-<div class="sec">Fichas por marca competidora</div>
-<div id="brandCards"></div>
-
-</div>
 </body></html>
