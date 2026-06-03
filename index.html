@@ -518,14 +518,62 @@ body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);font-
         <label>Arriendo mensual (COP)</label>
         <input type="number" id="f-arr" placeholder="Ej: 18000000" min="1000000" />
       </div>
+      <div class="fg" style="grid-column:span 2;padding:10px 14px;background:#F8F5E8;border-radius:8px;border:1px solid var(--gd-bd)">
+        <label style="color:#6A4000">Benchmark de referencia (opcional — usa zona si no seleccionás)</label>
+        <select id="f-peer" onchange="evalBenchInfo()">
+          <option value="">— Usar promedio de la zona —</option>
+        </select>
+        <div id="f-peer-info" style="font-size:10.5px;color:var(--mu);margin-top:5px"></div>
+      </div>
       <div class="fg" style="grid-column:span 2">
-        <label>Contexto del local</label>
-        <select id="f-ctx">
-          <option value="corredor">Corredor gastronómico / calle comercial</option>
-          <option value="cc">Dentro de centro comercial</option>
-          <option value="corp">Edificio corporativo / parque empresarial</option>
-          <option value="barrio">Barrio residencial</option>
-          <option value="uni">Zona universitaria</option>
+        <label>¿Qué hay frente al local en la misma cuadra?</label>
+        <select id="f-frente">
+          <option value="corredor">Corredor gastronómico activo (bares/restaurantes ya funcionan)</option>
+          <option value="mixto" selected>Mezcla de oficinas y comercio</option>
+          <option value="residencial">Zona predominantemente residencial</option>
+          <option value="industrial">Industrial / bodegaje / sin tráfico peatonal</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>¿A qué hora hay gente en esa calle?</label>
+        <select id="f-horario">
+          <option value="tarde_noche">Tarde-noche (5pm–11pm) ← ideal BBC</option>
+          <option value="todo_dia">Todo el día activo</option>
+          <option value="manana">Solo mañana (7am–3pm)</option>
+          <option value="fds">Principalmente fin de semana</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>¿Hay generador de evento cercano?</label>
+        <select id="f-evento">
+          <option value="permanente">Permanente (CC, estadio, universidad activa)</option>
+          <option value="frecuente">Frecuente (5–15 días/mes)</option>
+          <option value="esporadico" selected>Esporádico (1–4 días/mes)</option>
+          <option value="no">Sin generador de evento</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>¿Competidor de cerveza/bar en menos de 200m?</label>
+        <select id="f-competencia">
+          <option value="no" selected>No hay competidor en 200m</option>
+          <option value="uno">1 competidor directo</option>
+          <option value="dos_mas">2 o más competidores</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>¿Hay vivienda estrato 4+ en 3 cuadras?</label>
+        <select id="f-vivienda">
+          <option value="si">Sí, estrato 4 o superior</option>
+          <option value="mixto" selected>Mixta (estrato 2–3)</option>
+          <option value="no">No, zona sin vivienda cercana</option>
+        </select>
+      </div>
+      <div class="fg">
+        <label>¿El local tiene visibilidad desde la calle?</label>
+        <select id="f-visibilidad">
+          <option value="fachada" selected>Fachada directa a la calle</option>
+          <option value="semi">Semi-oculto (galería, 2do piso, interior)</option>
+          <option value="oculto">Sin visibilidad directa</option>
         </select>
       </div>
     </div>
@@ -585,6 +633,7 @@ const NR_EFF=[["PUB PARQUE 93", 199, 283, 1424, "COM", true], ["PUB CENTRO MAYOR
 const CANDELARIA={"actual_pub": {"nr": 70, "arr": 23.9, "arr_pct": 22.9, "contrib": 14.2, "food_pct": 14.2}, "esc_renegocia": {"nr": 70, "arr": 14.0, "arr_pct": 16.7, "contrib": 20.5, "food_pct": 14.2, "nota": "Renegociar arriendo al 70% (de $23.9M a ~$14M). Mantener formato PUB. Contribución sube de 14.2% a ~20.5% sin cambiar el NR."}, "esc_bodega": {"nr": 42, "arr": 12.0, "arr_pct": 18.5, "contrib": 22.0, "food_pct": 8.0, "nota": "Convertir a Bodega + arriendo al 50%. NR cae ~40% por menor TK. Contribución % mejor pero resultado absoluto similar. Solo viable si el arriendo baja de $10M."}, "recomendacion": "Primero renegociar arriendo al 70-75% manteniendo el formato PUB. Si arriendo baja de $16M, la contribución sube a 20%+ sin sacrificar NR. La conversión a bodega solo tiene sentido con arriendo <$10M."};
 const COMP=[["Irish Zona T", "El Irish Pub", 4.66766, -74.053628, "COM", 4.5, 2672, "PUB", "Cadena líder. Patio exterior, cerveza propia. ALE pinta: $18.900 — BBC 30% más caro."], ["Irish Candelaria", "El Irish Pub", 4.597247, -74.071095, "UNI", 4.7, 2747, "PUB", "Competencia directa PUB CANDELARIA. ALE pinta: $18.900."], ["Irish Qta Camacho", "El Irish Pub", 4.654924, -74.059227, "COM", 4.6, 1273, "PUB", "IPAs propias. Patio exterior. ALE pinta: $19.900."], ["Irish Usaquén", "El Irish Pub", 4.694785, -74.031628, "COM", 4.6, 3566, "PUB", "3.566 reseñas. ALE pinta: $18.900. BBC es 30% más caro."], ["Irish Parque 93", "El Irish Pub", 4.675733, -74.048992, "COM", 4.7, 513, "PUB", "Nuevo punto. ALE pinta $18.900. Frente a BBC Parque 93."], ["Irish Pepe Sierra", "El Irish Pub", 4.698252, -74.047654, "COM", 4.6, 763, "PUB", "Terraza, dog-friendly. ALE pinta: $18.900."], ["Irish Salitre", "El Irish Pub", 4.65548, -74.109498, "COR", 5.0, 4, "PUB", "Nuevo en Maloka Salitre. ALE pinta: $18.900."], ["Irish San Felipe", "El Irish Pub", 4.66782, -74.063808, "COM", 4.7, 576, "PUB", "Craft + juegos. ALE pinta: $18.900."], ["McCarthy's Zona Rosa", "McCarthy's", 4.66541, -74.053704, "COM", 4.6, 2062, "PUB", "Bandas en vivo. Happy hour 2x1 hasta 8pm."], ["Mono Bandido 93", "El Mono Bandido", 4.675112, -74.048912, "COM", 4.8, 7289, "PUB", "Top reseñado de Bogotá. ALE pinta $21.900. Jarra ALE $55.900."], ["Mono Bandido Zona T", "El Mono Bandido", 4.667829, -74.054258, "COM", 4.5, 4111, "PUB", "2 pisos, sillas swing. ALE pinta $21.900."], ["Mono Bandido Chapinero", "El Mono Bandido", 4.640234, -74.060741, "COM", 4.7, 5073, "PUB", "Chapinero bohemio. ALE pinta $21.900."], ["Mono Bandido Qta Camacho", "El Mono Bandido", 4.653878, -74.060021, "COM", 4.7, 5917, "PUB", "Ambiente rustico premium. ALE pinta $21.900."], ["Mono Bandido Cl 127", "El Mono Bandido", 4.704938, -74.048694, "COM", 4.8, 7514, "PUB", "El más reseñado. ALE pinta $21.900. Espacio enorme."], ["Germania Candelaria", "Germania", 4.600726, -74.070739, "UNI", 4.7, 103, "BOD", "Artesanal alemana. Lager pinta $19.900, ALE $20.900, Jarra $52.900."], ["La Rana Dorada Usaquén", "La Rana Dorada", 4.695216, -74.031825, "COM", 4.9, 64, "PUB", "Rating 4.9. Craft, bowling, beer garden. Sin datos de precio."], ["Pola del Pub", "Pola del Pub", 4.66782, -74.063808, "COM", 4.7, 576, "PUB", "Craft propio (IPA, APA, Stout). Juegos. Precio accesible."], ["Beer Station Cl116", "Beer Station", 4.696379, -74.04411, "COM", 4.5, 1915, "BAR", "ALE propia pinta $21.900. ALE BBC pinta $23.900."], ["Beer Station Cl83", "Beer Station", 4.668399, -74.053981, "COM", 4.5, 556, "BAR", "Zona T. ALE BBC pinta $23.900 — revende BBC más caro que BBC mismo."], ["Beer Station PzaCentral", "Beer Station", 4.631763, -74.115819, "CC", 4.5, 737, "BAR", "Mismo CC que BBC Plaza Central. ALE propia $21.900."], ["Beer Station DiverPlaza", "Beer Station", 4.701626, -74.11583, "CC", 4.5, 772, "BAR", "Mismo CC que BBC Diver Plaza. ALE propia $21.900."], ["Bruder Calle 83", "Bruder", 4.66723, -74.05419, "COM", 4.8, 4133, "PUB", "Microcervecería, frutas colombianas. Rating 4.8. Sin precios disponibles."], ["Bruder Santafé CC", "Bruder", 4.762456, -74.046536, "CC", 4.9, 3584, "PUB", "El mejor rated Bruder. Rating 4.9. Sin precios disponibles."], ["Bruder Pepe Sierra", "Bruder", 4.697796, -74.046307, "COM", null, null, "PUB", "Nuevo punto en Pepe Sierra. Sin datos aún."], ["Ovejo Zona T", "El Ovejo", 4.667707, -74.053254, "COM", 4.5, 2100, "BAR", "Burgers + 3 Cordilleras. Hasta 3am V-S."], ["Ovejo Sta. Bárbara", "El Ovejo", 4.701445, -74.049209, "COM", null, null, "BAR", "Av. Cra. 19 # 118-62. Zona BBC Avda 19."], ["Ovejo Cedritos", "El Ovejo", 4.722328, -74.038518, "COM", null, null, "BAR", "Calle 140. Competencia directa con BBC Cedritos."], ["Ovejo Calle 79", "El Ovejo", 4.665, -74.104, "COM", null, null, "BAR", "Calle 79B # 78C-97. Sede reciente. Expansión activa."], ["Hanna Hops Usaquén", "Hanna Hops", 4.695703, -74.030236, "COM", 4.8, 342, "PUB", "Brewpub premium. Rating 4.8. Sin precios disponibles."]];
 const ZORD=['COM','CC','COR','UNI','RES'];
+const MULT={"frente": {"corredor": {"m": 1.3, "label": "Corredor gastronómico activo", "desc": "La calle ya tiene bares, restaurantes, cafés funcionando. El cliente pasa y entra."}, "mixto": {"m": 1.0, "label": "Mezcla oficinas y comercio", "desc": "Hay movimiento pero no es destino gastronómico. Benchmark base."}, "residencial": {"m": 0.8, "label": "Zona predominantemente residencial", "desc": "El cliente tiene que decidir ir. Menor tráfico espontáneo."}, "industrial": {"m": 0.55, "label": "Industrial / bodegaje / sin tráfico peatonal", "desc": "El flujo peatonal útil es casi nulo fuera de eventos puntuales."}}, "horario": {"tarde_noche": {"m": 1.2, "label": "Tarde-noche (5pm–11pm)", "desc": "El horario de consumo BBC coincide perfectamente con el tráfico."}, "todo_dia": {"m": 1.1, "label": "Todo el día activo", "desc": "Buen flujo constante. Almuerzo + tarde capturables."}, "manana": {"m": 0.65, "label": "Solo mañana (7am–3pm)", "desc": "El pico de tráfico no coincide con el horario BBC. Difícil capturar clientes."}, "fds": {"m": 0.75, "label": "Principalmente fin de semana", "desc": "Caja concentrada en 2 días. FDS-dependiente como zona residencial."}}, "evento": {"permanente": {"m": 1.35, "label": "Generador permanente (CC, estadio, universidad)", "desc": "Flujo constante de personas externas al barrio. Multiplica tickets todos los días."}, "frecuente": {"m": 1.2, "label": "Eventos frecuentes (5–15 días/mes)", "desc": "Equivale a tener 1 semana extra de ventas alta por mes."}, "esporadico": {"m": 1.08, "label": "Eventos esporádicos (1–4 días/mes)", "desc": "Ayuda en esos días pero el resto del mes es tráfico base."}, "no": {"m": 1.0, "label": "Sin generador de evento cercano", "desc": "El NR depende 100% del tráfico orgánico de la zona."}}, "competencia": {"no": {"m": 1.15, "label": "Sin competidor en 200m", "desc": "BBC captura todo el flujo disponible de cerveza artesanal."}, "uno": {"m": 0.85, "label": "1 competidor en menos de 200m", "desc": "El flujo disponible se divide. BBC captura ~55-60% del potencial."}, "dos_mas": {"m": 0.7, "label": "2 o más competidores en menos de 200m", "desc": "Mercado saturado en micro-radio. BBC entra con desventaja de marca nueva."}}, "vivienda": {"si": {"m": 1.1, "label": "Vivienda estrato 4+ en 3 cuadras", "desc": "Clientela de respaldo para noches y FDS. Reduce la dependencia de tráfico de paso."}, "mixto": {"m": 1.02, "label": "Vivienda mixta (estrato 2–3)", "desc": "Algo de respaldo residencial pero bajo poder de desembolso BBC."}, "no": {"m": 0.95, "label": "Sin vivienda cercana", "desc": "Zona 100% de paso. Cero clientela de barrio en noches/FDS."}}, "visibilidad": {"fachada": {"m": 1.15, "label": "Fachada directa a la calle", "desc": "El local se ve, atrae tráfico espontáneo. Diferencia real en tickets/día."}, "semi": {"m": 0.92, "label": "Semi-oculto (galería, 2do piso, interior)", "desc": "Requiere señalización activa. El cliente tiene que buscarlo."}, "oculto": {"m": 0.75, "label": "Sin visibilidad directa desde la calle", "desc": "Solo clientes que saben que existe. Tickets espontáneos casi nulos."}}};
 const ZC={
   ALL:{n:'Todas',c:'#0E0E0C',bg:'#F1F0EB'},
   COM:{n:'Zona Comercial',c:'#2A5E0E',bg:'#E8F3DA'},
@@ -1038,6 +1087,14 @@ function buildBrandCards(){
 function updateBench(){
   const z=document.getElementById('f-zone').value;const fmt=document.getElementById('f-fmt').value;
   const zd=ZONES[z];const zc=ZC[z];
+  // Populate peer dropdown with real PDVs in same zone+format, sorted by NR
+  const peerSel=document.getElementById('f-peer');
+  if(peerSel){
+    const peers=PDVS.filter(p=>p[3]===z&&p[2]===fmt).sort((a,b)=>getNR(b)-getNR(a));
+    const curVal=peerSel.value;
+    peerSel.innerHTML='<option value="">— Usar promedio de la zona —</option>'+
+      peers.map(p=>`<option value="${p[0]}" ${curVal===p[0]?'selected':''}>${p[1]} · $${getNR(p)}M/mes · ${fP(p[7])} contrib.</option>`).join('');
+  }
   const tk=(fmt==='PUB'?zd.tk_pub:zd.tk_bod);const c=fmt==='PUB'?zd.contrib_pub:zd.contrib_bod;const a=fmt==='PUB'?zd.arr_pub:zd.arr_bod;const tix=fmt==='PUB'?zd.tix_pub:zd.tix_bod;
   const lista=fmt==='PUB'?'Pub Lista A':'Bodega Lista A';const minNR=fmt==='PUB'?200:70;
   const peers=PDVS.filter(p=>p[3]===z&&p[2]===fmt).sort((a,b)=>b[7]-a[7]);
@@ -1045,16 +1102,55 @@ function updateBench(){
   document.getElementById('benchPanel').innerHTML=`<div class="ct-lg">Benchmarks · ${zd.name} · ${fmt}</div>
   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px">${[{l:'TK prom',v:'$'+tk+'K'},{l:'Contrib avg',v:fP(c),c:pCol(c)},{l:'Arriendo avg',v:fP(a),c:aCol(a)},{l:'Tickets/día',v:tix+' tix'},{l:'Lista recomendada',v:lista},{l:'NR mínimo',v:'$'+minNR+'M/mes'}].map(k=>`<div class="kpi"><div class="kl">${k.l}</div><div class="kv" ${k.c?`style="color:${k.c}"`:''}>${k.v}</div></div>`).join('')}</div>
   <div style="font-size:11px;font-weight:700;color:var(--mu);margin-bottom:5px;text-transform:uppercase;letter-spacing:.4px">Peers en zona</div>
-  ${peers.slice(0,4).map(p=>`<div style="display:flex;justify-content:space-between;padding:5px 0;border-bottom:1px solid var(--bd);font-size:11.5px"><span>${p[1]}</span><span style="font-family:'DM Mono',monospace;color:${pCol(p[7])};font-weight:600">${fP(p[7])}</span></div>`).join('')}
+  ${peers.slice(0,5).map(p=>{
+    const nr=getNR(p);
+    return `<div style="display:flex;justify-content:space-between;padding:5px 8px;border-bottom:1px solid var(--bd);font-size:11px;border-radius:4px;cursor:pointer;background:${document.getElementById('f-peer')?.value===p[0]?'#FAF5E6':'transparent'}" onclick="document.getElementById('f-peer').value='${p[0]}';evalBenchInfo()">
+      <span>${p[1]}</span>
+      <span style="display:flex;gap:8px">
+        <span style="font-family:'DM Mono',monospace;color:var(--mu)">$${nr}M</span>
+        <span style="font-family:'DM Mono',monospace;color:${pCol(p[7])};font-weight:600">${fP(p[7])}</span>
+      </span>
+    </div>`;}).join('')}
+  <div style="font-size:10px;color:var(--hi);margin-top:6px;font-style:italic">Clic en un PDV para usarlo como benchmark</div>
   <div style="font-size:10px;color:var(--hi);margin-top:8px">${zd.desc.slice(0,150)}...</div>${alertUNI}`;
+}
+
+function evalBenchInfo(){
+  const peerCode=document.getElementById('f-peer')?.value||'';
+  const infoEl=document.getElementById('f-peer-info');
+  if(!infoEl)return;
+  if(!peerCode){infoEl.textContent='Usando promedio de la zona seleccionada como base.';return;}
+  const p=PDVS.find(q=>q[0]===peerCode);
+  if(!p){infoEl.textContent='';return;}
+  infoEl.innerHTML=`<strong>Benchmark: ${p[1]}</strong> · NR real $${getNR(p)}M/mes · Contrib ${fP(p[7])} · Arr ${fP(p[8])} · ${p[6]}m² · <span style="color:var(--gd)">Este será el NR de referencia antes de aplicar los multiplicadores</span>`;
 }
 
 function evaluar(){
   const dir=document.getElementById('f-dir').value||'Local candidato';const fmt=document.getElementById('f-fmt').value;
   const z=document.getElementById('f-zone').value;const area=parseFloat(document.getElementById('f-area').value)||0;const arr=parseFloat(document.getElementById('f-arr').value)||0;
   if(!area||!arr){alert('Ingresa área y arriendo.');return;}
-  const zd=ZONES[z];const zc=ZC[z];const tk=(fmt==='PUB'?zd.tk_pub:zd.tk_bod)*1000;const tix=fmt==='PUB'?zd.tix_pub:zd.tix_bod;
-  const nrBase=tk*tix*30;const nrCons=nrBase*.8;const nrOpt=nrBase*1.2;
+  // Micro-location multipliers
+  const frente=document.getElementById('f-frente')?.value||'mixto';
+  const horario=document.getElementById('f-horario')?.value||'tarde_noche';
+  const evento=document.getElementById('f-evento')?.value||'no';
+  const competencia=document.getElementById('f-competencia')?.value||'no';
+  const vivienda=document.getElementById('f-vivienda')?.value||'mixto';
+  const visibilidad=document.getElementById('f-visibilidad')?.value||'fachada';
+  const mF=MULT.frente[frente]?.m||1;
+  const mH=MULT.horario[horario]?.m||1;
+  const mE=MULT.evento[evento]?.m||1;
+  const mC=MULT.competencia[competencia]?.m||1;
+  const mV=MULT.vivienda[vivienda]?.m||1;
+  const mVis=MULT.visibilidad[visibilidad]?.m||1;
+  const mTotal=mF*mH*mE*mC*mV*mVis;
+  const zd=ZONES[z];const zc=ZC[z];
+  // Peer override
+  const peerCode=document.getElementById('f-peer')?.value||'';
+  const peerPDV=peerCode?PDVS.find(p=>p[0]===peerCode):null;
+  const tk=(fmt==='PUB'?zd.tk_pub:zd.tk_bod)*1000;const tix=fmt==='PUB'?zd.tix_pub:zd.tix_bod;
+  const nrBaseRaw=peerPDV?getNR(peerPDV):tk*tix*30;
+  const benchmarkLabel=peerPDV?`${peerPDV[1]} (real)`:`Promedio ${zd.name}`;
+  const nrBase=nrBaseRaw*mTotal;const nrCons=nrBase*.8;const nrOpt=nrBase*1.2;
   const apB=arr/nrBase*100;const apC=arr/nrCons*100;const apO=arr/nrOpt*100;
   const minNR=fmt==='PUB'?200:70;const meetsThreshold=nrBase/1e6>=minNR;
   const sizeOk=fmt==='PUB'?(area>=150&&area<=300):(area>=25&&area<=80);
@@ -1069,7 +1165,9 @@ function evaluar(){
   <div style="margin-top:14px">
   <div style="font-size:11px;font-weight:700;color:var(--mu);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Proyección · 3 escenarios · ${dir}</div>
   <table class="esc-table"><thead><tr><th>Métrica</th><th style="background:#FEF4E0">🟡 Conservador (80%)</th><th>🔵 Base (100%)</th><th style="background:#E8F5EA">🟢 Optimista (120%)</th></tr></thead><tbody>
-  ${[['Zona',zd.name,zd.name,zd.name],['Formato · Lista',fmt+' · '+(fmt==='PUB'?'Pub A':'Bod A'),fmt,fmt],['TK prom','$'+tk/1000+'K','$'+tk/1000+'K','$'+tk/1000+'K'],['Tickets/día',Math.round(tix*.8),tix,Math.round(tix*1.2)],['NR mensual',fmtM(nrCons),fmtM(nrBase),fmtM(nrOpt)],['Umbral mínimo','$'+minNR+'M',nrBase/1e6>=minNR?'✅ OK':'❌ Bajo',''],['Arriendo/mes',fmtM(arr),fmtM(arr),fmtM(arr)],['Arriendo % NR',apC.toFixed(1)+'%',apB.toFixed(1)+'%',apO.toFixed(1)+'%'],['NR/m²',fmtM(nrCons/area),fmtM(nrBase/area),fmtM(nrOpt/area)]].map(r=>`<tr><td>${r[0]}</td><td class="esc-c">${r[1]}</td><td class="esc-b">${r[2]}</td><td class="esc-o">${r[3]}</td></tr>`).join('')}
+  ${[['Zona',zd.name,zd.name,zd.name],['Formato · Lista',fmt+' · '+(fmt==='PUB'?'Pub A':'Bod A'),fmt,fmt],['TK prom','$'+tk/1000+'K','$'+tk/1000+'K','$'+tk/1000+'K'],['Tickets/día',Math.round(tix*.8),tix,Math.round(tix*1.2)],['Benchmark base',fmtM(nrBaseRaw)+' ('+benchmarkLabel+')',fmtM(nrBaseRaw),fmtM(nrBaseRaw)],
+  ['Ajuste micro-loc','×'+mTotal.toFixed(2),'×'+mTotal.toFixed(2),'×'+mTotal.toFixed(2)],
+  ['NR ajustado',fmtM(nrCons),fmtM(nrBase),fmtM(nrOpt)],['Umbral mínimo','$'+minNR+'M',nrBase/1e6>=minNR?'✅ OK':'❌ Bajo',''],['Arriendo/mes',fmtM(arr),fmtM(arr),fmtM(arr)],['Arriendo % NR',apC.toFixed(1)+'%',apB.toFixed(1)+'%',apO.toFixed(1)+'%'],['NR/m²',fmtM(nrCons/area),fmtM(nrBase/area),fmtM(nrOpt/area)]].map(r=>`<tr><td>${r[0]}</td><td class="esc-c">${r[1]}</td><td class="esc-b">${r[2]}</td><td class="esc-o">${r[3]}</td></tr>`).join('')}
   </tbody></table></div>`;
 }
 
